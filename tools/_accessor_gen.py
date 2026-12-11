@@ -635,24 +635,24 @@ def classify2(insns):
        and mn(5) == "mov" and isreg(5, 0, "eax") and mem3(5, 1) == ("ebp", -4, 4) \
        and mn(6) == "mov" and isreg(6, 0, "ecx") and mem3(6, 1) \
        and mem3(6, 1)[0] == "eax" and mem3(6, 1)[1] == 8 and mem3(6, 1)[2] == 4 \
-        and mn(7) == "mov" and isreg(7, 0, "ecx") and mem3(7, 1) == ("ebp", 0xc, 4) \
-        and mn(8) == "mov" and isreg(8, 0, "edx") and mem3(8, 1) == ("ebp", -4, 4) \
-        and mn(9) == "mov" and mem3(9, 0) and mem3(9, 0)[0] == "edx" \
-        and mem3(9, 0)[1] == 0xc and mem3(9, 0)[2] == 4 and isreg(9, 1, "ecx") \
-        and mn(10) == "mov" and isreg(10, 0, "eax") and mem3(10, 1) == ("ebp", -4, 4) \
-        and mn(11) == "mov" and isreg(11, 0, "ecx") and mem3(11, 1) \
-        and mem3(11, 1)[0] == "eax" and mem3(11, 1)[1] == 4 and mem3(11, 1)[2] == 4 \
-        and mn(12) in ("add", "sub") and isreg(12, 0, "ecx") and mem3(12, 1) == ("ebp", 0xc, 4) \
-        and mn(13) == "mov" and isreg(13, 0, "edx") and mem3(13, 1) == ("ebp", -4, 4) \
-        and mn(14) == "mov" and mem3(14, 0) and mem3(14, 0)[0] == "edx" \
-        and mem3(14, 0)[1] == 4 and mem3(14, 0)[2] == 4 and isreg(14, 1, "ecx") \
-        and mn(15) == "mov" and isreg(15, 0, "eax") and mem3(15, 1) == ("ebp", -4, 4) \
-        and mn(16) == "mov" and isreg(16, 0, "ecx") and mem3(16, 1) \
-        and mem3(16, 1)[0] == "eax" and mem3(16, 1)[1] == 0xc and mem3(16, 1)[2] == 4 \
-        and mn(17) in ("add", "sub") and isreg(17, 0, "ecx") and mem3(17, 1) == ("ebp", 0xc, 4) \
-        and mn(18) == "mov" and isreg(18, 0, "edx") and mem3(18, 1) == ("ebp", -4, 4) \
-        and mn(19) == "mov" and mem3(19, 0) and mem3(19, 0)[0] == "edx" \
-        and mem3(19, 0)[1] == 0xc and mem3(19, 0)[2] == 4 and isreg(19, 1, "ecx"):
+       and mn(7) in ("add", "sub") and isreg(7, 0, "ecx") and mem3(7, 1) == ("ebp", 8, 4) \
+       and mn(8) == "mov" and isreg(8, 0, "edx") and mem3(8, 1) == ("ebp", -4, 4) \
+       and mn(9) == "mov" and mem3(9, 0) and mem3(9, 0)[0] == "edx" \
+       and mem3(9, 0)[1] == 8 and mem3(9, 0)[2] == 4 and isreg(9, 1, "ecx") \
+       and mn(10) == "mov" and isreg(10, 0, "eax") and mem3(10, 1) == ("ebp", -4, 4) \
+       and mn(11) == "mov" and isreg(11, 0, "ecx") and mem3(11, 1) \
+       and mem3(11, 1)[0] == "eax" and mem3(11, 1)[1] == 4 and mem3(11, 1)[2] == 4 \
+       and mn(12) in ("add", "sub") and isreg(12, 0, "ecx") and mem3(12, 1) == ("ebp", 0xc, 4) \
+       and mn(13) == "mov" and isreg(13, 0, "edx") and mem3(13, 1) == ("ebp", -4, 4) \
+       and mn(14) == "mov" and mem3(14, 0) and mem3(14, 0)[0] == "edx" \
+       and mem3(14, 0)[1] == 4 and mem3(14, 0)[2] == 4 and isreg(14, 1, "ecx") \
+       and mn(15) == "mov" and isreg(15, 0, "eax") and mem3(15, 1) == ("ebp", -4, 4) \
+       and mn(16) == "mov" and isreg(16, 0, "ecx") and mem3(16, 1) \
+       and mem3(16, 1)[0] == "eax" and mem3(16, 1)[1] == 0xc and mem3(16, 1)[2] == 4 \
+       and mn(17) in ("add", "sub") and isreg(17, 0, "ecx") and mem3(17, 1) == ("ebp", 0xc, 4) \
+       and mn(18) == "mov" and isreg(18, 0, "edx") and mem3(18, 1) == ("ebp", -4, 4) \
+       and mn(19) == "mov" and mem3(19, 0) and mem3(19, 0)[0] == "edx" \
+       and mem3(19, 0)[1] == 0xc and mem3(19, 0)[2] == 4 and isreg(19, 1, "ecx"):
         if mn(2) == "add" and mn(7) == "add" and mn(12) == "add" and mn(17) == "add":
             return {"kind": "RECT_ADD"}
         if mn(2) == "sub" and mn(7) == "add" and mn(12) == "sub" and mn(17) == "add":

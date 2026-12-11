@@ -4491,6 +4491,16 @@
 "retn": 8
 },
 {
+"kind": "RECT_ADD",
+"ea": 4766926,
+"retn": 8
+},
+{
+"kind": "RECT_DEFLATE",
+"ea": 4767141,
+"retn": 8
+},
+{
 "kind": "MULTI_SET",
 "fields": [
 {
