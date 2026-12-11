@@ -290,8 +290,183 @@ def classify2(insns):
                or o.size != asz or regn(k + 2, 1) != V:
                 ok = False; break
             sets.append({"off": o.mem.disp, "sz": o.size, "disp": D})
-        if ok and len(sets) >= 2 and all(sets[j]["disp"] == 8 + 4 * j for j in range(len(sets))):
-            return {"kind": "ARG_FIELD_SEQ", "sets": sets}
+        if ok and len(sets) >= 2:
+            good = True
+            for st in sets:
+                if st["sz"] != 4 or st["disp"] < 8 or (st["disp"] - 8) % 4:
+                    good = False; break
+                st["pi"] = (st["disp"] - 8) // 4
+            if good:
+                return {"kind": "ARG_FIELD_SEQ", "sets": sets,
+                        "nargs": max(x["pi"] for x in sets) + 1}
+    # zero field then return this
+    if n == 3 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "mov" and mem3(1, 0) and mem3(1, 0)[0] == "eax" and mem3(1, 0)[2] == 4 \
+       and imm(1, 1) == 0 \
+       and mn(2) == "mov" and isreg(2, 0, "eax") and mem3(2, 1) == ("ebp", -4, 4):
+        return {"kind": "RET_THIS_ZERO", "off": mem3(1, 0)[1]}
+    # global byte array indexed by signed char: g[a & 0x7f] & mask
+    if n == 6 and mn(0) == "movsx" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 1) \
+       and mn(1) == "and" and isreg(1, 0, "eax") and imm(1, 1) is not None \
+       and mn(2) == "xor" and isreg(2, 0, "ecx") and isreg(2, 1, "ecx") \
+       and mn(3) == "mov" and isreg(3, 0, "cl") and mem3(3, 1) \
+       and mem3(3, 1)[0] == "eax" and mem3(3, 1)[1] == 0 and mem3(3, 1)[2] == 1 \
+       and mn(4) == "mov" and isreg(4, 0, "eax") and isreg(4, 1, "ecx") \
+       and mn(5) == "and" and isreg(5, 0, "eax") and imm(5, 1) is not None:
+        return {"kind": "GLOBAL_IDX_MASK", "mask": imm(1, 1), "ret": imm(5, 1)}
+    # array element & mask / >> shift (byte or word element)
+    if n == 7 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "and" and isreg(1, 0, "eax") and imm(1, 1) in (0xff, 0xffff) \
+       and mn(2) == "mov" and isreg(2, 0, "ecx") and mem3(2, 1) == ("ebp", -4, 4) \
+       and mn(3) == "xor" and isreg(3, 0, "edx") and isreg(3, 1, "edx") \
+       and mn(4) == "mov" and regn(4, 0) in ("dl", "dx") and mem3(4, 1) \
+       and mem3(4, 1)[0] == "ecx" \
+       and mn(5) == "mov" and isreg(5, 0, "eax") and isreg(5, 1, "edx"):
+        mo = insns[4].operands[1]
+        if mo.type == CS_OP_MEM and insns[4].reg_name(mo.mem.index) == "eax" \
+           and mo.mem.scale == mo.size and mo.size in (1, 2) \
+           and mn(6) in ("and", "sar") and isreg(6, 0, "eax") and imm(6, 1) is not None:
+            return {"kind": "ARR_GET_MASK" if mn(6) == "and" else "ARR_GET_SAR",
+                    "off": mo.mem.disp, "sz": mo.size, "val": imm(6, 1)}
+    # bit test on byte field: v & (1 << b)
+    if n == 9 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
+       and mn(2) == "mov" and isreg(2, 0, "cl") and mem3(2, 1) and mem3(2, 1)[0] == "eax" \
+       and mem3(2, 1)[2] == 1 \
+       and mn(3) == "mov" and isreg(3, 0, "eax") and isreg(3, 1, "ecx") \
+       and mn(4) == "mov" and isreg(4, 0, "ecx") and mem3(4, 1) == ("ebp", 8, 4) \
+       and mn(5) == "and" and isreg(5, 0, "ecx") and imm(5, 1) == 0xff \
+       and mn(6) == "mov" and isreg(6, 0, "edx") and imm(6, 1) == 1 \
+       and mn(7) == "shl" and isreg(7, 0, "edx") and isreg(7, 1, "cl") \
+       and mn(8) == "and" and isreg(8, 0, "eax") and isreg(8, 1, "edx"):
+        return {"kind": "FIELD_BITTEST", "off": mem3(2, 1)[1]}
+    # bit test on byte array: a[i] & (1 << b)
+    if n == 11 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "and" and isreg(1, 0, "eax") and imm(1, 1) == 0xff \
+       and mn(2) == "mov" and isreg(2, 0, "ecx") and mem3(2, 1) == ("ebp", -4, 4) \
+       and mn(3) == "xor" and isreg(3, 0, "edx") and isreg(3, 1, "edx") \
+       and mn(4) == "mov" and isreg(4, 0, "dl") and mem3(4, 1) and mem3(4, 1)[0] == "ecx" \
+       and mn(5) == "mov" and isreg(5, 0, "eax") and isreg(5, 1, "edx") \
+       and mn(6) == "mov" and isreg(6, 0, "ecx") and mem3(6, 1) == ("ebp", 0xc, 4) \
+       and mn(7) == "and" and isreg(7, 0, "ecx") and imm(7, 1) == 0xff \
+       and mn(8) == "mov" and isreg(8, 0, "edx") and imm(8, 1) == 1 \
+       and mn(9) == "shl" and isreg(9, 0, "edx") and isreg(9, 1, "cl") \
+       and mn(10) == "and" and isreg(10, 0, "eax") and isreg(10, 1, "edx"):
+        mo = insns[4].operands[1]
+        if mo.type == CS_OP_MEM and insns[4].reg_name(mo.mem.index) == "eax" \
+           and mo.mem.scale == 1 and mo.size == 1:
+            return {"kind": "ARR_BITTEST", "off": mo.mem.disp}
+    # array element xor-assign: a[i] ^= K (word) / a[i] &= ~K (byte)
+    if n == 10 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "and" and isreg(1, 0, "eax") and imm(1, 1) in (0xff, 0xffff) \
+       and mn(2) == "mov" and isreg(2, 0, "ecx") and mem3(2, 1) == ("ebp", -4, 4) \
+       and mn(3) == "xor" and isreg(3, 0, "edx") and isreg(3, 1, "edx") \
+       and mn(4) == "mov" and regn(4, 0) in ("dl", "dx") and mem3(4, 1) \
+       and mem3(4, 1)[0] == "ecx" \
+       and mn(5) in ("xor", "and") and isreg(5, 0, "edx") and imm(5, 1) is not None \
+       and mn(6) == "mov" and isreg(6, 0, "eax") and mem3(6, 1) == ("ebp", 8, 4) \
+       and mn(7) == "and" and isreg(7, 0, "eax") and imm(7, 1) in (0xff, 0xffff) \
+       and mn(8) == "mov" and isreg(8, 0, "ecx") and mem3(8, 1) == ("ebp", -4, 4) \
+       and mn(9) == "mov":
+        mo = insns[4].operands[1]
+        o = insns[9].operands[0]
+        if mo.type == CS_OP_MEM and o.type == CS_OP_MEM \
+           and insns[4].reg_name(mo.mem.index) == "eax" and mo.mem.scale == mo.size \
+           and mo.size in (1, 2) and insns[9].reg_name(o.mem.base) == "ecx" \
+           and insns[9].reg_name(o.mem.index) == "eax" and o.mem.scale == mo.mem.scale \
+           and o.mem.disp == mo.mem.disp and o.size == mo.size \
+           and regn(9, 1) == regn(4, 0):
+            if mn(5) == "xor" and mo.size == 2:
+                return {"kind": "ARR_XOR_ASSIGN", "off": mo.mem.disp,
+                        "val": imm(5, 1) & 0xffff}
+            if mn(5) == "and" and mo.size == 1:
+                return {"kind": "ARR_AND_ASSIGN", "off": mo.mem.disp,
+                        "val": (~imm(5, 1)) & 0xff}
+    # 2D char array get/set at offset 0
+    if n in (8, 9) and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "and" and isreg(1, 0, "eax") and imm(1, 1) == 0xff \
+       and mn(2) == "imul" and isreg(2, 0, "eax") and isreg(2, 1, "eax") and imm(2, 2) is not None \
+       and mn(3) == "mov" and isreg(3, 0, "ecx") and mem3(3, 1) == ("ebp", -4, 4) \
+       and mn(4) == "add" and isreg(4, 0, "ecx") and isreg(4, 1, "eax") \
+       and mn(5) == "mov" and isreg(5, 0, "edx") and mem3(5, 1) == ("ebp", 0xc, 4) \
+       and mn(6) == "and" and isreg(6, 0, "edx") and imm(6, 1) == 0xff:
+        if n == 8 and mn(7) == "mov" and isreg(7, 0, "al") \
+           and mem3(7, 1) and mem3(7, 1)[0] == "ecx" and mem3(7, 1)[1] == 0:
+            return {"kind": "ARR_2D_CHAR", "stride": imm(2, 2)}
+        if n == 9 and mn(7) == "mov" and isreg(7, 0, "al") and mem3(7, 1) == ("ebp", 0x10, 1) \
+           and mn(8) == "mov" and mem3(8, 0) and mem3(8, 0)[0] == "ecx" \
+           and mem3(8, 0)[1] == 0 and mem3(8, 0)[2] == 1 and isreg(8, 1, "al"):
+            return {"kind": "ARR_2D_CHAR_SET", "stride": imm(2, 2)}
+    # pointer field array element address / word load
+    if n == 6 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "and" and isreg(1, 0, "eax") and imm(1, 1) == 0xff \
+       and mn(2) == "imul" and isreg(2, 0, "eax") and isreg(2, 1, "eax") and imm(2, 2) is not None \
+       and mn(3) == "mov" and isreg(3, 0, "ecx") and mem3(3, 1) == ("ebp", -4, 4) \
+       and mn(4) == "mov" and isreg(4, 0, "edx") and mem3(4, 1) and mem3(4, 1)[0] == "ecx" \
+       and mem3(4, 1)[2] == 4:
+        poff = mem3(4, 1)[1]
+        if mn(5) == "lea" and isreg(5, 0, "eax"):
+            mo = insns[5].operands[1]
+            if mo.type == CS_OP_MEM and insns[5].reg_name(mo.mem.base) == "edx" \
+               and insns[5].reg_name(mo.mem.index) == "eax" and mo.mem.scale == 1:
+                return {"kind": "PTR_ARR_ADDR", "poff": poff, "stride": imm(2, 2),
+                        "disp": mo.mem.disp}
+        if mn(5) == "mov" and isreg(5, 0, "ax"):
+            mo = insns[5].operands[1]
+            if mo.type == CS_OP_MEM and insns[5].reg_name(mo.mem.base) == "edx" \
+               and insns[5].reg_name(mo.mem.index) == "eax" and mo.mem.scale == 1 \
+               and mo.size == 2:
+                return {"kind": "PTR_ARR_WORD", "poff": poff, "stride": imm(2, 2),
+                        "disp": mo.mem.disp}
+    # rect init: l=x; r=x+w; t=y; b=y+h; return this
+    if n == 14 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "mov" and isreg(1, 0, "ecx") and mem3(1, 1) == ("ebp", 8, 4) \
+       and mn(2) == "mov" and mem3(2, 0) and mem3(2, 0)[0] == "eax" \
+       and mem3(2, 0)[1] == 0 and mem3(2, 0)[2] == 4 and isreg(2, 1, "ecx") \
+       and mn(3) == "mov" and isreg(3, 0, "edx") and mem3(3, 1) == ("ebp", 8, 4) \
+       and mn(4) == "add" and isreg(4, 0, "edx") and mem3(4, 1) == ("ebp", 0x10, 4) \
+       and mn(5) == "mov" and isreg(5, 0, "eax") and mem3(5, 1) == ("ebp", -4, 4) \
+       and mn(6) == "mov" and mem3(6, 0) and mem3(6, 0)[0] == "eax" \
+       and mem3(6, 0)[1] == 8 and mem3(6, 0)[2] == 4 and isreg(6, 1, "edx") \
+       and mn(7) == "mov" and isreg(7, 0, "ecx") and mem3(7, 1) == ("ebp", -4, 4) \
+       and mn(8) == "mov" and isreg(8, 0, "edx") and mem3(8, 1) == ("ebp", 0xc, 4) \
+       and mn(9) == "mov" and mem3(9, 0) and mem3(9, 0)[0] == "ecx" \
+       and mem3(9, 0)[1] == 4 and mem3(9, 0)[2] == 4 and isreg(9, 1, "edx") \
+       and mn(10) == "mov" and isreg(10, 0, "eax") and mem3(10, 1) == ("ebp", 0xc, 4) \
+       and mn(11) == "add" and isreg(11, 0, "eax") and mem3(11, 1) == ("ebp", 0x14, 4) \
+       and mn(12) == "mov" and isreg(12, 0, "ecx") and mem3(12, 1) == ("ebp", -4, 4) \
+       and mn(13) == "mov" and mem3(13, 0) and mem3(13, 0)[0] == "ecx" \
+       and mem3(13, 0)[1] == 0xc and mem3(13, 0)[2] == 4 and isreg(13, 1, "eax"):
+        return {"kind": "RECT_SET"}
+    # (word << S) / K
+    if n == 8 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
+       and mn(2) == "mov" and isreg(2, 0, "cx") and mem3(2, 1) and mem3(2, 1)[0] == "eax" \
+       and mem3(2, 1)[2] == 2 \
+       and mn(3) == "mov" and isreg(3, 0, "eax") and isreg(3, 1, "ecx") \
+       and mn(4) == "shl" and isreg(4, 0, "eax") and imm(4, 1) is not None \
+       and mn(5) == "cdq" \
+       and mn(6) == "mov" and isreg(6, 0, "ecx") and imm(6, 1) is not None \
+       and mn(7) == "idiv" and isreg(7, 0, "ecx"):
+        return {"kind": "DIV_SHIFT", "off": mem3(2, 1)[1], "sh": imm(4, 1), "k": imm(6, 1)}
+    # 2D byte array getter: a[j].b[i] & mask
+    if n == 11 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 0xc, 4) \
+       and mn(1) == "and" and isreg(1, 0, "eax") and imm(1, 1) == 0xffff \
+       and mn(2) == "imul" and isreg(2, 0, "eax") and isreg(2, 1, "eax") and imm(2, 2) is not None \
+       and mn(3) == "mov" and isreg(3, 0, "ecx") and mem3(3, 1) == ("ebp", -4, 4) \
+       and mn(4) == "lea" and isreg(4, 0, "edx") \
+       and mn(5) == "mov" and isreg(5, 0, "eax") and mem3(5, 1) == ("ebp", 8, 4) \
+       and mn(6) == "and" and isreg(6, 0, "eax") and imm(6, 1) == 0xffff \
+       and mn(7) == "xor" and isreg(7, 0, "ecx") and isreg(7, 1, "ecx") \
+       and mn(8) == "mov" and isreg(8, 0, "cl") and mem3(8, 1) and mem3(8, 1)[0] == "edx" \
+       and mem3(8, 1)[2] == 1 \
+       and mn(9) == "mov" and isreg(9, 0, "eax") and isreg(9, 1, "ecx") \
+       and mn(10) == "and" and isreg(10, 0, "eax") and imm(10, 1) is not None:
+        mo = insns[4].operands[1]
+        if mo.type == CS_OP_MEM and insns[4].reg_name(mo.mem.base) == "ecx" \
+           and insns[4].reg_name(mo.mem.index) == "eax" and mo.mem.scale == 1:
+            return {"kind": "STR2D_GET", "stride": imm(2, 2), "off": mo.mem.disp,
+                    "mask": imm(10, 1)}
     # bitfield extract: return (v & MASK) >> SHR
     if n == 6 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
        and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
@@ -786,10 +961,75 @@ for idx, s in enumerate(specs):
             pos = it["off"] + it["sz"]
         if bad:
             continue
-        params = ", ".join("%s a%d" % ({1: "char", 2: "unsigned short", 4: "int"}[x["sz"]], j) for j, x in enumerate(sets))
-        stmts = " ".join("%s = a%d;" % (items[j]["name"], j) for j in range(len(items)))
+        params = ", ".join("int a%d" % j for j in range(s["nargs"]))
+        stmts = " ".join("%s = a%d;" % (items[j]["name"], items[j]["pi"]) for j in range(len(items)))
         lines.append("struct S%d { %s void f(%s); };" % (idx, " ".join(decls), params))
         lines.append("void S%d::f(%s) { %s }" % (idx, params, stmts))
+        continue
+    if k == "RET_THIS_ZERO":
+        lines.append("struct S%d { %sint v; S%d* f(); };" % (idx, padx(s["off"]), idx))
+        lines.append("S%d* S%d::f() { v = 0; return this; }" % (idx, idx))
+        continue
+    if k == "GLOBAL_IDX_MASK":
+        lines.append("static unsigned char G%d[0x80];" % idx)
+        lines.append("struct S%d { int f(char a); };" % idx)
+        lines.append("int S%d::f(char a) { return G%d[a & 0x%X] & 0x%X; }" % (idx, idx, s["mask"], s["ret"]))
+        continue
+    if k in ("ARR_GET_MASK", "ARR_GET_SAR"):
+        T = "unsigned char" if s["sz"] == 1 else "unsigned short"
+        expr = "a[i] & 0x%X" % s["val"] if k == "ARR_GET_MASK" else "a[i] >> %d" % s["val"]
+        lines.append("struct S%d { %s%s a[1]; int f(unsigned char i); };" % (idx, padx(s["off"]), T))
+        lines.append("int S%d::f(unsigned char i) { return %s; }" % (idx, expr))
+        continue
+    if k == "FIELD_BITTEST":
+        lines.append("struct S%d { %sunsigned char v; int f(unsigned char b); };" % (idx, padx(s["off"])))
+        lines.append("int S%d::f(unsigned char b) { return v & (1 << b); }" % idx)
+        continue
+    if k == "ARR_BITTEST":
+        lines.append("struct S%d { %sunsigned char a[1]; int f(unsigned char i, unsigned char b); };" % (idx, padx(s["off"])))
+        lines.append("int S%d::f(unsigned char i, unsigned char b) { return a[i] & (1 << b); }" % idx)
+        continue
+    if k == "ARR_XOR_ASSIGN":
+        lines.append("struct S%d { %sunsigned short a[1]; void f(unsigned char i); };" % (idx, padx(s["off"])))
+        lines.append("void S%d::f(unsigned char i) { a[i] ^= 0x%X; }" % (idx, s["val"]))
+        continue
+    if k == "ARR_AND_ASSIGN":
+        lines.append("struct S%d { %sunsigned char a[1]; void f(unsigned char i); };" % (idx, padx(s["off"])))
+        lines.append("void S%d::f(unsigned char i) { a[i] &= ~0x%X; }" % (idx, s["val"]))
+        continue
+    if k == "ARR_2D_CHAR":
+        lines.append("struct S%d { char a[1][%d]; char f(unsigned char i, unsigned char j); };" % (idx, s["stride"]))
+        lines.append("char S%d::f(unsigned char i, unsigned char j) { return a[i][j]; }" % idx)
+        continue
+    if k == "ARR_2D_CHAR_SET":
+        lines.append("struct S%d { char a[1][%d]; void f(unsigned char i, unsigned char j, char x); };" % (idx, s["stride"]))
+        lines.append("void S%d::f(unsigned char i, unsigned char j, char x) { a[i][j] = x; }" % idx)
+        continue
+    if k == "PTR_ARR_ADDR":
+        pad = "char g[%d]; " % s["poff"] if s["poff"] else ""
+        lines.append("struct S%d { %schar* p; char* f(unsigned char i); };" % (idx, pad))
+        lines.append("char* S%d::f(unsigned char i) { return p + i*%d + %d; }" % (idx, s["stride"], s["disp"]))
+        continue
+    if k == "PTR_ARR_WORD":
+        tail = s["stride"] - s["disp"] - 2
+        taild = ("char r[%d]; " % tail) if tail > 0 else ""
+        pad = "char g[%d]; " % s["poff"] if s["poff"] else ""
+        lines.append("struct E%d { char g[%d]; unsigned short w; %s};" % (idx, s["disp"], taild))
+        lines.append("struct S%d { %sE%d* p; unsigned short f(unsigned char i); };" % (idx, pad, idx))
+        lines.append("unsigned short S%d::f(unsigned char i) { return p[i].w; }" % idx)
+        continue
+    if k == "RECT_SET":
+        lines.append("struct S%d { int l, t, r, b; void f(int x, int y, int w, int h); };" % idx)
+        lines.append("void S%d::f(int x, int y, int w, int h) { l = x; r = x + w; t = y; b = y + h; }" % idx)
+        continue
+    if k == "DIV_SHIFT":
+        lines.append("struct S%d { %sunsigned short v; int f(); };" % (idx, padx(s["off"])))
+        lines.append("int S%d::f() { return (v << %d) / %d; }" % (idx, s["sh"], s["k"]))
+        continue
+    if k == "STR2D_GET":
+        lines.append("struct E%d { unsigned char b[%d]; };" % (idx, s["stride"]))
+        lines.append("struct S%d { %sE%d a[1]; int f(unsigned short i, unsigned short j); };" % (idx, padx(s["off"]), idx))
+        lines.append("int S%d::f(unsigned short i, unsigned short j) { return a[j].b[i] & 0x%X; }" % (idx, s["mask"]))
         continue
     if k in ("BIT_PACK", "BIT_PACK_OR", "BIT_PACK_SHIFT"):
         K = (~s["m32"]) & 0xFFFFFFFF
