@@ -5644,6 +5644,20 @@
 "ret": 0
 },
 {
+"kind": "SUB_CALL_INC_RET",
+"sub": 20,
+"w": 16,
+"ea": 4809619,
+"retn": 8
+},
+{
+"kind": "SUB_CALL_INC_RET",
+"sub": 32,
+"w": 18,
+"ea": 4809687,
+"retn": 8
+},
+{
 "kind": "MULTI_SET",
 "fields": [
 {

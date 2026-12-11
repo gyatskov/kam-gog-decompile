@@ -1749,6 +1749,30 @@ def classify2(insns):
         p4, p8 = mem3(1, 0)[1], mem3(6, 1)[1]
         if mem3(12, 1)[1] == p4:
             return {"kind": "PTR_BRANCH_CALL", "p4": p4, "p8": p8}
+    # if (sub.g(a, b)) { w++; return 1; } return 0;
+    if n == 18 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 12, 4) \
+       and mn(1) == "push" and isreg(1, 0, "eax") \
+       and mn(2) == "mov" and isreg(2, 0, "ecx") and mem3(2, 1) == ("ebp", 8, 4) \
+       and mn(3) == "push" and isreg(3, 0, "ecx") \
+       and mn(4) == "mov" and isreg(4, 0, "ecx") and mem3(4, 1) == ("ebp", -4, 4) \
+       and mn(5) == "add" and isreg(5, 0, "ecx") and imm(5, 1) is not None \
+       and mn(6) == "call" \
+       and mn(7) == "and" and isreg(7, 0, "eax") and imm(7, 1) == 0xff \
+       and mn(8) == "test" and isreg(8, 0, "eax") and isreg(8, 1, "eax") \
+       and mn(9) == "je" and imm(9, 0) is not None \
+       and mn(10) == "mov" and isreg(10, 0, "edx") and mem3(10, 1) == ("ebp", -4, 4) \
+       and mn(11) == "mov" and isreg(11, 0, "ax") and mem3(11, 1) \
+       and mem3(11, 1)[0] == "edx" and mem3(11, 1)[2] == 2 \
+       and mn(12) == "add" and isreg(12, 0, "ax") and imm(12, 1) == 1 \
+       and mn(13) == "mov" and isreg(13, 0, "ecx") and mem3(13, 1) == ("ebp", -4, 4) \
+       and mn(14) == "mov" and mem3(14, 0) and mem3(14, 0)[0] == "ecx" \
+       and mem3(14, 0)[2] == 2 and isreg(14, 1, "ax") \
+       and mn(15) == "mov" and isreg(15, 0, "eax") and imm(15, 1) == 1 \
+       and mn(16) == "jmp" and imm(16, 0) is not None \
+       and mn(17) == "xor" and isreg(17, 0, "eax") and isreg(17, 1, "eax"):
+        w = mem3(11, 1)[1]
+        if mem3(14, 0)[1] == w:
+            return {"kind": "SUB_CALL_INC_RET", "sub": imm(5, 1), "w": w}
     return None
 
 
@@ -2222,6 +2246,15 @@ for idx, s in enumerate(specs):
             cur = off + 4
         lines.append("struct S%d { %svoid f(unsigned char a); };" % (idx, decl))
         lines.append("void S%d::f(unsigned char a) { if (!p4) p8->g(a); else p4->h(a); }" % idx)
+        continue
+    if k == "SUB_CALL_INC_RET":
+        lines.append("struct C%d { unsigned char g(int, int); };" % idx)
+        w, sub = s["w"], s["sub"]
+        p0 = ("char g%d[%d]; " % (idx, w)) if w else ""
+        pad = sub - w - 2
+        pm = ("char h%d[%d]; " % (idx, pad)) if pad > 0 else ""
+        lines.append("struct S%d { %sunsigned short w; %sC%d sub; int f(int a, int b); };" % (idx, p0, pm, idx))
+        lines.append("int S%d::f(int a, int b) { if (sub.g(a, b)) { w++; return 1; } return 0; }" % idx)
         continue
     if k == "RET_CONST":
         np = s.get("retn", 0) // 4

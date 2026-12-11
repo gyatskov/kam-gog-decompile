@@ -1369,11 +1369,17 @@ struct S633 { int v1; int v0; int v4; int v9; unsigned short v6; unsigned short 
 void S633::f() { v0 = (int)0x0; v1 = (int)0x0; v2 = (int)0x0; v3 = (int)0x0; v4 = (int)0x0; v5 = (int)0x0; v6 = (unsigned short)0x0; v7 = (unsigned short)0x0; v8 = (int)0x0; v9 = (int)0xFFFFFFFF; v10 = (int)0x0; }
 struct S634 { char p[12];int v; void g(int); void f(); };
 void S634::f() { g(v); }
-struct S635 { int v0; int v1; char g12[4]; int v2; int v3; void f(); };
-void S635::f() { v0 = (int)0x0; v1 = (int)0x0; v2 = (int)0xFFF; v3 = (int)0x0; }
-struct S636 { char p[12];int v; int f(); };
-int S636::f() { return v; }
-struct S637 { char p[8];int v; int f(); };
-int S637::f() { return v; }
-struct S638 { char p[22];int v; void f(); };
-void S638::f() { v = (int)0x0; }
+struct C635 { unsigned char g(int, int); };
+struct S635 { char g635[16]; unsigned short w; char h635[2]; C635 sub; int f(int a, int b); };
+int S635::f(int a, int b) { if (sub.g(a, b)) { w++; return 1; } return 0; }
+struct C636 { unsigned char g(int, int); };
+struct S636 { char g636[18]; unsigned short w; char h636[12]; C636 sub; int f(int a, int b); };
+int S636::f(int a, int b) { if (sub.g(a, b)) { w++; return 1; } return 0; }
+struct S637 { int v0; int v1; char g12[4]; int v2; int v3; void f(); };
+void S637::f() { v0 = (int)0x0; v1 = (int)0x0; v2 = (int)0xFFF; v3 = (int)0x0; }
+struct S638 { char p[12];int v; int f(); };
+int S638::f() { return v; }
+struct S639 { char p[8];int v; int f(); };
+int S639::f() { return v; }
+struct S640 { char p[22];int v; void f(); };
+void S640::f() { v = (int)0x0; }
