@@ -1,0 +1,153 @@
+# VC6 (build 9044) Codegen Quirks — Matching Reference
+
+Distilled from matching-decompiling `KM_TPR.exe` (Knights and Merchants: TPR, GOG).
+Purpose: when a hand-written function won't byte-match, consult this list — the mismatch
+is almost always one of these codegen quirks, not wrong logic.
+
+Toolchain: VC6 + Processor Pack, build **9044** (`@comp.id 0x312354`), at `C:\tools\vc6_9044`.
+Flags that reproduce the game: **`/Od /Gd /Zp1 /MT /GX`** (no RTTI). Env: `call vc6pp_env.bat`.
+Build/match one file: `check.bat <src.cpp> <out.obj> <ann.json>`.
+Bulk/manual matching: `tools/_accessor_gen.py`, `tools/_manual_map.py`, `tools/match.py`.
+Disassemble target: `py tools/_dump.py <EA>...` (normalizes relocs/call targets to 0).
+Disassemble an OBJ: `py tools/_odis.py <obj>`.
+
+`match.py` zeroes call/jmp operands and relocations on BOTH obj and exe, so symbol/global
+addresses compare as 0. A function matches only if length AND every normalized byte agree.
+
+---
+
+## 1. Calling convention / thiscall
+
+- **thiscall prologue**: `push ecx; mov [ebp-4],ecx` saves `this`. Every member access
+  reloads `this` from `[ebp-4]` (no register caching at `/Od`).
+- **`this` slot depth**: `[ebp-4]` with no locals; deeper (`[ebp-8]`, `-0x10`, ...) when
+  locals/SEH occupy the low slots. The slot position is a frequent mismatch source.
+- **First call uses leftover `ecx`**: if the very first statement is a call and `ecx` still
+  holds `this` from the prologue, VC6 may emit `call` with NO `mov ecx,[ebp-4]` reload.
+  A *free* function called first also shows no reload. If your obj emits an extra
+  `mov ecx,[ebp-4]` the target lacks, the callee is likely a **free function**, not a member.
+  (Example: LoadMissionMap 0x45871D first call `g` is free.)
+- **`return this`** adds a trailing `mov eax,[ebp-4]`. Constructors end with `mov eax,this`.
+- **Member vs free**: member calls set `ecx=this`; free calls don't. `__stdcall` free calls
+  have NO `add esp,N` after (callee cleans); `__cdecl` calls DO (`add esp,4*N`).
+- **char/word args** are passed with stale high bits: `mov al,[x]; push eax` (char) or
+  `mov ax,[x]; push eax` (word) — NOT zero-extended. Match by declaring the param
+  `char`/`unsigned short`, not `int`.
+- **uchar/ushort return** is zero-extended by the caller: `and eax,0xff` / `and eax,0xffff`,
+  or `xor edx,edx; mov dx,ax; mov eax,edx`. An `int` return of a small field uses the
+  xor+mov form; a direct `unsigned short` return uses `mov ax,[...]` only.
+
+## 2. SEH / C++ object exception handling (`/GX`)
+
+The SEH prologue is `push -1; push <handler>; mov eax,fs:[0]; push eax; mov fs:[0],esp`.
+The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
+
+- **Minimal SEH frame (no `sub esp`, no ctor/dtor calls) = a CONSTRUCTOR with a destructible
+  base class.** State goes -1 -> 0 after the base ctor, -> -1 at end. Reproduce with
+  `struct B{B();~B();}; struct S:B{...; S(args);}; S::S(args):B(){...}`.
+  (Cracked: CreateGameState 0x4878E0, InitializeUIControl 0x479850, LoadAviFile_0 0x487F90.)
+  A constructor WITHOUT a destructible base/member gets NO SEH.
+- **SEH + local object**: a local C++ object with ctor/dtor gives `sub esp`, the object's
+  ctor called with `lea ecx,[ebp-obj]`, state 0 after ctor, -1 before dtor, dtor at end.
+  (LoadMissionFromFile 0x41AA50, LoadSoundFile 0x451526.) The local object's **size controls
+  the frame** — see quirk 4.
+- **`new Obj(args)`** gives: `push size; call operator new; add esp,4; mov [ebp-4],0;
+  test ptr; je null; <ctor>; ...; mov [ebp-4],-1`. (LoadStructuredData 0x49377E — not yet matched.)
+- `__try/__except` and `__try/__finally` add callee-saved regs (`push ebx/esi/edi`),
+  `add esp,-N`, and a handler block — they do NOT produce the minimal constructor frame.
+- The SEH handler offset and funcinfo are reloc-normalized, so any handler matches.
+
+## 3. Global objects & virtual calls
+
+- **Global objects are POINTERS**: `mov ecx,[globalAddr]` (8b0d), not `mov ecx,offset` (b9).
+  Declare `static T* g;` and use `g->m()`. Using a static instance `static T g; g.m()`
+  emits `mov ecx,offset g` and will NOT match. (RunGameSession 0x460715, LoadMissionMap.)
+- **Virtual call** `mov eax,[g]; mov edx,[eax]; mov ecx,[g]; call [edx+off]`: reproduce with
+  a class whose target method is the (off/4)-th virtual. Pad with dummy virtuals before it.
+  (ConnectToGameNet 0x488373 = 37th virtual at vtable+0x90; HandleGameSessionInput 0x485AF2
+  uses vtable+8.) Chained `g->k()->m()` works when `k()` returns a pointer.
+- **Global arrays indexed by a global byte**: `mov cl,[gIdx]; shl ecx,5; mov dx,[ecx+base]`
+  = `gArr[gIdx].field` with `sizeof(entry)=32`. (LoadMissionMap.)
+
+## 4. Stack frame / local allocation (the stubborn ones)
+
+- **VC6 allocates char arrays BEFORE scalars** regardless of declaration order. A loop
+  counter declared first can still land BELOW a char buffer. This blocked SaveTheGame
+  (0x458113, 98.5%): target `i` at `[ebp-0xe]` (top), ours at `[ebp-0x82]`.
+- **Local C++ object size shifts the whole frame.** Changing the object's data member size
+  (e.g. `char d[8]` -> `char d[4]`) changes `sub esp` by that amount and moves `this`/locals.
+  SaveTheGame needed `char d[4]` (object allocated 8 bytes) to get `sub esp,0x7c`.
+  LoadSetupCfg (0x485B5F) frame is off by one dword — object/buf allocation quirk, unmatched.
+- **Buffer size often does NOT change `sub esp`** (VC6 rounds/allocates it fixed); the object
+  size is the real lever. Don't waste iterations tuning the char buffer size.
+- **Loop-var placement**: a `for`-init var vs a function-scope var land in different slots.
+  Target may place the counter at the TOP slot (declared-first position). Try function-scope
+  declaration, but see the array-before-scalar quirk above.
+- **Unused reserved temp**: some targets reserve an extra dword (a dead temp) that shifts the
+  frame. ResetChannelVolumes (0x486464) and CleanupSamples (0x451868) have this; unmatched.
+- **Nested blocks** move a local object's dtor to block end (adds code) — usually wrong.
+
+## 5. Branch / control-flow codegen
+
+- **Out-of-line then/else**: target `test; jne BODY; jmp END; BODY:...` is produced by
+  `if(!cond){}else{BODY}` (empty then) or `if(cond){BODY}else{...}`. A plain
+  `if(cond){BODY}` gives `test; je SKIP; BODY; SKIP:` (different layout).
+  (ClearPalette 0x45EF2E, ReadTextParserWord 0x45E352.)
+- **Merged fail block**: multiple `return 0` paths sharing one `xor eax,eax; jmp end` need
+  `if(!(A && B)) return 0;` or `if(A==0 || B==0) return 0;` — the `||`/`&&` merges them.
+  Separate `if(!A)return 0; if(!B)return 0;` emit separate inline returns. (ReadStructuredFile2.)
+- **`do{...}while(cond)`**: the back-edge is the loop condition (`cmp; jne LOOP`), fall-through
+  exits. Use do-while when the target's back-edge is a condition compare. (ErrorMessage 0x48EF79.)
+- **`while(*p!=c){ if(*p++==0 || p>lim) return 0; }`**: the `||` merges the two fail paths into
+  one block; a named `char ch=*p;` local adds a stack slot — use `*p++` to keep it in a register.
+  (SeekTextParserCharacter 0x45DF44.)
+- **`&&` chain bounds checks**: `if(x!=0 && x<n-1 && y<m-1 && y!=0)` emits a sequence of
+  `je/jae end` then `jne cont`. (RecalculateTerrainCellShading 0x4123C8 — also needs esi regalloc.)
+
+## 6. Expression codegen
+
+- **`%` by power of 2** (signed): `and reg,0x8000000(k-1); jns L; dec reg; or reg,~(k-1); inc reg`.
+  The sign-fixup is the giveaway. `%2`->mask 0x80000001, `%4`->0x80000003, `%8`->0x80000007.
+- **`x & ~mask`** on a field: 32-bit `and ecx,0xFFFFFF..` even for byte fields.
+- **`(a + K) % M`** and **`(a % M) != 0`** (`neg; sbb; neg` bool normalize) are distinct forms.
+- **`!= 0` bool normalize**: `xor ecx; cmp ecx,eax; sbb edx,edx; neg edx` materializes a 0/1.
+  A plain `if(g())` is just `test eax; je`. (CleanupFileHandle 0x48B6F5 — unmatched.)
+- **averaging `(a+b)/2`**: `add; cdq; sub eax,edx; sar eax,1`. **`abs(x)/x*20`** clamp uses
+  `call abs; cdq; idiv`. (RecalculateTerrainCellShading.)
+- **`x*stride + base`** with a bounds check: `cmp; jae/jb fail; imul; add`. (IDX_MUL_ADD family.)
+- **`return (g() & M) == K`**: `call; and eax,M; xor ecx; cmp eax,K; sete cl; mov eax,ecx`.
+
+## 7. Matching workflow tips
+
+- Reproduce the **exact local declaration order and types**; they drive stack layout.
+- When a frame is off by 4, suspect the **local C++ object size**, not the char buffer.
+- When a branch layout differs, try **empty-then/else**, **`||`/`&&` merging**, or **do-while**.
+- When a temp adds a stack slot, use **`*p++` / inline expression** instead of a named local.
+- When the first call lacks a `this` reload, the callee is a **free function**.
+- When `mov ecx,[g]` vs `mov ecx,offset g` differs, the global is a **pointer**.
+- A fall-through `return` (no explicit return) needs **`#pragma warning(disable:4716)`**.
+  (DirectPlayEnumerate 0x497040.)
+- Iterate: edit -> `cl /c /Od /GX /Zp1` -> `_manual_map.py` -> `match.py`; read the
+  `first diff @+offset` to localize the quirk.
+
+## Status of hard functions (as of 907 matched)
+
+| Function | EA | Size | State | Blocking quirk |
+|---|---|---|---|---|
+| SaveTheGame | 0x458113 | 393 | 98.5% near-miss | loop-var slot (array-before-scalar, §4) |
+| LoadSetupCfg | 0x485B5F | 1009 | 18% | object/buf frame off by dword (§4) |
+| ResetChannelVolumes | 0x486464 | 86 | unmatched | unused reserved temp (§4) |
+| CleanupSamples | 0x451868 | 164 | unmatched | unused reserved temp (§4) |
+| CloseSpeechFileHandles | 0x4529FD | 290 | 88% | frame placement (§4) |
+| RecalculateTerrainCellShading | 0x4123C8 | 276 | 5% | esi register allocation |
+| LoadStructuredData | 0x49377E | 342 | unmatched | new-in-loop frame (§2) |
+| InitializeMapFromFile | 0x4074D0 | 304 | unmatched | multi-state SEH (§2) |
+| LoadVideo | 0x486A50 | 196 | unmatched | SEH + chkstk + local obj (§2) |
+| CleanupFileHandle | 0x48B6F5 | 102 | unmatched | bool normalize (§6) |
+
+Very large, not yet attempted: LoadMission 0x41ACAF (6974), MultiplayerCommands 0x460788 (6261),
+InitialLoad 0x45665B (3816), ReadAssetsAndSetupStuff 0x45F660 (2831),
+LoadMissionAndPrepareUI 0x484D10 (2679), GameLoop 0x46509F (1727), InitDirectDraw 0x48E470 (1626),
+LoadAviFile 0x454EB7 (1554), CanPlaceMapObject 0x41437B (1295), CreateUnitFormation 0x41C975 (1184),
+LoadSavedGame 0x45829C (1153), SomeThread 0x459656 (1148), LoadSpeechFile 0x451CFE (1087),
+ParseStuff 0x43EC6D (1065).

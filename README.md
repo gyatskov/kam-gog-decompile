@@ -9,7 +9,11 @@ C2 13.00.9044
 
 `@comp.id 0x312354` (build 9044)
 
-Compiler flags: `/Od /Gd /Zp1 /MT` (static `/MT` CRT), no RTTI (`/GR-`)
+Compiler flags: `/Od /Gd /Zp1 /MT /GX` (static `/MT` CRT, C++ EH on), no RTTI (`/GR-`)
+
+**Codegen quirks reference: [VC6_QUIRKS.md](VC6_QUIRKS.md)** — consult when a hand-written
+function won't byte-match (SEH/constructor frames, stack-slot allocation, branch layout,
+global-pointer/virtual-call forms, etc.).
 
 PP toolchain installed at C:\tools\vc6_9044 (from nolffan/toolchains msvc-6.00-9044).
 Build/match with: check.bat <src.cpp> <out.obj> <ann.json>  (uses vc6pp_env.bat)
