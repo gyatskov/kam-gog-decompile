@@ -3564,6 +3564,12 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x45df44",
+  "sym": "?f@S45DF44@@QAEPADD@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x45e780",
   "sym": "??0P95@@QAE@H@Z",
   "match": 100.0,

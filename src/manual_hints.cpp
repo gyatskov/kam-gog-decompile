@@ -78,3 +78,6 @@ extern "C" __declspec(dllimport) int __stdcall impPalC(void*);
 extern "C" __declspec(dllimport) int __stdcall impPalD(void*, void*);
 struct S45EF2E { void* h0; void* f4; void* f8; void* fc; void* f10; void g(); void f(); };
 void S45EF2E::f() { g(); if (!impPalA(f8)) { } else { impPalB(f8, f4); impPalC(h0); impPalD(f10, fc); } }
+
+struct S45DF44 { char* ptr; char g4[4]; unsigned f8; unsigned fc; char* f(char c); };
+char* S45DF44::f(char c) { char* p = ptr; while (*p != c) { if (*p++ == 0 || (unsigned)p > f8 + fc) return 0; } ptr = p; return p; }
