@@ -3270,6 +3270,12 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x45871d",
+  "sym": "?f@S45871D@@QAEHH@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x4587b0",
   "sym": "?f@S406@@QAEXD@Z",
   "match": 100.0,

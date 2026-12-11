@@ -174,6 +174,19 @@ struct ElseObj485AF2 { char fn(); };
 static ElseObj485AF2 gElse485AF2;
 char f485AF2() { if (gP1485AF2 != 0) { gP1485AF2->g(&gOff485AF2); gP1485AF2->h(); if (gP1485AF2->k()->m() == 0x19) { gP2485AF2 = 0; gP3485AF2->v2(); } return 0; } else { return gElse485AF2.fn(); } }
 
+struct Rec45871D { unsigned short w; char pad[30]; };
+static Rec45871D gArr145871D[4];
+static Rec45871D gArr245871D[4];
+static unsigned char gB45871D;
+struct GA45871D { void h(); void k(unsigned short, unsigned short); void m(); void n(); void p(); };
+static GA45871D* gA45871D;
+struct GC45871D { void q(); };
+static GC45871D* gC45871D;
+extern "C" void __cdecl fn145871D(int);
+extern "C" void g45871D();
+struct S45871D { int f(int arg); };
+int S45871D::f(int arg) { g45871D(); fn145871D(arg); gA45871D->h(); gA45871D->k(gArr145871D[gB45871D].w, gArr245871D[gB45871D].w); gA45871D->m(); gA45871D->n(); gA45871D->p(); if (gC45871D != 0) gC45871D->q(); return 1; }
+
 
 
 
