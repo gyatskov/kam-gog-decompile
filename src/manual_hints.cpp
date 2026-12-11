@@ -104,3 +104,7 @@ struct S458E51 { char g0[0x9b]; void* handle; unsigned tid; int f(); };
 int S458E51::f() { handle = CreateThread(0, 0, thrProc458E51, this, 0, &tid); impThr(&tThr); return handle != 0; }
 struct S458E9F { char g0[0x9b]; void* handle; void f(); };
 void S458E9F::f() { if (handle != 0) { unsigned ec; while (!GetExitCodeThread(handle, &ec)) { } CloseHandle(handle); impThr(&tThr); } handle = 0; }
+
+extern "C" void __stdcall fnFreeS(void*);
+struct S4527EF { char g0[0x34]; void* arr[12]; char g1[0x30]; unsigned short count; void f(); };
+void S4527EF::f() { for (unsigned short i = 0; i < 12; i++) { if (arr[i] == 0) continue; fnFreeS(arr[i]); arr[i] = 0; count--; } }
