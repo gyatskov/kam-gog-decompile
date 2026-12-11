@@ -1105,6 +1105,57 @@ def classify2(insns):
        and mn(1) == "mov" and isreg(1, 0, "ecx") and mem3(1, 1) == ("ebp", -4, 4) \
        and mn(2) == "call" and imm(2, 0) is not None:
         return {"kind": "DELEG_CONST_ARG", "k": imm(0, 0)}
+    # g(*p); *p = imm16
+    if n == 8 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
+       and mn(2) == "mov" and isreg(2, 0, "cx") and mem3(2, 1) \
+       and mem3(2, 1)[0] == "eax" and mem3(2, 1)[1] == 0 and mem3(2, 1)[2] == 2 \
+       and mn(3) == "push" and isreg(3, 0, "ecx") \
+       and mn(4) == "mov" and isreg(4, 0, "ecx") and mem3(4, 1) == ("ebp", -4, 4) \
+       and mn(5) == "call" and imm(5, 0) is not None \
+       and mn(6) == "mov" and isreg(6, 0, "edx") and mem3(6, 1) == ("ebp", 8, 4) \
+       and mn(7) == "mov" and mem3(7, 0) and mem3(7, 0)[0] == "edx" \
+       and mem3(7, 0)[1] == 0 and mem3(7, 0)[2] == 2 and imm(7, 1) is not None:
+        return {"kind": "DELEG_THEN_SET16", "val": imm(7, 1) & 0xffff}
+    # return sub.g(0, a) & 0xff
+    if n == 7 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "push" and isreg(1, 0, "eax") \
+       and mn(2) == "push" and imm(2, 0) == 0 \
+       and mn(3) == "mov" and isreg(3, 0, "ecx") and mem3(3, 1) == ("ebp", -4, 4) \
+       and mn(4) == "add" and isreg(4, 0, "ecx") and imm(4, 1) is not None \
+       and mn(5) == "call" and imm(5, 0) is not None \
+       and mn(6) == "and" and isreg(6, 0, "eax") and imm(6, 1) == 0xff:
+        return {"kind": "RET_SUB_AND", "k": imm(4, 1)}
+    # G(this+A, K1, K2, &sym); sub.g2(); return this
+    if n == 11 and mn(0) == "push" and imm(0, 0) == 0 and insns[0].size == 5 \
+       and mn(1) == "push" and imm(1, 0) is not None \
+       and mn(2) == "push" and imm(2, 0) is not None \
+       and mn(3) == "mov" and isreg(3, 0, "eax") and mem3(3, 1) == ("ebp", -4, 4) \
+       and mn(4) == "add" and isreg(4, 0, "eax") and imm(4, 1) is not None \
+       and mn(5) == "push" and isreg(5, 0, "eax") \
+       and mn(6) == "call" and imm(6, 0) is not None \
+       and mn(7) == "mov" and isreg(7, 0, "ecx") and mem3(7, 1) == ("ebp", -4, 4) \
+       and mn(8) == "add" and isreg(8, 0, "ecx") and imm(8, 1) is not None \
+       and mn(9) == "call" and imm(9, 0) is not None \
+       and mn(10) == "mov" and isreg(10, 0, "eax") and mem3(10, 1) == ("ebp", -4, 4):
+        return {"kind": "DELEG_CTOR_SEQ", "a": imm(4, 1), "b": imm(8, 1),
+                "k1": imm(2, 0), "k2": imm(1, 0)}
+    # G(this, K1, K2, &sym); G(this+B, K1, K2, &sym); return this
+    if n == 14 and mn(0) == "push" and imm(0, 0) == 0 and insns[0].size == 5 \
+       and mn(1) == "push" and imm(1, 0) is not None \
+       and mn(2) == "push" and imm(2, 0) is not None \
+       and mn(3) == "mov" and isreg(3, 0, "eax") and mem3(3, 1) == ("ebp", -4, 4) \
+       and mn(4) == "push" and isreg(4, 0, "eax") \
+       and mn(5) == "call" and imm(5, 0) is not None \
+       and mn(6) == "push" and imm(6, 0) == 0 and insns[6].size == 5 \
+       and mn(7) == "push" and imm(7, 0) is not None \
+       and mn(8) == "push" and imm(8, 0) is not None \
+       and mn(9) == "mov" and isreg(9, 0, "ecx") and mem3(9, 1) == ("ebp", -4, 4) \
+       and mn(10) == "add" and isreg(10, 0, "ecx") and imm(10, 1) is not None \
+       and mn(11) == "push" and isreg(11, 0, "ecx") \
+       and mn(12) == "call" and imm(12, 0) is not None \
+       and mn(13) == "mov" and isreg(13, 0, "eax") and mem3(13, 1) == ("ebp", -4, 4):
+        return {"kind": "DELEG_CTOR2", "b": imm(10, 1), "k1": imm(2, 0), "k2": imm(1, 0)}
     return None
 
 
@@ -1280,6 +1331,28 @@ for idx, s in enumerate(specs):
     if k == "DELEG_CONST_ARG":
         lines.append("struct S%d { void g(int); void f(); };" % idx)
         lines.append("void S%d::f() { g(%d); }" % (idx, s["k"]))
+        continue
+    if k == "DELEG_THEN_SET16":
+        lines.append("struct S%d { void g(int); void f(unsigned short* p); };" % idx)
+        lines.append("void S%d::f(unsigned short* p) { g(*p); *p = 0x%X; }" % (idx, s["val"]))
+        continue
+    if k == "RET_SUB_AND":
+        lines.append("struct C%d { int g(int, int); };" % idx)
+        lines.append("struct S%d { char p%d[%d]; C%d sub; unsigned char f(int a); };" % (idx, idx, s["k"], idx))
+        lines.append("unsigned char S%d::f(int a) { return sub.g(0, a) & 0xff; }" % idx)
+        continue
+    if k == "DELEG_CTOR_SEQ":
+        lines.append("extern \"C\" void __stdcall F%d(void*, int, int, void*);" % idx)
+        lines.append("static int t%d;" % idx)
+        lines.append("struct C%d { void g2(); };" % idx)
+        lines.append("struct S%d { char pA[%d]; char pB[%d]; C%d sub; S%d* f(); };" % (idx, s["a"], s["b"] - s["a"], idx, idx))
+        lines.append("S%d* S%d::f() { F%d((char*)this + %d, %d, %d, &t%d); sub.g2(); return this; }" % (idx, idx, idx, s["a"], s["k1"], s["k2"], idx))
+        continue
+    if k == "DELEG_CTOR2":
+        lines.append("extern \"C\" void __stdcall F%d(void*, int, int, void*);" % idx)
+        lines.append("static int t%d;" % idx)
+        lines.append("struct S%d { char pB[%d]; S%d* f(); };" % (idx, s["b"], idx))
+        lines.append("S%d* S%d::f() { F%d(this, %d, %d, &t%d); F%d((char*)this + %d, %d, %d, &t%d); return this; }" % (idx, idx, idx, s["k1"], s["k2"], idx, idx, s["b"], s["k1"], s["k2"], idx))
         continue
     if k == "RET_CONST":
         np = s.get("retn", 0) // 4

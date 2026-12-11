@@ -725,6 +725,23 @@
 "ret": 0
 },
 {
+"kind": "DELEG_CTOR_SEQ",
+"a": 88,
+"b": 1652,
+"k1": 70,
+"k2": 19,
+"ea": 4256432,
+"retn": 0
+},
+{
+"kind": "DELEG_CTOR2",
+"b": 1050,
+"k1": 70,
+"k2": 15,
+"ea": 4256544,
+"retn": 0
+},
+{
 "kind": "STR2D_GET",
 "stride": 10,
 "off": 1428,
@@ -1173,6 +1190,12 @@
 "ret": 0
 },
 {
+"kind": "DELEG_THEN_SET16",
+"val": 65535,
+"ea": 4300915,
+"retn": 4
+},
+{
 "kind": "FWD_CALL",
 "nparams": 1,
 "params": {
@@ -1377,6 +1400,12 @@
 "ret": 0
 },
 {
+"kind": "DELEG_THEN_SET16",
+"val": 65535,
+"ea": 4316379,
+"retn": 4
+},
+{
 "kind": "FWD_CALL",
 "nparams": 1,
 "params": {
@@ -1548,6 +1577,15 @@
 "off": 24,
 "mask": null,
 "ea": 4334336,
+"retn": 0
+},
+{
+"kind": "DELEG_CTOR_SEQ",
+"a": 22,
+"b": 7862,
+"k1": 70,
+"k2": 112,
+"ea": 4334960,
 "retn": 0
 },
 {
@@ -4826,6 +4864,18 @@
 ],
 "ea": 4790549,
 "retn": 0
+},
+{
+"kind": "RET_SUB_AND",
+"k": 24,
+"ea": 4791263,
+"retn": 4
+},
+{
+"kind": "RET_SUB_AND",
+"k": 12,
+"ea": 4791298,
+"retn": 4
 },
 {
 "ea": 4794880,
