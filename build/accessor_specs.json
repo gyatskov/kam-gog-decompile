@@ -113,6 +113,36 @@
 "retn": 8
 },
 {
+"kind": "COPY_FIELD2",
+"pairs": [
+[
+0,
+10
+],
+[
+1,
+11
+]
+],
+"ea": 4223580,
+"retn": 0
+},
+{
+"kind": "COPY_FIELD2",
+"pairs": [
+[
+10,
+0
+],
+[
+11,
+1
+]
+],
+"ea": 4223614,
+"retn": 0
+},
+{
 "kind": "FWD_CALL",
 "nparams": 1,
 "params": {
@@ -633,6 +663,16 @@
 "retn": 4
 },
 {
+"kind": "ARR_2D_STRUCT",
+"off": 865,
+"stride": 1022,
+"inner": 18,
+"mask": 255,
+"mask2": 255,
+"ea": 4254736,
+"retn": 8
+},
+{
 "ea": 4254800,
 "kind": "NE_BYTE",
 "off": 0,
@@ -890,6 +930,42 @@
 "off": 21,
 "sz": 1,
 "ea": 4294416,
+"retn": 4
+},
+{
+"kind": "BIT_PACK",
+"off": 0,
+"m32": 4294967232,
+"ea": 4294588,
+"retn": 4
+},
+{
+"kind": "BIT_PACK",
+"off": 3,
+"m32": 4294967292,
+"ea": 4294638,
+"retn": 4
+},
+{
+"kind": "BIT_PACK_SHIFT",
+"off": 3,
+"m32": 4294967283,
+"sh": 2,
+"ea": 4294692,
+"retn": 4
+},
+{
+"kind": "BIT_PACK_BYTE3",
+"off": 22,
+"sh": 4,
+"ea": 4294811,
+"retn": 8
+},
+{
+"kind": "BIT_PACK_OR",
+"off": 21,
+"m32": 4294967280,
+"ea": 4295454,
 "retn": 4
 },
 {
@@ -2162,6 +2238,12 @@
 "ret": 0
 },
 {
+"kind": "COPY_TO_ARG2",
+"doff": 4,
+"ea": 4434768,
+"retn": 4
+},
+{
 "ea": 4434816,
 "kind": "ADDR",
 "off": 4,
@@ -2174,6 +2256,12 @@
 "off": 52,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "COPY_16",
+"doff": 5,
+"ea": 4437264,
+"retn": 4
 },
 {
 "ea": 4437328,
@@ -2282,6 +2370,13 @@
 "ret": 4
 },
 {
+"kind": "ARG_MUL_ADD",
+"off": 1,
+"k": 303,
+"ea": 4492656,
+"retn": 4
+},
+{
 "ea": 4493072,
 "kind": "GET_DWORD",
 "off": 44,
@@ -2362,6 +2457,14 @@
 "esz": 1,
 "mask": 255,
 "ea": 4495616,
+"retn": 4
+},
+{
+"kind": "FIELD_SHL_ADD",
+"off": 0,
+"sh": 8,
+"mask": 65535,
+"ea": 4511248,
 "retn": 4
 },
 {
@@ -2690,6 +2793,12 @@
 ],
 "ea": 4539926,
 "retn": 8
+},
+{
+"kind": "COPY_FROM_THIS2",
+"soff": 0,
+"ea": 4541728,
+"retn": 4
 },
 {
 "ea": 4541776,
@@ -3873,6 +3982,13 @@
 "off": 4,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "COPY_PTR_BYTES2",
+"s0": 4,
+"s1": 5,
+"ea": 4729936,
+"retn": 8
 },
 {
 "kind": "RET_CONST",

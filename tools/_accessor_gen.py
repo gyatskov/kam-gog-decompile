@@ -328,6 +328,161 @@ def classify2(insns):
        and mn(6) == "sbb" and isreg(6, 0, "eax") and isreg(6, 1, "eax") \
        and mn(7) == "inc" and isreg(7, 0, "eax"):
         return {"kind": "BOOL_FIELD", "off": mem3(2, 1)[1], "mask": imm(4, 1)}
+    # copy two byte fields: d0=s0; d1=s1
+    if n == 8 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "mov" and isreg(1, 0, "ecx") and mem3(1, 1) == ("ebp", -4, 4) \
+       and mn(2) == "mov" and regn(2, 0) == "dl" and mem3(2, 1) and mem3(2, 1)[0] == "ecx" and mem3(2, 1)[2] == 1 \
+       and mn(3) == "mov" and mem3(3, 0) and mem3(3, 0)[0] == "eax" and mem3(3, 0)[2] == 1 and regn(3, 1) == "dl" \
+       and mn(4) == "mov" and isreg(4, 0, "eax") and mem3(4, 1) == ("ebp", -4, 4) \
+       and mn(5) == "mov" and isreg(5, 0, "ecx") and mem3(5, 1) == ("ebp", -4, 4) \
+       and mn(6) == "mov" and regn(6, 0) == "dl" and mem3(6, 1) and mem3(6, 1)[0] == "ecx" and mem3(6, 1)[2] == 1 \
+       and mn(7) == "mov" and mem3(7, 0) and mem3(7, 0)[0] == "eax" and mem3(7, 0)[2] == 1 and regn(7, 1) == "dl":
+        return {"kind": "COPY_FIELD2", "pairs": [(mem3(2, 1)[1], mem3(3, 0)[1]), (mem3(6, 1)[1], mem3(7, 0)[1])]}
+    # copy two byte fields to pointer args: *a = s0; *b = s1
+    if n == 8 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "mov" and isreg(1, 0, "ecx") and mem3(1, 1) == ("ebp", -4, 4) \
+       and mn(2) == "mov" and regn(2, 0) == "dl" and mem3(2, 1) and mem3(2, 1)[0] == "ecx" and mem3(2, 1)[2] == 1 \
+       and mn(3) == "mov" and mem3(3, 0) == ("eax", 0, 1) and regn(3, 1) == "dl" \
+       and mn(4) == "mov" and isreg(4, 0, "eax") and mem3(4, 1) == ("ebp", 0xc, 4) \
+       and mn(5) == "mov" and isreg(5, 0, "ecx") and mem3(5, 1) == ("ebp", -4, 4) \
+       and mn(6) == "mov" and regn(6, 0) == "dl" and mem3(6, 1) and mem3(6, 1)[0] == "ecx" and mem3(6, 1)[2] == 1 \
+       and mn(7) == "mov" and mem3(7, 0) == ("eax", 0, 1) and regn(7, 1) == "dl":
+        return {"kind": "COPY_PTR_BYTES2", "s0": mem3(2, 1)[1], "s1": mem3(6, 1)[1]}
+    # copy 8-byte struct from this to arg: *p = *(Q*)this; return p
+    if n == 7 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "mov" and isreg(1, 0, "ecx") and mem3(1, 1) == ("eax", 0, 4) \
+       and mn(2) == "mov" and isreg(2, 0, "edx") and mem3(2, 1) == ("eax", 4, 4) \
+       and mn(3) == "mov" and isreg(3, 0, "eax") and mem3(3, 1) == ("ebp", 8, 4) \
+       and mn(4) == "mov" and mem3(4, 0) == ("eax", 0, 4) and regn(4, 1) == "ecx" \
+       and mn(5) == "mov" and mem3(5, 0) == ("eax", 4, 4) and regn(5, 1) == "edx" \
+       and mn(6) == "mov" and isreg(6, 0, "eax") and mem3(6, 1) == ("ebp", 8, 4):
+        return {"kind": "COPY_FROM_THIS2", "soff": 0}
+    # copy 8-byte struct from arg to this: *(Q*)(this+doff) = *p
+    if n == 6 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "mov" and isreg(1, 0, "ecx") and mem3(1, 1) == ("eax", 0, 4) \
+       and mn(2) == "mov" and isreg(2, 0, "edx") and mem3(2, 1) == ("eax", 4, 4) \
+       and mn(3) == "mov" and isreg(3, 0, "eax") and mem3(3, 1) == ("ebp", -4, 4) \
+       and mn(4) == "mov" and mem3(4, 0) and mem3(4, 0)[0] == "eax" and mem3(4, 0)[2] == 4 and regn(4, 1) == "ecx" \
+       and mn(5) == "mov" and mem3(5, 0) and mem3(5, 0)[0] == "eax" and mem3(5, 0)[2] == 4 and regn(5, 1) == "edx":
+        doff = mem3(4, 0)[1]
+        if mem3(5, 0)[1] == doff + 4:
+            return {"kind": "COPY_TO_ARG2", "doff": doff}
+    # copy 16-byte struct from arg to this+doff
+    if n == 11 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "mov" and isreg(1, 0, "ecx") and mem3(1, 1) == ("ebp", -4, 4) \
+       and mn(2) == "add" and isreg(2, 0, "ecx") and imm(2, 1) is not None:
+        doff = imm(2, 1)
+        ok = True
+        for q in range(4):
+            r = 3 + 2 * q
+            if not (mn(r) == "mov" and isreg(r, 0, "edx" if q < 3 else "eax") and mem3(r, 1) == ("eax", 4 * q, 4)):
+                ok = False; break
+            if not (mn(r + 1) == "mov" and mem3(r + 1, 0) == ("ecx", 4 * q, 4) and regn(r + 1, 1) == regn(r, 0)):
+                ok = False; break
+        if ok:
+            return {"kind": "COPY_16", "doff": doff}
+    # struct 2D array getter: a[i].x[j]
+    if n == 8 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "and" and isreg(1, 0, "eax") and imm(1, 1) is not None \
+       and mn(2) == "imul" and isreg(2, 0, "eax") and isreg(2, 1, "eax") and imm(2, 2) is not None \
+       and mn(3) == "mov" and isreg(3, 0, "ecx") and mem3(3, 1) == ("ebp", -4, 4) \
+       and mn(4) == "lea" and isreg(4, 0, "edx") \
+       and mn(5) == "mov" and isreg(5, 0, "eax") and mem3(5, 1) == ("ebp", 0xc, 4) \
+       and mn(6) == "and" and isreg(6, 0, "eax") and imm(6, 1) is not None \
+       and mn(7) == "mov" and isreg(7, 0, "eax"):
+        lo = insns[4].operands[1]
+        ro = insns[7].operands[1]
+        if lo.type == CS_OP_MEM and insns[4].reg_name(lo.mem.base) == "ecx" \
+           and insns[4].reg_name(lo.mem.index) == "eax" and lo.mem.scale == 1 \
+           and ro.type == CS_OP_MEM and insns[7].reg_name(ro.mem.base) == "edx" \
+           and insns[7].reg_name(ro.mem.index) == "eax" and ro.mem.scale == 4 and ro.size == 4:
+            return {"kind": "ARR_2D_STRUCT", "off": lo.mem.disp, "stride": imm(2, 2),
+                    "inner": ro.mem.disp, "mask": imm(1, 1), "mask2": imm(6, 1)}
+    # return (a << S) + v
+    if n == 5 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "and" and isreg(1, 0, "eax") and imm(1, 1) in (0xff, 0xffff) \
+       and mn(2) == "shl" and isreg(2, 0, "eax") and imm(2, 1) is not None \
+       and mn(3) == "mov" and isreg(3, 0, "ecx") and mem3(3, 1) == ("ebp", -4, 4) \
+       and mn(4) == "add" and isreg(4, 0, "eax") and mem3(4, 1) and mem3(4, 1)[0] == "ecx" and mem3(4, 1)[2] == 4:
+        return {"kind": "FIELD_SHL_ADD", "off": mem3(4, 1)[1], "sh": imm(2, 1), "mask": imm(1, 1)}
+    # return a*K + v
+    if n == 5 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "and" and isreg(1, 0, "eax") and imm(1, 1) == 0xff \
+       and mn(2) == "imul" and isreg(2, 0, "eax") and isreg(2, 1, "eax") and imm(2, 2) is not None \
+       and mn(3) == "mov" and isreg(3, 0, "ecx") and mem3(3, 1) == ("ebp", -4, 4) \
+       and mn(4) == "add" and isreg(4, 0, "eax") and mem3(4, 1) and mem3(4, 1)[0] == "ecx" and mem3(4, 1)[2] == 4:
+        return {"kind": "ARG_MUL_ADD", "off": mem3(4, 1)[1], "k": imm(2, 2)}
+    # bitfield pack: v &= ~K; v |= a;
+    if n == 14 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
+       and mn(2) == "mov" and isreg(2, 0, "cl") and mem3(2, 1) and mem3(2, 1)[0] == "eax" and mem3(2, 1)[2] == 1:
+        off = mem3(2, 1)[1]; m3 = imm(3, 1)
+        if mn(3) == "and" and isreg(3, 0, "ecx") and m3 is not None \
+           and mn(4) == "mov" and isreg(4, 0, "edx") and mem3(4, 1) == ("ebp", -4, 4) \
+           and mn(5) == "mov" and mem3(5, 0) == ("edx", off, 1) and regn(5, 1) == "cl" \
+           and mn(6) == "mov" and isreg(6, 0, "eax") and mem3(6, 1) == ("ebp", 8, 4) \
+           and mn(7) == "and" and isreg(7, 0, "eax") and imm(7, 1) == 0xff \
+           and mn(8) == "mov" and isreg(8, 0, "ecx") and mem3(8, 1) == ("ebp", -4, 4) \
+           and mn(9) == "xor" and isreg(9, 0, "edx") and isreg(9, 1, "edx") \
+           and mn(10) == "mov" and mem3(10, 1) == ("ecx", off, 1) and regn(10, 0) == "dl" \
+           and mn(11) == "or" and isreg(11, 0, "edx") and isreg(11, 1, "eax") \
+           and mn(12) == "mov" and isreg(12, 0, "eax") and mem3(12, 1) == ("ebp", -4, 4) \
+           and mn(13) == "mov" and mem3(13, 0) == ("eax", off, 1) and regn(13, 1) == "dl":
+            return {"kind": "BIT_PACK", "off": off, "m32": m3 & 0xFFFFFFFF}
+    # bitfield pack: v &= ~K; v |= a (dword arg)
+    if n == 12 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
+       and mn(2) == "mov" and isreg(2, 0, "cl") and mem3(2, 1) and mem3(2, 1)[0] == "eax" and mem3(2, 1)[2] == 1:
+        off = mem3(2, 1)[1]; m3 = imm(3, 1)
+        if mn(3) == "and" and isreg(3, 0, "ecx") and m3 is not None \
+           and mn(4) == "mov" and isreg(4, 0, "edx") and mem3(4, 1) == ("ebp", -4, 4) \
+           and mn(5) == "mov" and mem3(5, 0) == ("edx", off, 1) and regn(5, 1) == "cl" \
+           and mn(6) == "mov" and isreg(6, 0, "eax") and mem3(6, 1) == ("ebp", -4, 4) \
+           and mn(7) == "xor" and isreg(7, 0, "ecx") and isreg(7, 1, "ecx") \
+           and mn(8) == "mov" and isreg(8, 0, "cl") and mem3(8, 1) == ("eax", off, 1) \
+           and mn(9) == "or" and isreg(9, 0, "ecx") and mem3(9, 1) == ("ebp", 8, 4) \
+           and mn(10) == "mov" and isreg(10, 0, "edx") and mem3(10, 1) == ("ebp", -4, 4) \
+           and mn(11) == "mov" and mem3(11, 0) == ("edx", off, 1) and regn(11, 1) == "cl":
+            return {"kind": "BIT_PACK_OR", "off": off, "m32": m3 & 0xFFFFFFFF}
+    # bitfield pack: v &= ~K; a <<= S; v |= a
+    if n == 17 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
+       and mn(2) == "mov" and isreg(2, 0, "cl") and mem3(2, 1) and mem3(2, 1)[0] == "eax" and mem3(2, 1)[2] == 1:
+        off = mem3(2, 1)[1]; m3 = imm(3, 1)
+        if mn(3) == "and" and isreg(3, 0, "ecx") and m3 is not None \
+           and mn(4) == "mov" and isreg(4, 0, "edx") and mem3(4, 1) == ("ebp", -4, 4) \
+           and mn(5) == "mov" and mem3(5, 0) == ("edx", off, 1) and regn(5, 1) == "cl" \
+           and mn(6) == "mov" and isreg(6, 0, "al") and mem3(6, 1) == ("ebp", 8, 1) \
+           and mn(7) == "shl" and isreg(7, 0, "al") and imm(7, 1) is not None \
+           and mn(8) == "mov" and mem3(8, 0) == ("ebp", 8, 1) and regn(8, 1) == "al" \
+           and mn(9) == "mov" and isreg(9, 0, "ecx") and mem3(9, 1) == ("ebp", 8, 4) \
+           and mn(10) == "and" and isreg(10, 0, "ecx") and imm(10, 1) == 0xff \
+           and mn(11) == "mov" and isreg(11, 0, "edx") and mem3(11, 1) == ("ebp", -4, 4) \
+           and mn(12) == "xor" and isreg(12, 0, "eax") and isreg(12, 1, "eax") \
+           and mn(13) == "mov" and isreg(13, 0, "al") and mem3(13, 1) == ("edx", off, 1) \
+           and mn(14) == "or" and isreg(14, 0, "eax") and isreg(14, 1, "ecx") \
+           and mn(15) == "mov" and isreg(15, 0, "ecx") and mem3(15, 1) == ("ebp", -4, 4) \
+           and mn(16) == "mov" and mem3(16, 0) == ("ecx", off, 1) and regn(16, 1) == "al":
+            return {"kind": "BIT_PACK_SHIFT", "off": off, "m32": m3 & 0xFFFFFFFF, "sh": imm(7, 1)}
+    # bitfield pack: v = b; v <<= S; v |= a
+    if n == 16 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "mov" and isreg(1, 0, "cl") and mem3(1, 1) == ("ebp", 0xc, 1) \
+       and mn(2) == "mov" and mem3(2, 0) and mem3(2, 0)[0] == "eax" and mem3(2, 0)[2] == 1 and regn(2, 1) == "cl":
+        off = mem3(2, 0)[1]
+        if mn(3) == "mov" and isreg(3, 0, "edx") and mem3(3, 1) == ("ebp", -4, 4) \
+           and mn(4) == "mov" and isreg(4, 0, "al") and mem3(4, 1) == ("edx", off, 1) \
+           and mn(5) == "shl" and isreg(5, 0, "al") and imm(5, 1) is not None \
+           and mn(6) == "mov" and isreg(6, 0, "ecx") and mem3(6, 1) == ("ebp", -4, 4) \
+           and mn(7) == "mov" and mem3(7, 0) == ("ecx", off, 1) and regn(7, 1) == "al" \
+           and mn(8) == "mov" and isreg(8, 0, "edx") and mem3(8, 1) == ("ebp", 8, 4) \
+           and mn(9) == "and" and isreg(9, 0, "edx") and imm(9, 1) == 0xff \
+           and mn(10) == "mov" and isreg(10, 0, "eax") and mem3(10, 1) == ("ebp", -4, 4) \
+           and mn(11) == "xor" and isreg(11, 0, "ecx") and isreg(11, 1, "ecx") \
+           and mn(12) == "mov" and isreg(12, 0, "cl") and mem3(12, 1) == ("eax", off, 1) \
+           and mn(13) == "or" and isreg(13, 0, "ecx") and isreg(13, 1, "edx") \
+           and mn(14) == "mov" and isreg(14, 0, "edx") and mem3(14, 1) == ("ebp", -4, 4) \
+           and mn(15) == "mov" and mem3(15, 0) == ("edx", off, 1) and regn(15, 1) == "cl":
+            return {"kind": "BIT_PACK_BYTE3", "off": off, "sh": imm(5, 1)}
     # multi constant field stores: (mov R,[ebp-4]; mov [R+off],imm)+ [; mov eax,[ebp-4]]
     if n >= 4:
         lim = n
@@ -635,6 +790,93 @@ for idx, s in enumerate(specs):
         stmts = " ".join("%s = a%d;" % (items[j]["name"], j) for j in range(len(items)))
         lines.append("struct S%d { %s void f(%s); };" % (idx, " ".join(decls), params))
         lines.append("void S%d::f(%s) { %s }" % (idx, params, stmts))
+        continue
+    if k in ("BIT_PACK", "BIT_PACK_OR", "BIT_PACK_SHIFT"):
+        K = (~s["m32"]) & 0xFFFFFFFF
+        if K > 0xFFFF:
+            continue
+        at = "int" if k == "BIT_PACK_OR" else "unsigned char"
+        body = "v &= ~0x%X; " % K
+        if k == "BIT_PACK_SHIFT":
+            body += "a <<= %d; " % s["sh"]
+        body += "v |= a;"
+        lines.append("struct S%d { %sunsigned char v; void f(%s a); };" % (idx, padx(s["off"]), at))
+        lines.append("void S%d::f(%s a) { %s }" % (idx, at, body))
+        continue
+    if k == "BIT_PACK_BYTE3":
+        lines.append("struct S%d { %sunsigned char v; void f(unsigned char a, unsigned char b); };" % (idx, padx(s["off"])))
+        lines.append("void S%d::f(unsigned char a, unsigned char b) { v = b; v <<= %d; v |= a; }" % (idx, s["sh"]))
+        continue
+    if k == "COPY_FIELD2":
+        pairs = s["pairs"]
+        offs = sorted({o for pr in pairs for o in pr})
+        name = {o: "v%d" % j for j, o in enumerate(offs)}
+        pos = 0
+        decls = []
+        bad = False
+        for o in offs:
+            if o < pos:
+                bad = True; break
+            if o > pos:
+                decls.append("char g%d[%d];" % (o, o - pos))
+            decls.append("char %s;" % name[o])
+            pos = o + 1
+        if bad:
+            continue
+        stmts = " ".join("%s = %s;" % (name[d], name[src]) for src, d in pairs)
+        lines.append("struct S%d { %s void f(); };" % (idx, " ".join(decls)))
+        lines.append("void S%d::f() { %s }" % (idx, stmts))
+        continue
+    if k == "COPY_PTR_BYTES2":
+        offs = sorted({s["s0"], s["s1"]})
+        name = {o: "v%d" % j for j, o in enumerate(offs)}
+        pos = 0
+        decls = []
+        bad = False
+        for o in offs:
+            if o < pos:
+                bad = True; break
+            if o > pos:
+                decls.append("char g%d[%d];" % (o, o - pos))
+            decls.append("char %s;" % name[o])
+            pos = o + 1
+        if bad:
+            continue
+        lines.append("struct S%d { %s void f(char* a, char* b); };" % (idx, " ".join(decls)))
+        lines.append("void S%d::f(char* a, char* b) { *a = %s; *b = %s; }" % (idx, name[s["s0"]], name[s["s1"]]))
+        continue
+    if k == "COPY_TO_ARG2":
+        lines.append("struct Q%d { int a, b; };" % idx)
+        lines.append("struct S%d { void f(Q%d* p); };" % (idx, idx))
+        lines.append("void S%d::f(Q%d* p) { *(Q%d*)((char*)this + %d) = *p; }" % (idx, idx, idx, s["doff"]))
+        continue
+    if k == "COPY_FROM_THIS2":
+        lines.append("struct Q%d { int a, b; };" % idx)
+        lines.append("struct S%d { Q%d* f(Q%d* p); };" % (idx, idx, idx))
+        lines.append("Q%d* S%d::f(Q%d* p) { *p = *(Q%d*)this; return p; }" % (idx, idx, idx, idx))
+        continue
+    if k == "COPY_16":
+        lines.append("struct Q%d { int a, b, c, d; };" % idx)
+        lines.append("struct S%d { void f(Q%d* p); };" % (idx, idx))
+        lines.append("void S%d::f(Q%d* p) { *(Q%d*)((char*)this + %d) = *p; }" % (idx, idx, idx, s["doff"]))
+        continue
+    if k == "ARR_2D_STRUCT":
+        D, STR = s["inner"], s["stride"]
+        neg = STR - D
+        if D < 0 or neg <= 0 or neg % 4:
+            continue
+        lines.append("struct E%d { char g[%d]; int x[%d]; };" % (idx, D, neg // 4))
+        lines.append("struct S%d { %sE%d a[1]; int f(unsigned char i, unsigned char j); };" % (idx, padx(s["off"]), idx))
+        lines.append("int S%d::f(unsigned char i, unsigned char j) { return a[i].x[j]; }" % idx)
+        continue
+    if k == "FIELD_SHL_ADD":
+        T = "unsigned short" if s["mask"] == 0xffff else "unsigned char"
+        lines.append("struct S%d { %sint v; int f(%s a); };" % (idx, padx(s["off"]), T))
+        lines.append("int S%d::f(%s a) { return (a << %d) + v; }" % (idx, T, s["sh"]))
+        continue
+    if k == "ARG_MUL_ADD":
+        lines.append("struct S%d { %sint v; int f(unsigned char a); };" % (idx, padx(s["off"])))
+        lines.append("int S%d::f(unsigned char a) { return a*%d + v; }" % (idx, s["k"]))
         continue
     T = TYPE[s["kind"]]
     off = s["off"]
