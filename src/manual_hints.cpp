@@ -81,3 +81,9 @@ void S45EF2E::f() { g(); if (!impPalA(f8)) { } else { impPalB(f8, f4); impPalC(h
 
 struct S45DF44 { char* ptr; char g4[4]; unsigned f8; unsigned fc; char* f(char c); };
 char* S45DF44::f(char c) { char* p = ptr; while (*p != c) { if (*p++ == 0 || (unsigned)p > f8 + fc) return 0; } ptr = p; return p; }
+
+struct S45E058 { char* ptr; char g4[4]; unsigned f8; unsigned fc; unsigned char g(char); char* f(); };
+char* S45E058::f() { char* p = ptr; while (!g(*p)) { if (*p++ == 0 || (unsigned)p > f8 + fc) return 0; } if (p[-1] == '-') p--; ptr = p; return p; }
+
+struct S45E352 { char* ptr; char* f4; char* g(); unsigned char h(char); bool f(char* out); };
+bool S45E352::f(char* out) { f4 = ptr; ptr = g(); if (ptr != 0) { while (h(*ptr)) { *out++ = *ptr++; } *out = 0; return 1; } else { ptr = f4; return 0; } }

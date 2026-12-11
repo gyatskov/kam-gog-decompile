@@ -3570,6 +3570,18 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x45e058",
+  "sym": "?f@S45E058@@QAEPADXZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x45e352",
+  "sym": "?f@S45E352@@QAE_NPAD@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x45e780",
   "sym": "??0P95@@QAE@H@Z",
   "match": 100.0,
