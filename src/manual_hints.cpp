@@ -93,3 +93,14 @@ bool S45E3D3::f(char* out) { f4 = ptr; ptr = g(); if (ptr != 0) { while (h(*ptr)
 
 struct S45E11E { char* ptr; char* f4; char* g(); unsigned char h(char); bool f(int* out); };
 bool S45E11E::f(int* out) { int neg = 0; f4 = ptr; ptr = g(); if (ptr != 0) { if (*ptr == '-') { neg = 1; ptr++; } *out = 0; while (h(*ptr)) { *out = *out * 10 + (unsigned char)*ptr - '0'; ptr++; } if (neg) *out *= -1; return 1; } else { ptr = f4; return 0; } }
+
+extern "C" __declspec(dllimport) void* __stdcall CreateThread(void*, unsigned, unsigned(__stdcall*)(void*), void*, unsigned, unsigned*);
+extern "C" __declspec(dllimport) int __stdcall GetExitCodeThread(void*, unsigned*);
+extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
+extern "C" __declspec(dllimport) void __stdcall impThr(void*);
+unsigned __stdcall thrProc458E51(void*) { return 0; }
+static int tThr;
+struct S458E51 { char g0[0x9b]; void* handle; unsigned tid; int f(); };
+int S458E51::f() { handle = CreateThread(0, 0, thrProc458E51, this, 0, &tid); impThr(&tThr); return handle != 0; }
+struct S458E9F { char g0[0x9b]; void* handle; void f(); };
+void S458E9F::f() { if (handle != 0) { unsigned ec; while (!GetExitCodeThread(handle, &ec)) { } CloseHandle(handle); impThr(&tThr); } handle = 0; }

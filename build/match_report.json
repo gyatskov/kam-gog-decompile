@@ -3270,6 +3270,18 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x458e51",
+  "sym": "?f@S458E51@@QAEHXZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x458e9f",
+  "sym": "?f@S458E9F@@QAEXXZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x45a606",
   "sym": "?f@S410@@QAEXXZ",
   "match": 100.0,
