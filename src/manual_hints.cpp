@@ -140,6 +140,19 @@ struct Local451526 { int x, y; Local451526(int); ~Local451526(); };
 struct S451526 { char g0[0x30]; int f30; void g(); void h(void*); S451526(int arg); };
 S451526::S451526(int arg) { g(); Local451526 local(arg); h(&local); f30 = 1; }
 
+extern "C" int __cdecl fnSpr4848D9(char*, const char*, ...);
+extern "C" void __stdcall fnA4848D9(void*);
+extern "C" void* __stdcall fnB4848D9(char*, int, int);
+extern "C" void __stdcall fnC4848D9(void*, void*, int);
+extern "C" void __stdcall fnD4848D9(int, void*);
+extern "C" void __stdcall fnE4848D9(int, int);
+static char gFmt4848D9[4];
+static void* gP14848D9;
+static void* gP24848D9;
+static int gOff4848D9;
+void f4848D9(unsigned short a) { char buf[0x190]; fnSpr4848D9(buf, gFmt4848D9, a); if (gP14848D9 != 0) fnA4848D9(gP14848D9); gP24848D9 = fnB4848D9(buf, 0x29, 0); fnC4848D9(gP24848D9, &gOff4848D9, 0); fnD4848D9(0xc, gP24848D9); fnE4848D9(0xc, -1); }
+
+
 
 
 
