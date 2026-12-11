@@ -1632,6 +1632,70 @@ def classify2(insns):
         src, dst = mem3(2, 1)[1], mem3(3, 0)[1]
         if mem3(5, 0)[1] == dst:
             return {"kind": "COPY_TEST", "src": src, "dst": dst}
+    # if (p) G(p); h();
+    if n == 10 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "cmp" and mem3(1, 0) and mem3(1, 0)[0] == "eax" \
+       and mem3(1, 0)[2] == 4 and imm(1, 1) == 0 \
+       and mn(2) == "je" and imm(2, 0) is not None \
+       and mn(3) == "mov" and isreg(3, 0, "ecx") and mem3(3, 1) == ("ebp", -4, 4) \
+       and mn(4) == "mov" and isreg(4, 0, "edx") and mem3(4, 1) \
+       and mem3(4, 1)[0] == "ecx" and mem3(4, 1)[2] == 4 \
+       and mn(5) == "push" and isreg(5, 0, "edx") \
+       and mn(6) == "call" \
+       and mn(7) == "add" and isreg(7, 0, "esp") and imm(7, 1) == 4 \
+       and mn(8) == "mov" and isreg(8, 0, "ecx") and mem3(8, 1) == ("ebp", -4, 4) \
+       and mn(9) == "call":
+        o = mem3(1, 0)[1]
+        if mem3(4, 1)[1] == o:
+            off = 0
+            offs = []
+            for x in insns:
+                offs.append(off)
+                off += x.size
+            hi = imm(2, 0) == off
+            return {"kind": "GUARD_CALL_THEN_CALL", "o": o, "hi": hi}
+    # if (a != v) { v = a; h(); }
+    if n == 9 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "mov" and isreg(1, 0, "ecx") and mem3(1, 1) == ("ebp", 8, 4) \
+       and mn(2) == "cmp" and isreg(2, 0, "ecx") and mem3(2, 1) \
+       and mem3(2, 1)[0] == "eax" and mem3(2, 1)[2] == 4 \
+       and mn(3) == "je" and imm(3, 0) is not None \
+       and mn(4) == "mov" and isreg(4, 0, "edx") and mem3(4, 1) == ("ebp", -4, 4) \
+       and mn(5) == "mov" and isreg(5, 0, "eax") and mem3(5, 1) == ("ebp", 8, 4) \
+       and mn(6) == "mov" and mem3(6, 0) and mem3(6, 0)[0] == "edx" \
+       and mem3(6, 0)[2] == 4 and isreg(6, 1, "eax") \
+       and mn(7) == "mov" and isreg(7, 0, "ecx") and mem3(7, 1) == ("ebp", -4, 4) \
+       and mn(8) == "call":
+        o = mem3(2, 1)[1]
+        if mem3(6, 0)[1] == o:
+            return {"kind": "SET_IF_CHANGED_CALL", "o": o}
+    # return (g() & M) == K;
+    if n == 7 and mn(0) == "mov" and isreg(0, 0, "ecx") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "call" \
+       and mn(2) == "and" and isreg(2, 0, "eax") and imm(2, 1) is not None \
+       and mn(3) == "xor" and isreg(3, 0, "ecx") and isreg(3, 1, "ecx") \
+       and mn(4) == "cmp" and isreg(4, 0, "eax") and imm(4, 1) is not None \
+       and mn(5) == "sete" and isreg(5, 0, "cl") \
+       and mn(6) == "mov" and isreg(6, 0, "eax") and isreg(6, 1, "ecx"):
+        return {"kind": "CALL_CMP_SETE", "m": imm(2, 1), "k": imm(4, 1)}
+    # if (a != w) { w = a; h(); }  (word)
+    if n == 12 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "and" and isreg(1, 0, "eax") and imm(1, 1) == 0xffff \
+       and mn(2) == "mov" and isreg(2, 0, "ecx") and mem3(2, 1) == ("ebp", -4, 4) \
+       and mn(3) == "xor" and isreg(3, 0, "edx") and isreg(3, 1, "edx") \
+       and mn(4) == "mov" and isreg(4, 0, "dx") and mem3(4, 1) \
+       and mem3(4, 1)[0] == "ecx" and mem3(4, 1)[2] == 2 \
+       and mn(5) == "cmp" and isreg(5, 0, "eax") and isreg(5, 1, "edx") \
+       and mn(6) == "je" and imm(6, 0) is not None \
+       and mn(7) == "mov" and isreg(7, 0, "eax") and mem3(7, 1) == ("ebp", -4, 4) \
+       and mn(8) == "mov" and isreg(8, 0, "cx") and mem3(8, 1) == ("ebp", 8, 2) \
+       and mn(9) == "mov" and mem3(9, 0) and mem3(9, 0)[0] == "eax" \
+       and mem3(9, 0)[2] == 2 and isreg(9, 1, "cx") \
+       and mn(10) == "mov" and isreg(10, 0, "ecx") and mem3(10, 1) == ("ebp", -4, 4) \
+       and mn(11) == "call":
+        o = mem3(4, 1)[1]
+        if mem3(9, 0)[1] == o:
+            return {"kind": "SET_IF_CHANGED_CALL_WORD", "o": o}
     return None
 
 
@@ -2057,6 +2121,29 @@ for idx, s in enumerate(specs):
             cur = off + 4
         lines.append("struct S%d { %schar f(); };" % (idx, decl))
         lines.append("char S%d::f() { dst = src; return dst != 0; }" % idx)
+        continue
+    if k == "GUARD_CALL_THEN_CALL":
+        lines.append("extern \"C\" void fn%d(void*);" % idx)
+        p = ("char g%d[%d]; " % (idx, s["o"])) if s["o"] else ""
+        lines.append("struct S%d { %svoid* p; void h(); void f(); };" % (idx, p))
+        if s.get("hi"):
+            lines.append("void S%d::f() { if (p) { fn%d(p); h(); } }" % (idx, idx))
+        else:
+            lines.append("void S%d::f() { if (p) fn%d(p); h(); }" % (idx, idx))
+        continue
+    if k == "SET_IF_CHANGED_CALL":
+        p = ("char g%d[%d]; " % (idx, s["o"])) if s["o"] else ""
+        lines.append("struct S%d { %sint v; void h(); void f(int a); };" % (idx, p))
+        lines.append("void S%d::f(int a) { if (a != v) { v = a; h(); } }" % idx)
+        continue
+    if k == "CALL_CMP_SETE":
+        lines.append("struct S%d { int g(); int f(); };" % idx)
+        lines.append("int S%d::f() { return (g() & %d) == %d; }" % (idx, s["m"], s["k"]))
+        continue
+    if k == "SET_IF_CHANGED_CALL_WORD":
+        p = ("char g%d[%d]; " % (idx, s["o"])) if s["o"] else ""
+        lines.append("struct S%d { %sunsigned short w; void h(); void f(unsigned short a); };" % (idx, p))
+        lines.append("void S%d::f(unsigned short a) { if (a != w) { w = a; h(); } }" % idx)
         continue
     if k == "RET_CONST":
         np = s.get("retn", 0) // 4

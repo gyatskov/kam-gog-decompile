@@ -647,6 +647,13 @@
 "retn": 0
 },
 {
+"kind": "CALL_CMP_SETE",
+"m": 255,
+"k": 59,
+"ea": 4254080,
+"retn": 0
+},
+{
 "ea": 4254128,
 "kind": "GET_BYTE",
 "off": 5,
@@ -1024,6 +1031,13 @@
 "off": 15,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "CALL_CMP_SETE",
+"m": 255,
+"k": 57,
+"ea": 4284112,
+"retn": 0
 },
 {
 "kind": "FIELD_ARG",
@@ -1516,6 +1530,13 @@
 "ret": 0
 },
 {
+"kind": "GUARD_CALL_THEN_CALL",
+"o": 20,
+"hi": false,
+"ea": 4321341,
+"retn": 0
+},
+{
 "kind": "MULTI_SET",
 "fields": [
 {
@@ -1580,6 +1601,13 @@
 "k": 65244,
 "ea": 4322464,
 "retn": 4
+},
+{
+"kind": "GUARD_CALL_THEN_CALL",
+"o": 1,
+"hi": true,
+"ea": 4323298,
+"retn": 0
 },
 {
 "kind": "MULTI_SET",
@@ -1889,6 +1917,13 @@
 "off": 16,
 "imm": 25,
 "ret": 0
+},
+{
+"kind": "CALL_CMP_SETE",
+"m": 255,
+"k": 2,
+"ea": 4394640,
+"retn": 0
 },
 {
 "kind": "GET_INT",
@@ -2303,6 +2338,12 @@
 "retn": 0
 },
 {
+"kind": "SET_IF_CHANGED_CALL",
+"o": 36,
+"ea": 4418654,
+"retn": 4
+},
+{
 "ea": 4418695,
 "kind": "SETIFCALL_DWORD_A",
 "off": 40,
@@ -2329,6 +2370,13 @@
 "off": 32,
 "imm": 0,
 "ret": 0
+},
+{
+"kind": "GUARD_CALL_THEN_CALL",
+"o": 57,
+"hi": false,
+"ea": 4421082,
+"retn": 0
 },
 {
 "kind": "MULTI_SET",
@@ -2385,11 +2433,23 @@
 "ret": 4
 },
 {
+"kind": "SET_IF_CHANGED_CALL",
+"o": 52,
+"ea": 4421257,
+"retn": 4
+},
+{
 "ea": 4421341,
 "kind": "SETIFCALL_DWORD_A",
 "off": 40,
 "imm": null,
 "ret": 4
+},
+{
+"kind": "SET_IF_CHANGED_CALL",
+"o": 32,
+"ea": 4421382,
+"retn": 4
 },
 {
 "kind": "MULTI_SET",
@@ -2433,6 +2493,12 @@
 "ret": 4
 },
 {
+"kind": "SET_IF_CHANGED_CALL",
+"o": 40,
+"ea": 4422724,
+"retn": 4
+},
+{
 "kind": "MULTI_SET",
 "fields": [
 {
@@ -2452,6 +2518,13 @@
 }
 ],
 "ea": 4424233,
+"retn": 0
+},
+{
+"kind": "GUARD_CALL_THEN_CALL",
+"o": 32,
+"hi": false,
+"ea": 4424374,
 "retn": 0
 },
 {
@@ -2494,6 +2567,13 @@
 "ret": 0
 },
 {
+"kind": "GUARD_CALL_THEN_CALL",
+"o": 40,
+"hi": false,
+"ea": 4427344,
+"retn": 0
+},
+{
 "kind": "MULTI_SET",
 "fields": [
 {
@@ -2523,6 +2603,25 @@
 }
 ],
 "ea": 4427387,
+"retn": 0
+},
+{
+"kind": "SET_IF_CHANGED_CALL",
+"o": 44,
+"ea": 4427448,
+"retn": 4
+},
+{
+"kind": "SET_IF_CHANGED_CALL",
+"o": 48,
+"ea": 4427489,
+"retn": 4
+},
+{
+"kind": "GUARD_CALL_THEN_CALL",
+"o": 32,
+"hi": false,
+"ea": 4429128,
 "retn": 0
 },
 {
@@ -2567,6 +2666,18 @@
 ],
 "ea": 4429933,
 "retn": 0
+},
+{
+"kind": "SET_IF_CHANGED_CALL_WORD",
+"o": 34,
+"ea": 4430719,
+"retn": 4
+},
+{
+"kind": "SET_IF_CHANGED_CALL_WORD",
+"o": 32,
+"ea": 4430772,
+"retn": 4
 },
 {
 "kind": "OR_FIELD",
@@ -3478,6 +3589,13 @@
 "retn": 0
 },
 {
+"kind": "GUARD_CALL_THEN_CALL",
+"o": 13,
+"hi": false,
+"ea": 4571584,
+"retn": 0
+},
+{
 "ea": 4571888,
 "kind": "CALL_SEQ",
 "off": 1,
@@ -3949,11 +4067,32 @@
 "retn": 0
 },
 {
+"kind": "GUARD_CALL_THEN_CALL",
+"o": 32,
+"hi": false,
+"ea": 4666712,
+"retn": 0
+},
+{
 "ea": 4668314,
 "kind": "SET_DWORD_C",
 "off": 32,
 "imm": 0,
 "ret": 0
+},
+{
+"kind": "GUARD_CALL_THEN_CALL",
+"o": 32,
+"hi": false,
+"ea": 4668438,
+"retn": 0
+},
+{
+"kind": "GUARD_CALL_THEN_CALL",
+"o": 32,
+"hi": false,
+"ea": 4669235,
+"retn": 0
 },
 {
 "kind": "MULTI_SET",
@@ -3985,6 +4124,13 @@
 }
 ],
 "ea": 4669278,
+"retn": 0
+},
+{
+"kind": "GUARD_CALL_THEN_CALL",
+"o": 32,
+"hi": false,
+"ea": 4670497,
 "retn": 0
 },
 {
@@ -4029,6 +4175,13 @@
 }
 ],
 "ea": 4671669,
+"retn": 0
+},
+{
+"kind": "GUARD_CALL_THEN_CALL",
+"o": 36,
+"hi": false,
+"ea": 4672985,
 "retn": 0
 },
 {
@@ -4919,6 +5072,13 @@
 "retn": 8
 },
 {
+"kind": "GUARD_CALL_THEN_CALL",
+"o": 12,
+"hi": false,
+"ea": 4767693,
+"retn": 0
+},
+{
 "kind": "MULTI_SET",
 "fields": [
 {
@@ -5263,6 +5423,13 @@
 "retn": 4
 },
 {
+"kind": "GUARD_CALL_THEN_CALL",
+"o": 32,
+"hi": false,
+"ea": 4800313,
+"retn": 0
+},
+{
 "ea": 4800356,
 "kind": "SET_DWORD_C",
 "off": 32,
@@ -5356,6 +5523,13 @@
 }
 ],
 "ea": 4806063,
+"retn": 0
+},
+{
+"kind": "GUARD_CALL_THEN_CALL",
+"o": 26,
+"hi": false,
+"ea": 4806451,
 "retn": 0
 },
 {
