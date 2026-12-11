@@ -15,9 +15,12 @@ PP toolchain installed at C:\tools\vc6_9044 (from nolffan/toolchains msvc-6.00-9
 Build/match with: check.bat <src.cpp> <out.obj> <ann.json>  (uses vc6pp_env.bat)
 
 Progress: 870 functions matched byte-exact (see build/match_report.json).
+
 Recovered type: Obj (src/types.h). Pattern families in src/patterns*.cpp.
+
 Bulk accessor sweep: tools/_accessor_gen.py auto-generates matching C++ for simple
   thiscall getters/setters/const-setters/compare-setcc, indexed array/pointer/2D accessors,
   bitfield extract/assign, multi-field constant inits, arg->field setters, and
   call/forwarder wrappers (src/accessors_auto.cpp, built by tools/_accessor_map.py).
+
 Note: Hex-Rays return types are unreliable; many "return this" funcs are void.
