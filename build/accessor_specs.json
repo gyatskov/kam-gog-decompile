@@ -518,6 +518,15 @@
 "retn": 0
 },
 {
+"kind": "BIT_EXTRACT",
+"off": 0,
+"mask": 192,
+"shr": 6,
+"sar": "sar",
+"ea": 4253968,
+"retn": 0
+},
+{
 "kind": "GET_INT",
 "off": 21,
 "sz": 1,
@@ -912,6 +921,13 @@
 "ret": 4
 },
 {
+"kind": "ARG_AND_FIELD",
+"off": 4,
+"sz": 1,
+"ea": 4299744,
+"retn": 4
+},
+{
 "ea": 4299792,
 "kind": "GET_BYTE",
 "off": 16,
@@ -1280,6 +1296,13 @@
 "retn": 8
 },
 {
+"kind": "BOOL_FIELD",
+"off": 24,
+"mask": null,
+"ea": 4334336,
+"retn": 0
+},
+{
 "kind": "ARG_FIELD_SEQ",
 "sets": [
 {
@@ -1439,6 +1462,15 @@
 "retn": 0
 },
 {
+"kind": "BIT_EXTRACT",
+"off": 3,
+"mask": 12,
+"shr": 2,
+"sar": "sar",
+"ea": 4394768,
+"retn": 0
+},
+{
 "ea": 4394816,
 "kind": "GET_BYTE",
 "off": 56,
@@ -1487,6 +1519,13 @@
 "retn": 4
 },
 {
+"kind": "ARG_AND_FIELD",
+"off": 39,
+"sz": 1,
+"ea": 4395088,
+"retn": 4
+},
+{
 "ea": 4395499,
 "kind": "CALL_SEQ",
 "off": 2,
@@ -1505,6 +1544,13 @@
 "ret_this": false,
 "ret": 4,
 "ea": 4402354
+},
+{
+"kind": "BOOL_FIELD",
+"off": 240,
+"mask": null,
+"ea": 4404272,
+"retn": 0
 },
 {
 "ea": 4404320,
@@ -1617,6 +1663,13 @@
 "off": 56,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "ARG_AND_FIELD",
+"off": 21,
+"sz": 2,
+"ea": 4415040,
+"retn": 4
 },
 {
 "ea": 4415088,
@@ -2088,6 +2141,13 @@
 "ret": 0
 },
 {
+"kind": "BOOL_FIELD",
+"off": 21,
+"mask": 4,
+"ea": 4434560,
+"retn": 0
+},
+{
 "ea": 4434608,
 "kind": "SET_WORD_A",
 "off": 26,
@@ -2434,6 +2494,15 @@
 "off": 14,
 "imm": 0,
 "ret": 0
+},
+{
+"kind": "BIT_EXTRACT",
+"off": 22,
+"mask": 48,
+"shr": 4,
+"sar": "sar",
+"ea": 4522976,
+"retn": 0
 },
 {
 "ea": 4523136,

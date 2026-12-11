@@ -292,6 +292,42 @@ def classify2(insns):
             sets.append({"off": o.mem.disp, "sz": o.size, "disp": D})
         if ok and len(sets) >= 2 and all(sets[j]["disp"] == 8 + 4 * j for j in range(len(sets))):
             return {"kind": "ARG_FIELD_SEQ", "sets": sets}
+    # bitfield extract: return (v & MASK) >> SHR
+    if n == 6 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
+       and mn(2) == "mov" and isreg(2, 0, "cl") and mem3(2, 1) and mem3(2, 1)[0] == "eax" and mem3(2, 1)[2] == 1 \
+       and mn(3) == "mov" and isreg(3, 0, "eax") and isreg(3, 1, "ecx") \
+       and mn(4) == "and" and isreg(4, 0, "eax") and imm(4, 1) is not None \
+       and mn(5) in ("sar", "shr") and isreg(5, 0, "eax") and imm(5, 1) is not None:
+        return {"kind": "BIT_EXTRACT", "off": mem3(2, 1)[1], "mask": imm(4, 1), "shr": imm(5, 1), "sar": mn(5)}
+    # return v & a (byte/word field)
+    if n == 7 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
+       and mn(2) == "mov" and regn(2, 0) in ("cl", "cx") and mem3(2, 1) and mem3(2, 1)[0] == "eax" \
+       and mn(3) == "mov" and isreg(3, 0, "eax") and isreg(3, 1, "ecx") \
+       and mn(4) == "mov" and isreg(4, 0, "edx") and mem3(4, 1) == ("ebp", 8, 4) \
+       and mn(5) == "and" and isreg(5, 0, "edx") and imm(5, 1) in (0xff, 0xffff) \
+       and mn(6) == "and" and isreg(6, 0, "eax") and isreg(6, 1, "edx"):
+        sz = 1 if regn(2, 0) == "cl" else 2
+        return {"kind": "ARG_AND_FIELD", "off": mem3(2, 1)[1], "sz": sz}
+    # return v != 0  /  (v & MASK) != 0
+    if n == 7 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
+       and mn(2) == "mov" and isreg(2, 0, "cx") and mem3(2, 1) and mem3(2, 1)[0] == "eax" \
+       and mn(3) == "mov" and isreg(3, 0, "eax") and isreg(3, 1, "ecx") \
+       and mn(4) == "neg" and isreg(4, 0, "eax") \
+       and mn(5) == "sbb" and isreg(5, 0, "eax") and isreg(5, 1, "eax") \
+       and mn(6) == "neg" and isreg(6, 0, "eax"):
+        return {"kind": "BOOL_FIELD", "off": mem3(2, 1)[1], "mask": None}
+    if n == 8 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
+       and mn(2) == "mov" and isreg(2, 0, "cx") and mem3(2, 1) and mem3(2, 1)[0] == "eax" \
+       and mn(3) == "mov" and isreg(3, 0, "eax") and isreg(3, 1, "ecx") \
+       and mn(4) == "and" and isreg(4, 0, "eax") and imm(4, 1) is not None \
+       and mn(5) == "neg" and isreg(5, 0, "eax") \
+       and mn(6) == "sbb" and isreg(6, 0, "eax") and isreg(6, 1, "eax") \
+       and mn(7) == "inc" and isreg(7, 0, "eax"):
+        return {"kind": "BOOL_FIELD", "off": mem3(2, 1)[1], "mask": imm(4, 1)}
     # multi constant field stores: (mov R,[ebp-4]; mov [R+off],imm)+ [; mov eax,[ebp-4]]
     if n >= 4:
         lim = n
@@ -561,6 +597,23 @@ for idx, s in enumerate(specs):
         sg = "-" if s["op"] == "sub" else "+"
         lines.append("struct S%d { %sint v; int f(int a); };" % (idx, padx(s["off"])))
         lines.append("int S%d::f(int a) { return a %s v*%d; }" % (idx, sg, s["k"]))
+        continue
+    if k == "BIT_EXTRACT":
+        lines.append("struct S%d { %sunsigned char v; int f(); };" % (idx, padx(s["off"])))
+        lines.append("int S%d::f() { return (v & 0x%X) >> %d; }" % (idx, s["mask"], s["shr"]))
+        continue
+    if k == "ARG_AND_FIELD":
+        T = "unsigned char" if s["sz"] == 1 else "unsigned short"
+        lines.append("struct S%d { %s%s v; int f(%s a); };" % (idx, padx(s["off"]), T, T))
+        lines.append("int S%d::f(%s a) { return v & a; }" % (idx, T))
+        continue
+    if k == "BOOL_FIELD":
+        if s["mask"] is None:
+            expr = "v != 0"
+        else:
+            expr = "(v & 0x%X) == 0" % s["mask"]
+        lines.append("struct S%d { %sunsigned short v; int f(); };" % (idx, padx(s["off"])))
+        lines.append("int S%d::f() { return %s; }" % (idx, expr))
         continue
     if k == "ARG_FIELD_SEQ":
         sets = s["sets"]
