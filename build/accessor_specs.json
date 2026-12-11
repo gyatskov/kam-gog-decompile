@@ -566,6 +566,12 @@
 "retn": 4
 },
 {
+"kind": "DELEG_SUB_ARG16",
+"k": 1652,
+"ea": 4253664,
+"retn": 4
+},
+{
 "kind": "GET_INT",
 "off": 37,
 "sz": 1,
@@ -746,6 +752,12 @@
 "off": 54,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "DELEG_SEQ_K",
+"k": 60,
+"ea": 4256826,
+"retn": 4
 },
 {
 "ea": 4267632,
@@ -1091,6 +1103,12 @@
 "retn": 4
 },
 {
+"kind": "DELEG_SEQ_K",
+"k": 6,
+"ea": 4295770,
+"retn": 4
+},
+{
 "ea": 4295815,
 "kind": "CALL_SEQ",
 "off": 2,
@@ -1346,6 +1364,12 @@
 "retn": 4
 },
 {
+"kind": "DELEG_SEQ_K",
+"k": 10,
+"ea": 4316138,
+"retn": 4
+},
+{
 "ea": 4316183,
 "kind": "CALL_SEQ",
 "off": 2,
@@ -1446,6 +1470,12 @@
 "kind": "ARR_INC_WORD",
 "off": 3,
 "ea": 4326318,
+"retn": 4
+},
+{
+"kind": "DELEG_SEQ_K",
+"k": 115,
+"ea": 4326367,
 "retn": 4
 },
 {
@@ -1590,6 +1620,12 @@
 "ret": 0
 },
 {
+"kind": "DELEG_SEQ_K",
+"k": 192,
+"ea": 4351082,
+"retn": 4
+},
+{
 "ea": 4351130,
 "kind": "CALL_SEQ",
 "off": 2,
@@ -1608,6 +1644,12 @@
 "off": 865,
 "stride": 1022,
 "ea": 4352432,
+"retn": 4
+},
+{
+"kind": "DELEG_SEQ_K",
+"k": 58,
+"ea": 4374034,
 "retn": 4
 },
 {
@@ -1658,6 +1700,12 @@
 "mask": null,
 "ea": 4394688,
 "retn": 0
+},
+{
+"kind": "DELEG_SUB_ARG16",
+"k": 7862,
+"ea": 4394720,
+"retn": 4
 },
 {
 "kind": "BIT_EXTRACT",
@@ -1721,6 +1769,12 @@
 "off": 39,
 "sz": 1,
 "ea": 4395088,
+"retn": 4
+},
+{
+"kind": "DELEG_SEQ_K",
+"k": 244,
+"ea": 4395451,
 "retn": 4
 },
 {
@@ -2414,6 +2468,12 @@
 "ret": 0
 },
 {
+"kind": "DELEG_SEQ_K",
+"k": 11,
+"ea": 4437482,
+"retn": 4
+},
+{
 "ea": 4437670,
 "kind": "SET_DWORD_C",
 "off": 32,
@@ -2490,6 +2550,12 @@
 "off": 67,
 "imm": null,
 "ret": 4
+},
+{
+"kind": "DELEG_CONST_ARG",
+"k": 40,
+"ea": 4459753,
+"retn": 0
 },
 {
 "kind": "ARG_MUL_ADD",
@@ -3442,6 +3508,12 @@
 "ret": 0
 },
 {
+"kind": "DELEG_PTR_ARG16",
+"k": 948,
+"ea": 4661296,
+"retn": 4
+},
+{
 "ea": 4661344,
 "kind": "CALL_SEQ_RET",
 "off": 1,
@@ -3934,11 +4006,30 @@
 "ret": 4
 },
 {
+"kind": "DELEG_ARG_THIS",
+"k": 106,
+"ea": 4694016,
+"retn": 4
+},
+{
+"kind": "DELEG_ARG_THIS",
+"k": 106,
+"ea": 4694043,
+"retn": 4
+},
+{
 "ea": 4694368,
 "kind": "SET_DWORD_C",
 "off": 2,
 "imm": 255,
 "ret": 0
+},
+{
+"kind": "DELEG_SUB_NONE",
+"k": 4,
+"ret_this": false,
+"ea": 4694400,
+"retn": 0
 },
 {
 "kind": "ARR_SET",
@@ -3999,6 +4090,19 @@
 }
 ],
 "ea": 4695475,
+"retn": 0
+},
+{
+"kind": "DELEG_PTR_ARG16",
+"k": 67,
+"ea": 4697054,
+"retn": 4
+},
+{
+"kind": "DELEG_SUB_NONE",
+"k": 10,
+"ret_this": true,
+"ea": 4698336,
 "retn": 0
 },
 {
@@ -4129,6 +4233,18 @@
 "ret": 4
 },
 {
+"kind": "DELEG_ARG_THIS",
+"k": 1,
+"ea": 4710770,
+"retn": 4
+},
+{
+"kind": "DELEG_ARG_THIS",
+"k": 1,
+"ea": 4710797,
+"retn": 4
+},
+{
 "ea": 4711088,
 "kind": "CALLSET_BYTE_A",
 "off": 0,
@@ -4141,6 +4257,18 @@
 "off": 1,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "DELEG_ARG_THIS",
+"k": 1396,
+"ea": 4725811,
+"retn": 4
+},
+{
+"kind": "DELEG_ARG_THIS",
+"k": 1396,
+"ea": 4725841,
+"retn": 4
 },
 {
 "ea": 4729568,
@@ -4530,6 +4658,18 @@
 "ret": 0
 },
 {
+"kind": "DELEG_PTR_ARG32",
+"k": 848,
+"ea": 4781994,
+"retn": 4
+},
+{
+"kind": "DELEG_PTR_ARG32",
+"k": 848,
+"ea": 4782068,
+"retn": 4
+},
+{
 "ea": 4782373,
 "kind": "SET_WORD_A",
 "off": 872,
@@ -4541,6 +4681,12 @@
 "imm": 1,
 "ea": 4782501,
 "retn": 12
+},
+{
+"kind": "DELEG_PTR_NONE",
+"k": 848,
+"ea": 4782519,
+"retn": 0
 },
 {
 "kind": "MULTI_SET",

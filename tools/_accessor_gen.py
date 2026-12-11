@@ -1049,6 +1049,62 @@ def classify2(insns):
                 fields.append({"off": o.mem.disp, "sz": o.size, "imm": im})
             if ok and len(fields) >= 2:
                 return {"kind": "MULTI_SET_RET" if ret_this else "MULTI_SET", "fields": fields}
+    # this->g(); this->h(a, K, 0, 0)
+    if n == 9 and mn(0) == "mov" and isreg(0, 0, "ecx") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "call" and imm(1, 0) is not None \
+       and mn(2) == "push" and imm(2, 0) == 0 \
+       and mn(3) == "push" and imm(3, 0) == 0 \
+       and mn(4) == "push" and imm(4, 0) is not None \
+       and mn(5) == "mov" and isreg(5, 0, "eax") and mem3(5, 1) == ("ebp", 8, 4) \
+       and mn(6) == "push" and isreg(6, 0, "eax") \
+       and mn(7) == "mov" and isreg(7, 0, "ecx") and mem3(7, 1) == ("ebp", -4, 4) \
+       and mn(8) == "call" and imm(8, 0) is not None:
+        return {"kind": "DELEG_SEQ_K", "k": imm(4, 0)}
+    # a0->g(this, K)
+    if n == 5 and mn(0) == "push" and imm(0, 0) is not None \
+       and mn(1) == "mov" and isreg(1, 0, "eax") and mem3(1, 1) == ("ebp", -4, 4) \
+       and mn(2) == "push" and isreg(2, 0, "eax") \
+       and mn(3) == "mov" and isreg(3, 0, "ecx") and mem3(3, 1) == ("ebp", 8, 4) \
+       and mn(4) == "call" and imm(4, 0) is not None:
+        return {"kind": "DELEG_ARG_THIS", "k": imm(0, 0)}
+    # sub.g(a16) / p->g(a16)
+    if n == 5 and mn(0) == "mov" and isreg(0, 0, "ax") and mem3(0, 1) == ("ebp", 8, 2) \
+       and mn(1) == "push" and isreg(1, 0, "eax") \
+       and mn(2) == "mov" and isreg(2, 0, "ecx") and mem3(2, 1) == ("ebp", -4, 4) \
+       and mn(4) == "call" and imm(4, 0) is not None:
+        if mn(3) == "add" and isreg(3, 0, "ecx") and imm(3, 1) is not None:
+            return {"kind": "DELEG_SUB_ARG16", "k": imm(3, 1)}
+        mo = insns[3].operands[1]
+        if mn(3) == "mov" and isreg(3, 0, "ecx") and mo.type == CS_OP_MEM \
+           and insns[3].reg_name(mo.mem.base) == "ecx" and mo.mem.disp and mo.size == 4:
+            return {"kind": "DELEG_PTR_ARG16", "k": mo.mem.disp}
+    # p->g(a32)
+    if n == 5 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "push" and isreg(1, 0, "eax") \
+       and mn(2) == "mov" and isreg(2, 0, "ecx") and mem3(2, 1) == ("ebp", -4, 4) \
+       and mn(3) == "mov" and isreg(3, 0, "ecx") \
+       and mn(4) == "call" and imm(4, 0) is not None:
+        mo = insns[3].operands[1]
+        if mo.type == CS_OP_MEM and insns[3].reg_name(mo.mem.base) == "ecx" \
+           and mo.mem.disp and mo.size == 4:
+            return {"kind": "DELEG_PTR_ARG32", "k": mo.mem.disp}
+    # p->g()
+    if n == 3 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "mov" and isreg(1, 0, "ecx") and mem3(1, 1) \
+       and mem3(1, 1)[0] == "eax" and mem3(1, 1)[2] == 4 and mem3(1, 1)[1] \
+       and mn(2) == "call" and imm(2, 0) is not None:
+        return {"kind": "DELEG_PTR_NONE", "k": mem3(1, 1)[1]}
+    # sub.g() [; return this]
+    if n in (3, 4) and mn(0) == "mov" and isreg(0, 0, "ecx") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "add" and isreg(1, 0, "ecx") and imm(1, 1) is not None \
+       and mn(2) == "call" and imm(2, 0) is not None \
+       and (n == 3 or (mn(3) == "mov" and isreg(3, 0, "eax") and mem3(3, 1) == ("ebp", -4, 4))):
+        return {"kind": "DELEG_SUB_NONE", "k": imm(1, 1), "ret_this": n == 4}
+    # this->g(K)
+    if n == 3 and mn(0) == "push" and imm(0, 0) is not None \
+       and mn(1) == "mov" and isreg(1, 0, "ecx") and mem3(1, 1) == ("ebp", -4, 4) \
+       and mn(2) == "call" and imm(2, 0) is not None:
+        return {"kind": "DELEG_CONST_ARG", "k": imm(0, 0)}
     return None
 
 
@@ -1186,6 +1242,44 @@ for idx, s in enumerate(specs):
         rett = ("S%d*" % idx) if rt else "void"
         lines.append("struct S%d { void g(%s); %s f(%s); };" % (idx, gsig, rett, fsig))
         lines.append("%s S%d::f(%s) { g(%s);%s }" % (rett, idx, fsig, callargs, " return this;" if rt else ""))
+        continue
+    if k == "DELEG_SEQ_K":
+        lines.append("static int t%d_a, t%d_b;" % (idx, idx))
+        lines.append("struct S%d { void g(); void h(int, int, void*, void*); void f(int a); };" % idx)
+        lines.append("void S%d::f(int a) { g(); h(a, %d, &t%d_a, &t%d_b); }" % (idx, s["k"], idx, idx))
+        continue
+    if k == "DELEG_ARG_THIS":
+        lines.append("struct S%d;" % idx)
+        lines.append("struct C%d { void g(S%d* s, int k); };" % (idx, idx))
+        lines.append("struct S%d { void f(C%d* a0); };" % (idx, idx))
+        lines.append("void S%d::f(C%d* a0) { a0->g(this, %d); }" % (idx, idx, s["k"]))
+        continue
+    if k in ("DELEG_SUB_ARG16", "DELEG_PTR_ARG16"):
+        decl = "C%d sub;" % idx if k == "DELEG_SUB_ARG16" else "C%d* p;" % idx
+        expr = "sub.g(a)" if k == "DELEG_SUB_ARG16" else "p->g(a)"
+        lines.append("struct C%d { void g(unsigned short a); };" % idx)
+        lines.append("struct S%d { char p%d[%d]; %s void f(unsigned short a); };" % (idx, idx, s["k"], decl))
+        lines.append("void S%d::f(unsigned short a) { %s; }" % (idx, expr))
+        continue
+    if k == "DELEG_PTR_ARG32":
+        lines.append("struct C%d { void g(int a); };" % idx)
+        lines.append("struct S%d { char p%d[%d]; C%d* p; void f(int a); };" % (idx, idx, s["k"], idx))
+        lines.append("void S%d::f(int a) { p->g(a); }" % idx)
+        continue
+    if k == "DELEG_PTR_NONE":
+        lines.append("struct C%d { void g(); };" % idx)
+        lines.append("struct S%d { char p%d[%d]; C%d* p; void f(); };" % (idx, idx, s["k"], idx))
+        lines.append("void S%d::f() { p->g(); }" % idx)
+        continue
+    if k == "DELEG_SUB_NONE":
+        rett = ("S%d*" % idx) if s["ret_this"] else "void"
+        lines.append("struct C%d { void g(); };" % idx)
+        lines.append("struct S%d { char p%d[%d]; C%d sub; %s f(); };" % (idx, idx, s["k"], idx, rett))
+        lines.append("%s S%d::f() { sub.g();%s }" % (rett, idx, " return this;" if s["ret_this"] else ""))
+        continue
+    if k == "DELEG_CONST_ARG":
+        lines.append("struct S%d { void g(int); void f(); };" % idx)
+        lines.append("void S%d::f() { g(%d); }" % (idx, s["k"]))
         continue
     if k == "RET_CONST":
         np = s.get("retn", 0) // 4
