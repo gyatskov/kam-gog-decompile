@@ -187,6 +187,25 @@ def classify2(insns):
                        and insns[j].reg_name(mo.mem.index) == ireg and mo.mem.scale in (1, 2, 4) \
                        and mo.mem.disp == 0 and mo.size == mo.mem.scale:
                         return {"kind": "ARR_GET_PTR", "off": m1[1], "scale": mo.mem.scale, "esz": mo.size, "mask": mask}
+    # multi constant field stores: (mov R,[ebp-4]; mov [R+off],imm)+
+    if n >= 4 and n % 2 == 0:
+        fields = []
+        ok = True
+        for k in range(0, n, 2):
+            if not (mn(k) == "mov" and regn(k, 0) in ("eax", "ecx", "edx") and mem3(k, 1) == ("ebp", -4, 4)):
+                ok = False; break
+            R = regn(k, 0)
+            if mn(k + 1) != "mov":
+                ok = False; break
+            o = insns[k + 1].operands[0]
+            if o.type != CS_OP_MEM or insns[k + 1].reg_name(o.mem.base) != R or o.mem.index or o.size not in (1, 2, 4):
+                ok = False; break
+            im = imm(k + 1, 1)
+            if im is None:
+                ok = False; break
+            fields.append({"off": o.mem.disp, "sz": o.size, "imm": im})
+        if ok and len(fields) >= 2:
+            return {"kind": "MULTI_SET", "fields": fields}
     return None
 
 
@@ -347,6 +366,29 @@ for idx, s in enumerate(specs):
         decl = "%s* a;" % T if k == "ARR_GET_PTR" else "%s a[1];" % T
         lines.append("struct S%d { %s%s %s f(%s i); };" % (idx, padx(s["off"]), decl, T, IT))
         lines.append("%s S%d::f(%s i) { return a[i]; }" % (T, idx, IT))
+        continue
+    if k == "MULTI_SET":
+        items = [dict(f, name="v%d" % j) for j, f in enumerate(s["fields"])]
+        pos = 0
+        decls = []
+        bad = False
+        for j in sorted(range(len(items)), key=lambda x: items[x]["off"]):
+            it = items[j]
+            if it["off"] < pos:
+                bad = True; break
+            if it["off"] > pos:
+                decls.append("char g%d[%d];" % (it["off"], it["off"] - pos))
+            decls.append("%s %s;" % ({1: "char", 2: "unsigned short", 4: "int"}[it["sz"]], it["name"]))
+            pos = it["off"] + it["sz"]
+        if bad:
+            continue
+        stmts = []
+        for j, it in enumerate(items):
+            T = {1: "char", 2: "unsigned short", 4: "int"}[it["sz"]]
+            val = it["imm"] & {1: 0xFF, 2: 0xFFFF, 4: 0xFFFFFFFF}[it["sz"]]
+            stmts.append("%s = (%s)0x%X;" % (it["name"], T, val))
+        lines.append("struct S%d { %s void f(); };" % (idx, " ".join(decls)))
+        lines.append("void S%d::f() { %s }" % (idx, " ".join(stmts)))
         continue
     T = TYPE[s["kind"]]
     off = s["off"]
