@@ -4,6 +4,10 @@
 "sym": "?f@S41AAB1@@QAEXHH@Z"
 },
 {
+"orig": "0x41aafe",
+"sym": "?f@S41AAFE@@QAEGPAD@Z"
+},
+{
 "orig": "0x4848c2",
 "sym": "?f4848C2@@YADXZ"
 },
@@ -26,6 +30,10 @@
 {
 "orig": "0x488260",
 "sym": "?f@S488260@@QAEHXZ"
+},
+{
+"orig": "0x4898a7",
+"sym": "?f@S4898A7@@QAEXH@Z"
 },
 {
 "orig": "0x48b7c1",

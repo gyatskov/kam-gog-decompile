@@ -1266,6 +1266,12 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x41aafe",
+  "sym": "?f@S41AAFE@@QAEGPAD@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x41d8d0",
   "sym": "?f@S166@@QAEPAU1@HH@Z",
   "match": 100.0,
@@ -4622,6 +4628,12 @@
  {
   "orig": "0x48989a",
   "sym": "?m16@E@@QAEXHHHH@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x4898a7",
+  "sym": "?f@S4898A7@@QAEXH@Z",
   "match": 100.0,
   "status": "MATCH"
  },

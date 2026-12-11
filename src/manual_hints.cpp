@@ -53,3 +53,14 @@ struct S497040 { void g(); int f(); };
 #pragma warning(disable: 4716)
 int S497040::f() { int r = 0x80004005; g(); r = h497040(&t497040, this); }
 #pragma warning(default: 4716)
+
+static int gArr4898A7[5];
+extern "C" void h4898A7(void*, int, unsigned);
+struct S4898A7 { char g0[0x3f8]; char buf[1]; void g(int); void f(int i); };
+void S4898A7::f(int i) { g(0); if (i < 5 && i > -1) h4898A7(buf, gArr4898A7[i], 2000); g(0); }
+
+struct Rec41AAFE { unsigned short id; char name[0xc8]; };
+static Rec41AAFE gBase41AAFE[2];
+extern "C" int fnCmp41AAFE(const char*, const char*);
+struct S41AAFE { unsigned short f(char* name); };
+unsigned short S41AAFE::f(char* name) { Rec41AAFE* p = gBase41AAFE; while (p->id != 0x42) { if (fnCmp41AAFE(name, p->name) == 0) return p->id; p++; } return 0x42; }
