@@ -234,16 +234,43 @@ def classify2(insns):
         if o.type == CS_OP_MEM and insns[4].reg_name(o.mem.base) == "edx" and o.mem.disp == m1[1] \
            and o.size == 2 and isreg(4, 1, "cx"):
             return {"kind": "INC_WORD" if mn(2) == "add" else "DEC_WORD", "off": m1[1]}
-    # array element address: mov i,[ebp+8]; and i,m; imul i,i,stride; mov ecx,[ebp-4]; lea eax,[ecx+i+off]
+    # array element address: mov i,[ebp+8]; and i,m; imul i,i,stride; mov ecx,[ebp-4]; (lea eax,[ecx+i+off] | add eax,ecx)
     if n == 5 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
        and mn(1) == "and" and isreg(1, 0, "eax") and imm(1, 1) is not None \
        and mn(2) == "imul" and isreg(2, 0, "eax") and isreg(2, 1, "eax") and imm(2, 2) is not None \
        and mn(3) == "mov" and isreg(3, 0, "ecx") and mem3(3, 1) == ("ebp", -4, 4) \
-       and mn(4) == "lea" and isreg(4, 0, "eax"):
-        mo = insns[4].operands[1]
-        if mo.type == CS_OP_MEM and insns[4].reg_name(mo.mem.base) == "ecx" \
-           and insns[4].reg_name(mo.mem.index) == "eax" and mo.mem.scale == 1:
-            return {"kind": "ARR_ADDR", "off": mo.mem.disp, "stride": imm(2, 2), "mask": imm(1, 1)}
+       and mn(4) in ("lea", "add") and isreg(4, 0, "eax"):
+        if mn(4) == "add":
+            if isreg(4, 1, "ecx"):
+                return {"kind": "ARR_ADDR", "off": 0, "stride": imm(2, 2), "mask": imm(1, 1)}
+        else:
+            mo = insns[4].operands[1]
+            if mo.type == CS_OP_MEM and insns[4].reg_name(mo.mem.base) == "ecx" \
+               and insns[4].reg_name(mo.mem.index) == "eax" and mo.mem.scale == 1:
+                return {"kind": "ARR_ADDR", "off": mo.mem.disp, "stride": imm(2, 2), "mask": imm(1, 1)}
+    # 2D int array getter
+    if n == 7 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "and" and isreg(1, 0, "eax") and imm(1, 1) is not None \
+       and mn(2) == "mov" and isreg(2, 0, "ecx") and mem3(2, 1) == ("ebp", -4, 4) \
+       and mn(3) == "lea" and isreg(3, 0, "edx") \
+       and mn(4) == "mov" and isreg(4, 0, "eax") and mem3(4, 1) == ("ebp", 0xc, 4) \
+       and mn(5) == "and" and isreg(5, 0, "eax") and imm(5, 1) is not None \
+       and mn(6) == "mov" and isreg(6, 0, "eax"):
+        lo = insns[3].operands[1]
+        ro = insns[6].operands[1]
+        if lo.type == CS_OP_MEM and insns[3].reg_name(lo.mem.base) == "ecx" \
+           and insns[3].reg_name(lo.mem.index) == "eax" and lo.mem.scale in (4, 8) \
+           and ro.type == CS_OP_MEM and insns[6].reg_name(ro.mem.base) == "edx" \
+           and insns[6].reg_name(ro.mem.index) == "eax" and ro.mem.scale == 4:
+            return {"kind": "ARR_2D", "off": lo.mem.disp, "rs": lo.mem.scale,
+                    "mask": imm(1, 1), "mask2": imm(5, 1)}
+    # int f(int a){ return a (op) v*K; }
+    if n == 5 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "mov" and isreg(1, 0, "ecx") and mem3(1, 1) and mem3(1, 1)[0] == "eax" and mem3(1, 1)[2] == 4 \
+       and mn(2) == "imul" and isreg(2, 0, "ecx") and isreg(2, 1, "ecx") and imm(2, 2) is not None \
+       and mn(3) == "mov" and isreg(3, 0, "eax") and mem3(3, 1) == ("ebp", 8, 4) \
+       and mn(4) in ("add", "sub") and isreg(4, 0, "eax") and isreg(4, 1, "ecx"):
+        return {"kind": "FIELD_ARG", "off": mem3(1, 1)[1], "k": imm(2, 2), "op": mn(4)}
     # sequence of field := param: (mov R,[ebp-4]; mov V,[ebp+D]; mov [R+off],V)+
     if n >= 6 and n % 3 == 0:
         sets = []
@@ -522,6 +549,18 @@ for idx, s in enumerate(specs):
         lines.append("struct E%d { char b[%d]; };" % (idx, s["stride"]))
         lines.append("struct S%d { %sE%d a[1]; E%d* f(%s i); };" % (idx, padx(s["off"]), idx, idx, IT))
         lines.append("E%d* S%d::f(%s i) { return a + i; }" % (idx, idx, IT))
+        continue
+    if k == "ARR_2D":
+        IT = {0xff: "unsigned char", 0xffff: "unsigned short"}.get(s["mask"], "int")
+        IT2 = {0xff: "unsigned char", 0xffff: "unsigned short"}.get(s["mask2"], "int")
+        rows = s["rs"] // 4
+        lines.append("struct S%d { %sint a[1][%d]; int f(%s i, %s j); };" % (idx, padx(s["off"]), rows, IT, IT2))
+        lines.append("int S%d::f(%s i, %s j) { return a[i][j]; }" % (idx, IT, IT2))
+        continue
+    if k == "FIELD_ARG":
+        sg = "-" if s["op"] == "sub" else "+"
+        lines.append("struct S%d { %sint v; int f(int a); };" % (idx, padx(s["off"])))
+        lines.append("int S%d::f(int a) { return a %s v*%d; }" % (idx, sg, s["k"]))
         continue
     if k == "ARG_FIELD_SEQ":
         sets = s["sets"]

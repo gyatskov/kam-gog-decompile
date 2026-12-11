@@ -831,6 +831,14 @@
 "ret": 0
 },
 {
+"kind": "FIELD_ARG",
+"off": 8,
+"k": 23,
+"op": "sub",
+"ea": 4284240,
+"retn": 4
+},
+{
 "kind": "GET_INT",
 "off": 6,
 "sz": 1,
@@ -2318,6 +2326,14 @@
 "ret": 0
 },
 {
+"kind": "FIELD_ARG",
+"off": 8,
+"k": 23,
+"op": "add",
+"ea": 4511456,
+"retn": 4
+},
+{
 "kind": "RET_ARG_ARITH",
 "op": "sub",
 "imm": 23,
@@ -2353,6 +2369,15 @@
 "ret": 0
 },
 {
+"kind": "ARR_2D",
+"off": 60,
+"rs": 8,
+"mask": 255,
+"mask2": 255,
+"ea": 4511664,
+"retn": 8
+},
+{
 "ea": 4511712,
 "kind": "GET_DWORD",
 "off": 62,
@@ -2386,6 +2411,14 @@
 "off": 832,
 "imm": 0,
 "ret": 0
+},
+{
+"kind": "ARR_ADDR",
+"off": 0,
+"stride": 3,
+"mask": 255,
+"ea": 4515392,
+"retn": 4
 },
 {
 "kind": "GET_INT",
@@ -4104,6 +4137,14 @@
 "off": 1,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "ARR_ADDR",
+"off": 0,
+"stride": 3,
+"mask": 255,
+"ea": 4783148,
+"retn": 4
 },
 {
 "ea": 4785664,
