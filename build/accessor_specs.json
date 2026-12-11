@@ -31,6 +31,13 @@
 "retn": 0
 },
 {
+"ea": 4222112,
+"kind": "CMP_SETE_BYTE",
+"off": 130,
+"imm": 2,
+"ret": 0
+},
+{
 "ea": 4222160,
 "kind": "GET_BYTE",
 "off": 128,
@@ -42,6 +49,13 @@
 "kind": "GET_DWORD",
 "off": 55,
 "imm": null,
+"ret": 0
+},
+{
+"ea": 4222304,
+"kind": "CMP_SETG_BYTE",
+"off": 7,
+"imm": 1,
 "ret": 0
 },
 {
@@ -60,11 +74,43 @@
 "retn": 0
 },
 {
+"ea": 4222416,
+"kind": "CMP_SETE_BYTE",
+"off": 0,
+"imm": 11,
+"ret": 0
+},
+{
 "ea": 4222512,
 "kind": "GET_BYTE",
 "off": 129,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "ARR_ADDR",
+"off": 865,
+"stride": 1022,
+"mask": 255,
+"ea": 4222544,
+"retn": 4
+},
+{
+"kind": "ARG_FIELD_SEQ",
+"sets": [
+{
+"off": 0,
+"sz": 1,
+"disp": 8
+},
+{
+"off": 1,
+"sz": 1,
+"disp": 12
+}
+],
+"ea": 4222683,
+"retn": 8
 },
 {
 "kind": "FWD_CALL",
@@ -334,6 +380,23 @@
 "ret": 0
 },
 {
+"kind": "ARG_FIELD_SEQ",
+"sets": [
+{
+"off": 4,
+"sz": 4,
+"disp": 8
+},
+{
+"off": 8,
+"sz": 4,
+"disp": 12
+}
+],
+"ea": 4252784,
+"retn": 8
+},
+{
 "ea": 4252832,
 "kind": "GET_DWORD",
 "off": 4,
@@ -440,6 +503,13 @@
 "retn": 0
 },
 {
+"ea": 4253904,
+"kind": "CMP_SETE_BYTE",
+"off": 0,
+"imm": 21,
+"ret": 0
+},
+{
 "kind": "GET_INT",
 "off": 0,
 "sz": 1,
@@ -469,6 +539,36 @@
 "off": 5,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "ARG_FIELD_SEQ",
+"sets": [
+{
+"off": 56,
+"sz": 1,
+"disp": 8
+},
+{
+"off": 57,
+"sz": 1,
+"disp": 12
+}
+],
+"ea": 4254160,
+"retn": 8
+},
+{
+"ea": 4254208,
+"kind": "CMP_SETL_BYTE",
+"off": 16,
+"imm": 40,
+"ret": 0
+},
+{
+"kind": "DEC_WORD",
+"off": 52,
+"ea": 4254256,
+"retn": 0
 },
 {
 "kind": "ARR_GET_INLINE",
@@ -860,6 +960,13 @@
 "ret": 0
 },
 {
+"ea": 4303088,
+"kind": "CMP_SETGE_BYTE",
+"off": 0,
+"imm": 30,
+"ret": 0
+},
+{
 "ea": 4303576,
 "kind": "CALL_SEQ",
 "off": 1,
@@ -903,11 +1010,44 @@
 "ret": 0
 },
 {
+"kind": "ARG_FIELD_SEQ",
+"sets": [
+{
+"off": 1,
+"sz": 1,
+"disp": 8
+},
+{
+"off": 2,
+"sz": 1,
+"disp": 12
+}
+],
+"ea": 4315456,
+"retn": 8
+},
+{
+"kind": "ARR_ADDR",
+"off": 874,
+"stride": 19,
+"mask": 255,
+"ea": 4315504,
+"retn": 4
+},
+{
 "ea": 4315552,
 "kind": "ADDR",
 "off": 1064,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "ARR_ADDR",
+"off": 1094,
+"stride": 20,
+"mask": 255,
+"ea": 4315584,
+"retn": 4
 },
 {
 "kind": "FWD_CALL",
@@ -1115,6 +1255,50 @@
 "ret": 4
 },
 {
+"kind": "ARG_FIELD_SEQ",
+"sets": [
+{
+"off": 19,
+"sz": 1,
+"disp": 8
+},
+{
+"off": 17,
+"sz": 2,
+"disp": 12
+}
+],
+"ea": 4331532,
+"retn": 8
+},
+{
+"kind": "ARG_FIELD_SEQ",
+"sets": [
+{
+"off": 171,
+"sz": 1,
+"disp": 8
+},
+{
+"off": 178,
+"sz": 4,
+"disp": 12
+},
+{
+"off": 182,
+"sz": 4,
+"disp": 16
+},
+{
+"off": 186,
+"sz": 4,
+"disp": 20
+}
+],
+"ea": 4336432,
+"retn": 16
+},
+{
 "kind": "FWD_CALL",
 "nparams": 1,
 "params": {
@@ -1232,6 +1416,13 @@
 "ret": 0
 },
 {
+"ea": 4394592,
+"kind": "CMP_SETL_BYTE",
+"off": 16,
+"imm": 25,
+"ret": 0
+},
+{
 "kind": "GET_INT",
 "off": 49,
 "sz": 1,
@@ -1273,6 +1464,12 @@
 "off": 0,
 "imm": 255,
 "ret": 0
+},
+{
+"kind": "INC_WORD",
+"off": 52,
+"ea": 4394992,
+"retn": 0
 },
 {
 "kind": "OR_FIELD",
@@ -2240,6 +2437,23 @@
 "retn": 0
 },
 {
+"kind": "ARG_FIELD_SEQ",
+"sets": [
+{
+"off": 150,
+"sz": 4,
+"disp": 8
+},
+{
+"off": 154,
+"sz": 4,
+"disp": 12
+}
+],
+"ea": 4526320,
+"retn": 8
+},
+{
 "ea": 4526368,
 "kind": "CALL_SEQ",
 "off": 1,
@@ -2357,6 +2571,23 @@
 ],
 "ea": 4536206,
 "retn": 0
+},
+{
+"kind": "ARG_FIELD_SEQ",
+"sets": [
+{
+"off": 0,
+"sz": 1,
+"disp": 8
+},
+{
+"off": 28,
+"sz": 2,
+"disp": 12
+}
+],
+"ea": 4539926,
+"retn": 8
 },
 {
 "ea": 4541776,
@@ -3431,6 +3662,12 @@
 "ret": 0
 },
 {
+"kind": "INC_WORD",
+"off": 32,
+"ea": 4705296,
+"retn": 0
+},
+{
 "ea": 4708093,
 "kind": "SET_WORD_A",
 "off": 34,
@@ -3547,6 +3784,23 @@
 "off": 8,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "ARG_FIELD_SEQ",
+"sets": [
+{
+"off": 4,
+"sz": 1,
+"disp": 8
+},
+{
+"off": 5,
+"sz": 1,
+"disp": 12
+}
+],
+"ea": 4730404,
+"retn": 8
 },
 {
 "ea": 4730560,

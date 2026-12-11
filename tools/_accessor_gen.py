@@ -84,12 +84,18 @@ def classify(insns):
     if n == 6 and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
        and mn(2) == "mov" and mn(3) == "xor" and isreg(3, 0, "eax") and isreg(3, 1, "eax") \
        and mn(4) == "cmp" and isreg(4, 0, "ecx") and imm(4, 1) is not None \
-       and mn(5) == "setne" and isreg(5, 0, "al"):
+       and mn(5) in ("setne", "sete", "setl", "setg", "setle", "setge", "setb", "seta", "setbe", "setae") \
+       and isreg(5, 0, "al"):
+        cc = mn(5)
         m2 = mem(2, 1)
         if isreg(2, 0, "cl") and m2 and m2[0] == "eax" and m2[2] == 1:
-            return ("NE_BYTE", m2[1], imm(4, 1), 0)
+            if cc == "setne":
+                return ("NE_BYTE", m2[1], imm(4, 1), 0)
+            return ("CMP_%s_BYTE" % cc.upper(), m2[1], imm(4, 1), 0)
         if isreg(2, 0, "cx") and m2 and m2[0] == "eax" and m2[2] == 2:
-            return ("NE_WORD", m2[1], imm(4, 1), 0)
+            if cc == "setne":
+                return ("NE_WORD", m2[1], imm(4, 1), 0)
+            return ("CMP_%s_WORD" % cc.upper(), m2[1], imm(4, 1), 0)
     # set const then call g: n=4
     if n == 4 and mn(1) == "mov" and mn(2) == "mov" and mn(3) == "call":
         m1 = mem(1, 0)
@@ -219,25 +225,74 @@ def classify2(insns):
                and o.mem.disp == off and o.size == sz and regn(j + 5, 1) == regn(j + 2, 0):
                 kind = "OR_FIELD" if mn(j + 3) == "or" else ("ANDNOT_FIELD" if neg else "AND_FIELD")
                 return {"kind": kind, "off": off, "sz": sz}
-    # multi constant field stores: (mov R,[ebp-4]; mov [R+off],imm)+
-    if n >= 4 and n % 2 == 0:
-        fields = []
+    # word field inc/dec: mov eax,[ebp-4]; mov cx,[eax+off]; add/sub cx,1; mov edx,[ebp-4]; mov [edx+off],cx
+    if n == 5 and mn(1) == "mov" and isreg(1, 0, "cx") and mem3(1, 1) and mem3(1, 1)[0] == "eax" and mem3(1, 1)[2] == 2 \
+       and mn(2) in ("add", "sub") and isreg(2, 0, "cx") and imm(2, 1) == 1 \
+       and mn(3) == "mov" and isreg(3, 0, "edx") and mem3(3, 1) == ("ebp", -4, 4) and mn(4) == "mov":
+        m1 = mem3(1, 1)
+        o = insns[4].operands[0]
+        if o.type == CS_OP_MEM and insns[4].reg_name(o.mem.base) == "edx" and o.mem.disp == m1[1] \
+           and o.size == 2 and isreg(4, 1, "cx"):
+            return {"kind": "INC_WORD" if mn(2) == "add" else "DEC_WORD", "off": m1[1]}
+    # array element address: mov i,[ebp+8]; and i,m; imul i,i,stride; mov ecx,[ebp-4]; lea eax,[ecx+i+off]
+    if n == 5 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "and" and isreg(1, 0, "eax") and imm(1, 1) is not None \
+       and mn(2) == "imul" and isreg(2, 0, "eax") and isreg(2, 1, "eax") and imm(2, 2) is not None \
+       and mn(3) == "mov" and isreg(3, 0, "ecx") and mem3(3, 1) == ("ebp", -4, 4) \
+       and mn(4) == "lea" and isreg(4, 0, "eax"):
+        mo = insns[4].operands[1]
+        if mo.type == CS_OP_MEM and insns[4].reg_name(mo.mem.base) == "ecx" \
+           and insns[4].reg_name(mo.mem.index) == "eax" and mo.mem.scale == 1:
+            return {"kind": "ARR_ADDR", "off": mo.mem.disp, "stride": imm(2, 2), "mask": imm(1, 1)}
+    # sequence of field := param: (mov R,[ebp-4]; mov V,[ebp+D]; mov [R+off],V)+
+    if n >= 6 and n % 3 == 0:
+        sets = []
         ok = True
-        for k in range(0, n, 2):
+        for k in range(0, n, 3):
             if not (mn(k) == "mov" and regn(k, 0) in ("eax", "ecx", "edx") and mem3(k, 1) == ("ebp", -4, 4)):
                 ok = False; break
             R = regn(k, 0)
-            if mn(k + 1) != "mov":
+            if mn(k + 1) != "mov" or not mem3(k + 1, 1) or mem3(k + 1, 1)[0] != "ebp":
                 ok = False; break
-            o = insns[k + 1].operands[0]
-            if o.type != CS_OP_MEM or insns[k + 1].reg_name(o.mem.base) != R or o.mem.index or o.size not in (1, 2, 4):
+            D, asz = mem3(k + 1, 1)[1], mem3(k + 1, 1)[2]
+            V = regn(k + 1, 0)
+            if mn(k + 2) != "mov":
                 ok = False; break
-            im = imm(k + 1, 1)
-            if im is None:
+            o = insns[k + 2].operands[0]
+            if o.type != CS_OP_MEM or insns[k + 2].reg_name(o.mem.base) != R or o.mem.index \
+               or o.size != asz or regn(k + 2, 1) != V:
                 ok = False; break
-            fields.append({"off": o.mem.disp, "sz": o.size, "imm": im})
-        if ok and len(fields) >= 2:
-            return {"kind": "MULTI_SET", "fields": fields}
+            sets.append({"off": o.mem.disp, "sz": o.size, "disp": D})
+        if ok and len(sets) >= 2 and all(sets[j]["disp"] == 8 + 4 * j for j in range(len(sets))):
+            return {"kind": "ARG_FIELD_SEQ", "sets": sets}
+    # multi constant field stores: (mov R,[ebp-4]; mov [R+off],imm)+ [; mov eax,[ebp-4]]
+    if n >= 4:
+        lim = n
+        ret_this = False
+        if n % 2 == 1:
+            if mn(n - 1) == "mov" and isreg(n - 1, 0, "eax") and mem3(n - 1, 1) == ("ebp", -4, 4):
+                ret_this = True
+                lim = n - 1
+            else:
+                lim = 0
+        if lim >= 4 and lim % 2 == 0:
+            fields = []
+            ok = True
+            for k in range(0, lim, 2):
+                if not (mn(k) == "mov" and regn(k, 0) in ("eax", "ecx", "edx") and mem3(k, 1) == ("ebp", -4, 4)):
+                    ok = False; break
+                R = regn(k, 0)
+                if mn(k + 1) != "mov":
+                    ok = False; break
+                o = insns[k + 1].operands[0]
+                if o.type != CS_OP_MEM or insns[k + 1].reg_name(o.mem.base) != R or o.mem.index or o.size not in (1, 2, 4):
+                    ok = False; break
+                im = imm(k + 1, 1)
+                if im is None:
+                    ok = False; break
+                fields.append({"off": o.mem.disp, "sz": o.size, "imm": im})
+            if ok and len(fields) >= 2:
+                return {"kind": "MULTI_SET_RET" if ret_this else "MULTI_SET", "fields": fields}
     return None
 
 
@@ -301,9 +356,12 @@ def fwd_spec(insns, epi):
             "ret_this": rt, "ret": ret}
 
 
+CC_OP = {"SETE": "==", "SETNE": "!=", "SETL": "<", "SETG": ">", "SETLE": "<=", "SETGE": ">=",
+         "SETB": "<", "SETA": ">", "SETBE": "<=", "SETAE": ">="}
+CC_UNS = {"SETB", "SETA", "SETBE", "SETAE"}
+
 TYPE = {
-    "GET_DWORD": "int", "GET_WORD": "unsigned short", "GET_BYTE": "char",
-    "SET_BYTE_C": "char", "SET_WORD_C": "unsigned short", "SET_DWORD_C": "int",
+    "GET_DWORD": "int", "GET_WORD": "unsigned short", "GET_BYTE": "char",    "SET_BYTE_C": "char", "SET_WORD_C": "unsigned short", "SET_DWORD_C": "int",
     "SET_BYTE_A": "char", "SET_WORD_A": "unsigned short", "SET_DWORD_A": "int",
     "NE_BYTE": "unsigned char", "NE_WORD": "unsigned short", "ADDR": "char", "CALL_SEQ": "int", "CALL_SEQ_RET": "int",
     "SETCALL_DWORD_C": "int", "SETCALL_DWORD_A": "int", "SETIFCALL_DWORD_A": "int",
@@ -399,7 +457,7 @@ for idx, s in enumerate(specs):
         lines.append("struct S%d { %s%s %s f(%s i); };" % (idx, padx(s["off"]), decl, T, IT))
         lines.append("%s S%d::f(%s i) { return a[i]; }" % (T, idx, IT))
         continue
-    if k == "MULTI_SET":
+    if k == "MULTI_SET" or k == "MULTI_SET_RET":
         items = [dict(f, name="v%d" % j) for j, f in enumerate(s["fields"])]
         pos = 0
         decls = []
@@ -419,8 +477,12 @@ for idx, s in enumerate(specs):
             T = {1: "char", 2: "unsigned short", 4: "int"}[it["sz"]]
             val = it["imm"] & {1: 0xFF, 2: 0xFFFF, 4: 0xFFFFFFFF}[it["sz"]]
             stmts.append("%s = (%s)0x%X;" % (it["name"], T, val))
-        lines.append("struct S%d { %s void f(); };" % (idx, " ".join(decls)))
-        lines.append("void S%d::f() { %s }" % (idx, " ".join(stmts)))
+        if k == "MULTI_SET_RET":
+            lines.append("struct S%d { %s S%d(); };" % (idx, " ".join(decls), idx))
+            lines.append("S%d::S%d() { %s }" % (idx, idx, " ".join(stmts)))
+        else:
+            lines.append("struct S%d { %s void f(); };" % (idx, " ".join(decls)))
+            lines.append("void S%d::f() { %s }" % (idx, " ".join(stmts)))
         continue
     if k == "ARR_SET":
         T = {1: "char", 2: "unsigned short", 4: "int"}[s["esz"]]
@@ -435,6 +497,52 @@ for idx, s in enumerate(specs):
         rhs = "~a" if k == "ANDNOT_FIELD" else "a"
         lines.append("struct S%d { %s%s v; void f(%s a); };" % (idx, padx(s["off"]), T, T))
         lines.append("void S%d::f(%s a) { v %s %s; }" % (idx, T, op, rhs))
+        continue
+    if k.startswith("CMP_"):
+        parts = k.split("_")
+        cc = parts[1]
+        sz = 1 if parts[2] == "BYTE" else 2
+        T = "unsigned char" if sz == 1 else "unsigned short"
+        op = CC_OP[cc]
+        mask = 0xFF if sz == 1 else 0xFFFF
+        if cc in CC_UNS:
+            expr = "(unsigned int)v %s (unsigned int)0x%X" % (op, s["imm"] & mask)
+        else:
+            expr = "v %s (%s)0x%X" % (op, T, s["imm"] & mask)
+        lines.append("struct S%d { %s%s v; bool f(); };" % (idx, padx(s["off"]), T))
+        lines.append("bool S%d::f() { return %s; }" % (idx, expr))
+        continue
+    if k in ("INC_WORD", "DEC_WORD"):
+        op = "++" if k == "INC_WORD" else "--"
+        lines.append("struct S%d { %sunsigned short v; void f(); };" % (idx, padx(s["off"])))
+        lines.append("void S%d::f() { v%s; }" % (idx, op))
+        continue
+    if k == "ARR_ADDR":
+        IT = {0xff: "unsigned char", 0xffff: "unsigned short"}.get(s["mask"], "int")
+        lines.append("struct E%d { char b[%d]; };" % (idx, s["stride"]))
+        lines.append("struct S%d { %sE%d a[1]; E%d* f(%s i); };" % (idx, padx(s["off"]), idx, idx, IT))
+        lines.append("E%d* S%d::f(%s i) { return a + i; }" % (idx, idx, IT))
+        continue
+    if k == "ARG_FIELD_SEQ":
+        sets = s["sets"]
+        items = [dict(x, name="v%d" % j) for j, x in enumerate(sets)]
+        pos = 0
+        decls = []
+        bad = False
+        for j in sorted(range(len(items)), key=lambda x: items[x]["off"]):
+            it = items[j]
+            if it["off"] < pos:
+                bad = True; break
+            if it["off"] > pos:
+                decls.append("char g%d[%d];" % (it["off"], it["off"] - pos))
+            decls.append("%s %s;" % ({1: "char", 2: "unsigned short", 4: "int"}[it["sz"]], it["name"]))
+            pos = it["off"] + it["sz"]
+        if bad:
+            continue
+        params = ", ".join("%s a%d" % ({1: "char", 2: "unsigned short", 4: "int"}[x["sz"]], j) for j, x in enumerate(sets))
+        stmts = " ".join("%s = a%d;" % (items[j]["name"], j) for j in range(len(items)))
+        lines.append("struct S%d { %s void f(%s); };" % (idx, " ".join(decls), params))
+        lines.append("void S%d::f(%s) { %s }" % (idx, params, stmts))
         continue
     T = TYPE[s["kind"]]
     off = s["off"]

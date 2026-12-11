@@ -42,5 +42,5 @@ for f in funcs:
 
 rows.sort()
 print("flat no-call remaining:", len(rows))
-for n, ea, txt in rows[45:110]:
+for n, ea, txt in rows:
     print("%2d 0x%X  %s" % (n, ea, txt[:190]))
