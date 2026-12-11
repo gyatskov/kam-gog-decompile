@@ -16,3 +16,7 @@ void Obj::setBytes(char a2, char a3)
     kind = a2;
     f1 = a3;
 }
+bool Obj::isKind11()
+{
+    return kind == 11;
+}

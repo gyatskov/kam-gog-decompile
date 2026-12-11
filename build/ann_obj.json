@@ -1,0 +1,18 @@
+[
+ {
+  "orig": "0x406eb6",
+  "sym": "?setPos@Obj@@QAEXHH@Z"
+ },
+ {
+  "orig": "0x406e80",
+  "sym": "?setFull@Obj@@QAEXHHDD@Z"
+ },
+ {
+  "orig": "0x406edb",
+  "sym": "?setBytes@Obj@@QAEXDD@Z"
+ },
+ {
+  "orig": "0x406dd0",
+  "sym": "?isKind11@Obj@@QAE_NXZ"
+ }
+]

@@ -1,0 +1,5 @@
+@echo off
+set MSVCDir=C:\tools\vc6_9044
+set PATH=%MSVCDir%\BIN;%PATH%
+set INCLUDE=%MSVCDir%\INCLUDE;%MSVCDir%\MFC\INCLUDE
+set LIB=%MSVCDir%\LIB;%MSVCDir%\MFC\LIB

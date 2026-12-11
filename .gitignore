@@ -1,0 +1,19 @@
+# Input binaries (provide from game install / IDA database)
+orig/
+
+# Build artifacts
+*.obj
+*.pdb
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Build dir: ignore artifacts, keep JSON progress/tracking data
+build/*
+!build/*.json
