@@ -1592,6 +1592,46 @@ def classify2(insns):
         a, b = mem3(2, 1)[1], mem3(5, 1)[1]
         if mem3(10, 1)[1] == b and mem3(11, 0)[1] == a and mem3(14, 1)[1] == a and mem3(18, 0)[1] == a:
             return {"kind": "WORD_MIN_FLOOR", "a": a, "b": b}
+    # if (w >= a) w -= a; else w = 0;
+    if n == 18 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
+       and mn(2) == "mov" and isreg(2, 0, "cx") and mem3(2, 1) \
+       and mem3(2, 1)[0] == "eax" and mem3(2, 1)[2] == 2 \
+       and mn(3) == "mov" and isreg(3, 0, "edx") and mem3(3, 1) == ("ebp", 8, 4) \
+       and mn(4) == "and" and isreg(4, 0, "edx") and imm(4, 1) == 0xffff \
+       and mn(5) == "cmp" and isreg(5, 0, "ecx") and isreg(5, 1, "edx") \
+       and mn(6) == "jl" and imm(6, 0) is not None \
+       and mn(7) == "mov" and isreg(7, 0, "eax") and mem3(7, 1) == ("ebp", 8, 4) \
+       and mn(8) == "and" and isreg(8, 0, "eax") and imm(8, 1) == 0xffff \
+       and mn(9) == "mov" and isreg(9, 0, "ecx") and mem3(9, 1) == ("ebp", -4, 4) \
+       and mn(10) == "xor" and isreg(10, 0, "edx") and isreg(10, 1, "edx") \
+       and mn(11) == "mov" and isreg(11, 0, "dx") and mem3(11, 1) \
+       and mem3(11, 1)[0] == "ecx" and mem3(11, 1)[2] == 2 \
+       and mn(12) == "sub" and isreg(12, 0, "edx") and isreg(12, 1, "eax") \
+       and mn(13) == "mov" and isreg(13, 0, "eax") and mem3(13, 1) == ("ebp", -4, 4) \
+       and mn(14) == "mov" and mem3(14, 0) and mem3(14, 0)[0] == "eax" \
+       and mem3(14, 0)[2] == 2 and isreg(14, 1, "dx") \
+       and mn(15) == "jmp" and imm(15, 0) is not None \
+       and mn(16) == "mov" and isreg(16, 0, "ecx") and mem3(16, 1) == ("ebp", -4, 4) \
+       and mn(17) == "mov" and mem3(17, 0) and mem3(17, 0)[0] == "ecx" \
+       and mem3(17, 0)[2] == 2 and imm(17, 1) == 0:
+        o = mem3(2, 1)[1]
+        if mem3(11, 1)[1] == o and mem3(14, 0)[1] == o and mem3(17, 0)[1] == o:
+            return {"kind": "WORD_SAT_SUB", "o": o}
+    # dst = src; return dst != 0;
+    if n == 7 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "mov" and isreg(1, 0, "ecx") and mem3(1, 1) == ("ebp", -4, 4) \
+       and mn(2) == "mov" and isreg(2, 0, "edx") and mem3(2, 1) \
+       and mem3(2, 1)[0] == "ecx" and mem3(2, 1)[2] == 4 \
+       and mn(3) == "mov" and mem3(3, 0) and mem3(3, 0)[0] == "eax" \
+       and mem3(3, 0)[2] == 4 and isreg(3, 1, "edx") \
+       and mn(4) == "mov" and isreg(4, 0, "eax") and mem3(4, 1) == ("ebp", -4, 4) \
+       and mn(5) == "cmp" and mem3(5, 0) and mem3(5, 0)[0] == "eax" \
+       and mem3(5, 0)[2] == 4 and imm(5, 1) == 0 \
+       and mn(6) == "setne" and isreg(6, 0, "al"):
+        src, dst = mem3(2, 1)[1], mem3(3, 0)[1]
+        if mem3(5, 0)[1] == dst:
+            return {"kind": "COPY_TEST", "src": src, "dst": dst}
     return None
 
 
@@ -2000,6 +2040,23 @@ for idx, s in enumerate(specs):
             cur = off + 2
         lines.append("struct S%d { %svoid f(); };" % (idx, decl))
         lines.append("void S%d::f() { if (va > vb) va = vb; if (va == 0) va = 1; }" % idx)
+        continue
+    if k == "WORD_SAT_SUB":
+        p = ("char g%d[%d]; " % (idx, s["o"])) if s["o"] else ""
+        lines.append("struct S%d { %sunsigned short w; void f(unsigned short a); };" % (idx, p))
+        lines.append("void S%d::f(unsigned short a) { if (w >= a) w -= a; else w = 0; }" % idx)
+        continue
+    if k == "COPY_TEST":
+        items = sorted([(s["src"], "src"), (s["dst"], "dst")])
+        decl = ""
+        cur = 0
+        for off, nm in items:
+            if off > cur:
+                decl += "char g%d_%d[%d]; " % (idx, off, off - cur)
+            decl += "int %s; " % nm
+            cur = off + 4
+        lines.append("struct S%d { %schar f(); };" % (idx, decl))
+        lines.append("char S%d::f() { dst = src; return dst != 0; }" % idx)
         continue
     if k == "RET_CONST":
         np = s.get("retn", 0) // 4

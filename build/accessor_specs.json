@@ -4622,6 +4622,12 @@
 "retn": 0
 },
 {
+"kind": "WORD_SAT_SUB",
+"o": 6,
+"ea": 4730274,
+"retn": 4
+},
+{
 "kind": "COND_INC_BYTE_MAX",
 "o": 8,
 "k": 255,
@@ -5200,6 +5206,13 @@
 }
 ],
 "ea": 4794926,
+"retn": 0
+},
+{
+"kind": "COPY_TEST",
+"src": 0,
+"dst": 4,
+"ea": 4795928,
 "retn": 0
 },
 {
