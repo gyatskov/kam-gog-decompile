@@ -12,7 +12,23 @@
 "sym": "?f@S488260@@QAEHXZ"
 },
 {
+"orig": "0x48b7c1",
+"sym": "?f@S48B7C1@@QAEHPAXI@Z"
+},
+{
+"orig": "0x48b7ea",
+"sym": "?f@S48B7EA@@QAEHPAXI@Z"
+},
+{
 "orig": "0x48bc50",
 "sym": "?f@S48BC50@@QAEPAU1@XZ"
+},
+{
+"orig": "0x48ef4b",
+"sym": "?f@S48EF4B@@QAEHH@Z"
+},
+{
+"orig": "0x48ef79",
+"sym": "?f@S48EF79@@QAEPAURec48EF79@@H@Z"
 }
 ]

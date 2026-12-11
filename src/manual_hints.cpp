@@ -12,3 +12,21 @@ int S488260::f() { ConnectToGameNet(&t488260); return 0; }
 static unsigned char gFlag484BD1;
 struct S484BD1 { void h(); void f(); };
 void S484BD1::f() { if (gFlag484BD1) h(); gFlag484BD1 = 0; }
+
+extern "C" __declspec(dllimport) int __stdcall WriteFile(void*, const void*, unsigned, unsigned*, void*);
+extern "C" __declspec(dllimport) int __stdcall ReadFile(void*, void*, unsigned, unsigned*, void*);
+extern "C" __declspec(dllimport) int __stdcall MessageBoxA(void*, const char*, const char*, unsigned);
+
+struct S48B7C1 { void* handle; int f(void* buf, unsigned n); };
+int S48B7C1::f(void* buf, unsigned n) { unsigned written; return WriteFile(handle, buf, n, &written, 0); }
+
+struct S48B7EA { void* handle; int f(void* buf, unsigned n); };
+int S48B7EA::f(void* buf, unsigned n) { unsigned read; int r = ReadFile(handle, buf, n, &read, 0); return r; }
+
+struct S48EF4B { char g0[0x60]; void* hwnd; char* g(int); int f(int a); };
+int S48EF4B::f(int a) { return MessageBoxA(hwnd, g(a), "Error", 0); }
+
+struct Rec48EF79 { char pad[0xc8]; int id; };
+static Rec48EF79 gBase48EF79[2];
+struct S48EF79 { Rec48EF79* f(int id); };
+Rec48EF79* S48EF79::f(int id) { Rec48EF79* p = gBase48EF79; do { if (p->id == id) return p; p++; } while (p->id != 0); return p; }
