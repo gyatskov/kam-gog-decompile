@@ -120,3 +120,16 @@ static int tRS1, tRS2;
 struct S452877 { char g0[0x20]; unsigned short f20; unsigned short f22; void** f24; void* f28; void** f2c; void m2(unsigned short, unsigned short); void m6(StR*); void m7(void*); int f(StR* s); };
 int S452877::f(StR* s) { unsigned local; s->m1(&f20, 2); s->m1(&f22, 2); m2(f20, f22); s->m3(f2c, f22 * 4); s->m3(f28, f22 * 2); for (unsigned short i = 0; i < f22; i++) { s->m4(&local, 4); if (local != 0) { f24[i] = fnRS(f2c[i]); s->m5(f24[i], f2c[i]); } } m6(s); m7(&tRS1); m7(&tRS2); return 1; }
 
+struct Base4878E0 { Base4878E0(); ~Base4878E0(); };
+struct S4878E0 : Base4878E0 { int field0; void h(char); S4878E0(char flag); };
+S4878E0::S4878E0(char flag) : Base4878E0() { field0 = 0; h(flag); }
+
+struct Base479850 { Base479850(); ~Base479850(); };
+struct S479850 : Base479850 { int field0; void h(int, unsigned short, unsigned char); S479850(int a, unsigned short b, unsigned char c); };
+S479850::S479850(int a, unsigned short b, unsigned char c) : Base479850() { field0 = 0; h(a, b, c); }
+
+struct M487F90 { M487F90(); ~M487F90(); };
+struct S487F90 { char g0[0x13c]; M487F90 m; void h(int, int, int, unsigned char); S487F90(int a, int b, int c, unsigned char d); };
+S487F90::S487F90(int a, int b, int c, unsigned char d) { h(a, b, c, d); }
+
+
