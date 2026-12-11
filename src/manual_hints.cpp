@@ -132,4 +132,13 @@ struct M487F90 { M487F90(); ~M487F90(); };
 struct S487F90 { char g0[0x13c]; M487F90 m; void h(int, int, int, unsigned char); S487F90(int a, int b, int c, unsigned char d); };
 S487F90::S487F90(int a, int b, int c, unsigned char d) { h(a, b, c, d); }
 
+struct Local41AA50 { int x, y; Local41AA50(int); ~Local41AA50(); };
+struct S41AA50 { void h(void*, int); S41AA50(int arg); };
+S41AA50::S41AA50(int arg) { Local41AA50 local(arg); h(&local, 0); }
+
+struct Local451526 { int x, y; Local451526(int); ~Local451526(); };
+struct S451526 { char g0[0x30]; int f30; void g(); void h(void*); S451526(int arg); };
+S451526::S451526(int arg) { g(); Local451526 local(arg); h(&local); f30 = 1; }
+
+
 

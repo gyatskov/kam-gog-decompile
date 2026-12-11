@@ -1,11 +1,19 @@
 [
 {
+"orig": "0x41aa50",
+"sym": "??0S41AA50@@QAE@H@Z"
+},
+{
 "orig": "0x41aab1",
 "sym": "?f@S41AAB1@@QAEXHH@Z"
 },
 {
 "orig": "0x41aafe",
 "sym": "?f@S41AAFE@@QAEGPAD@Z"
+},
+{
+"orig": "0x451526",
+"sym": "??0S451526@@QAE@H@Z"
 },
 {
 "orig": "0x4527ef",
