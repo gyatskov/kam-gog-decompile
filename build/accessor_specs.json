@@ -4958,6 +4958,34 @@
 "ret": 0
 },
 {
+"kind": "CALL_SET_BOOL_CALL",
+"o": 3020,
+"ea": 4759596,
+"retn": 4
+},
+{
+"kind": "CALL_SET_BOOL_CALL",
+"o": 3028,
+"ea": 4760620,
+"retn": 4
+},
+{
+"kind": "GUARD_IDX_CALL",
+"k": 7,
+"stride": 24,
+"off": 3548,
+"ea": 4761729,
+"retn": 4
+},
+{
+"kind": "GUARD_IDX_CALL",
+"k": 7,
+"stride": 24,
+"off": 3548,
+"ea": 4761784,
+"retn": 4
+},
+{
 "kind": "RET_THIS_ZERO",
 "off": 0,
 "ea": 4764560,
@@ -5335,6 +5363,20 @@
 "kind": "RET_SUB_AND",
 "k": 12,
 "ea": 4791298,
+"retn": 4
+},
+{
+"kind": "PTR_BRANCH_CALL",
+"p4": 4,
+"p8": 8,
+"ea": 4794163,
+"retn": 4
+},
+{
+"kind": "PTR_BRANCH_CALL",
+"p4": 4,
+"p8": 8,
+"ea": 4794217,
 "retn": 4
 },
 {

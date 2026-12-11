@@ -1696,6 +1696,59 @@ def classify2(insns):
         o = mem3(4, 1)[1]
         if mem3(9, 0)[1] == o:
             return {"kind": "SET_IF_CHANGED_CALL_WORD", "o": o}
+    # if (i < K) fn(&arr[i]);  (stdcall fn ptr)
+    if n == 11 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "and" and isreg(1, 0, "eax") and imm(1, 1) == 0xff \
+       and mn(2) == "cmp" and isreg(2, 0, "eax") and imm(2, 1) is not None \
+       and mn(3) == "jge" and imm(3, 0) is not None \
+       and mn(4) == "mov" and isreg(4, 0, "ecx") and mem3(4, 1) == ("ebp", 8, 4) \
+       and mn(5) == "and" and isreg(5, 0, "ecx") and imm(5, 1) == 0xff \
+       and mn(6) == "imul" and isreg(6, 0, "ecx") and isreg(6, 1, "ecx") and imm(6, 2) is not None \
+       and mn(7) == "mov" and isreg(7, 0, "edx") and mem3(7, 1) == ("ebp", -4, 4) \
+       and mn(8) == "lea" and isreg(8, 0, "eax") and mem3(8, 1) and mem3(8, 1)[0] == "edx" \
+       and mn(9) == "push" and isreg(9, 0, "eax") \
+       and mn(10) == "call" and imm(10, 0) is None:
+        return {"kind": "GUARD_IDX_CALL", "k": imm(2, 1), "stride": imm(6, 2), "off": mem3(8, 1)[1]}
+    # h(0); if (a == 0) v = 0; else v = 1; h(0);
+    if n == 13 and mn(0) == "push" and imm(0, 0) == 0 \
+       and mn(1) == "mov" and isreg(1, 0, "ecx") and mem3(1, 1) == ("ebp", -4, 4) \
+       and mn(2) == "call" \
+       and mn(3) == "cmp" and mem3(3, 0) == ("ebp", 8, 4) and imm(3, 1) == 0 \
+       and mn(4) == "jne" and imm(4, 0) is not None \
+       and mn(5) == "mov" and isreg(5, 0, "eax") and mem3(5, 1) == ("ebp", -4, 4) \
+       and mn(6) == "mov" and mem3(6, 0) and mem3(6, 0)[0] == "eax" \
+       and mem3(6, 0)[2] == 4 and imm(6, 1) == 0 \
+       and mn(7) == "jmp" and imm(7, 0) is not None \
+       and mn(8) == "mov" and isreg(8, 0, "ecx") and mem3(8, 1) == ("ebp", -4, 4) \
+       and mn(9) == "mov" and mem3(9, 0) and mem3(9, 0)[0] == "ecx" \
+       and mem3(9, 0)[2] == 4 and imm(9, 1) == 1 \
+       and mn(10) == "push" and imm(10, 0) == 0 \
+       and mn(11) == "mov" and isreg(11, 0, "ecx") and mem3(11, 1) == ("ebp", -4, 4) \
+       and mn(12) == "call":
+        o = mem3(6, 0)[1]
+        if mem3(9, 0)[1] == o:
+            return {"kind": "CALL_SET_BOOL_CALL", "o": o}
+    # if (!p4) p8->g(a); else p4->h(a);
+    if n == 14 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "cmp" and mem3(1, 0) and mem3(1, 0)[0] == "eax" \
+       and mem3(1, 0)[2] == 4 and imm(1, 1) == 0 \
+       and mn(2) == "jne" and imm(2, 0) is not None \
+       and mn(3) == "mov" and isreg(3, 0, "cl") and mem3(3, 1) == ("ebp", 8, 1) \
+       and mn(4) == "push" and isreg(4, 0, "ecx") \
+       and mn(5) == "mov" and isreg(5, 0, "edx") and mem3(5, 1) == ("ebp", -4, 4) \
+       and mn(6) == "mov" and isreg(6, 0, "ecx") and mem3(6, 1) \
+       and mem3(6, 1)[0] == "edx" and mem3(6, 1)[2] == 4 \
+       and mn(7) == "call" \
+       and mn(8) == "jmp" and imm(8, 0) is not None \
+       and mn(9) == "mov" and isreg(9, 0, "al") and mem3(9, 1) == ("ebp", 8, 1) \
+       and mn(10) == "push" and isreg(10, 0, "eax") \
+       and mn(11) == "mov" and isreg(11, 0, "ecx") and mem3(11, 1) == ("ebp", -4, 4) \
+       and mn(12) == "mov" and isreg(12, 0, "ecx") and mem3(12, 1) \
+       and mem3(12, 1)[0] == "ecx" and mem3(12, 1)[2] == 4 \
+       and mn(13) == "call":
+        p4, p8 = mem3(1, 0)[1], mem3(6, 1)[1]
+        if mem3(12, 1)[1] == p4:
+            return {"kind": "PTR_BRANCH_CALL", "p4": p4, "p8": p8}
     return None
 
 
@@ -2144,6 +2197,31 @@ for idx, s in enumerate(specs):
         p = ("char g%d[%d]; " % (idx, s["o"])) if s["o"] else ""
         lines.append("struct S%d { %sunsigned short w; void h(); void f(unsigned short a); };" % (idx, p))
         lines.append("void S%d::f(unsigned short a) { if (a != w) { w = a; h(); } }" % idx)
+        continue
+    if k == "GUARD_IDX_CALL":
+        lines.append("extern \"C\" void (__stdcall *fn%d)(void*);" % idx)
+        lines.append("struct E%d { char d[%d]; };" % (idx, s["stride"]))
+        p = ("char g%d[%d]; " % (idx, s["off"])) if s["off"] else ""
+        lines.append("struct S%d { %sE%d arr[1]; void f(unsigned char i); };" % (idx, p, idx))
+        lines.append("void S%d::f(unsigned char i) { if (i < %d) fn%d(&arr[i]); }" % (idx, s["k"], idx))
+        continue
+    if k == "CALL_SET_BOOL_CALL":
+        p = ("char g%d[%d]; " % (idx, s["o"])) if s["o"] else ""
+        lines.append("struct S%d { %sint v; void h(int); void f(int a); };" % (idx, p))
+        lines.append("void S%d::f(int a) { h(0); if (a == 0) v = 0; else v = 1; h(0); }" % idx)
+        continue
+    if k == "PTR_BRANCH_CALL":
+        lines.append("struct T%d { void g(unsigned char); void h(unsigned char); };" % idx)
+        items = sorted([(s["p4"], "p4"), (s["p8"], "p8")])
+        decl = ""
+        cur = 0
+        for off, nm in items:
+            if off > cur:
+                decl += "char g%d_%d[%d]; " % (idx, off, off - cur)
+            decl += "T%d* %s; " % (idx, nm)
+            cur = off + 4
+        lines.append("struct S%d { %svoid f(unsigned char a); };" % (idx, decl))
+        lines.append("void S%d::f(unsigned char a) { if (!p4) p8->g(a); else p4->h(a); }" % idx)
         continue
     if k == "RET_CONST":
         np = s.get("retn", 0) // 4
