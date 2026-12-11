@@ -121,6 +121,75 @@ def classify(insns):
             return ("SETIFCALL_DWORD_A", m1[1], None, 4)
     return None
 
+def classify2(insns):
+    n = len(insns)
+    def mn(i): return insns[i].mnemonic
+    def isreg(i, k, name):
+        o = insns[i].operands[k]
+        return o.type == CS_OP_REG and insns[i].reg_name(o.reg) == name
+    def regn(i, k):
+        o = insns[i].operands[k]
+        return insns[i].reg_name(o.reg) if o.type == CS_OP_REG else None
+    def mem3(i, k):
+        o = insns[i].operands[k]
+        if o.type != CS_OP_MEM: return None
+        return (insns[i].reg_name(o.mem.base), o.mem.disp, o.size)
+    def imm(i, k):
+        o = insns[i].operands[k]
+        return o.imm if o.type == CS_OP_IMM else None
+    if n == 1 and mn(0) == "mov" and isreg(0, 0, "eax") and imm(0, 1) is not None:
+        return {"kind": "RET_CONST", "imm": imm(0, 1)}
+    if n == 2 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) in ("add", "sub") and isreg(1, 0, "eax") and imm(1, 1) is not None:
+        return {"kind": "RET_ARG_ARITH", "op": mn(1), "imm": imm(1, 1)}
+    # zero-extended getter (+ optional and mask)
+    if n in (4, 5) and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
+       and mn(2) == "mov" and mn(3) == "mov" and isreg(3, 0, "eax") and isreg(3, 1, "ecx"):
+        m2 = mem3(2, 1)
+        if isreg(2, 0, "cl") and m2 and m2[0] == "eax" and m2[2] == 1:
+            if n == 4:
+                return {"kind": "GET_INT", "off": m2[1], "sz": 1, "mask": None}
+            if mn(4) == "and" and isreg(4, 0, "eax") and imm(4, 1) is not None:
+                return {"kind": "GET_INT", "off": m2[1], "sz": 1, "mask": imm(4, 1)}
+        if isreg(2, 0, "cx") and m2 and m2[0] == "eax" and m2[2] == 2:
+            if n == 4:
+                return {"kind": "GET_INT", "off": m2[1], "sz": 2, "mask": None}
+            if mn(4) == "and" and isreg(4, 0, "eax") and imm(4, 1) is not None:
+                return {"kind": "GET_INT", "off": m2[1], "sz": 2, "mask": imm(4, 1)}
+    # inline array getter: mov idx,[ebp+8]; [and idx,mask]; mov ecx,[ebp-4]; mov d,[ecx+idx*s+off]
+    a = None
+    if n in (3, 4) and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4):
+        j, mask = 1, None
+        if j < n and mn(j) == "and" and isreg(j, 0, "eax") and imm(j, 1) is not None:
+            mask = imm(j, 1); j += 1
+        if j + 1 == n - 1 and mn(j) == "mov" and isreg(j, 0, "ecx") and mem3(j, 1) == ("ebp", -4, 4) \
+           and mn(j + 1) == "mov" and regn(j + 1, 0) in ("eax", "ax", "al"):
+            mo = insns[j + 1].operands[1]
+            if mo.type == CS_OP_MEM and insns[j + 1].reg_name(mo.mem.base) == "ecx" \
+               and insns[j + 1].reg_name(mo.mem.index) == "eax" and mo.mem.scale in (1, 2, 4) and mo.size == mo.mem.scale:
+                a = (mo.mem.disp, mo.mem.scale, mo.size, mask)
+    if a is not None:
+        return {"kind": "ARR_GET_INLINE", "off": a[0], "scale": a[1], "esz": a[2], "mask": a[3]}
+    # pointer-array getter: mov eax,[ebp-4]; mov B,[eax+offp]; mov I,[ebp+8]; [and I,m]; mov d,[B+I*s]
+    if n in (4, 5) and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4):
+        m1 = mem3(1, 1)
+        if mn(1) == "mov" and m1 and m1[0] == "eax" and m1[2] == 4:
+            b = regn(1, 0)
+            if mn(2) == "mov" and mem3(2, 1) == ("ebp", 8, 4):
+                ireg = regn(2, 0)
+                j, mask = 3, None
+                if j < n - 1 and mn(j) == "and" and isreg(j, 0, ireg) and imm(j, 1) is not None:
+                    mask = imm(j, 1); j += 1
+                if j == n - 1 and mn(j) == "mov" and b and ireg and regn(j, 0) in ("eax", "ax", "al"):
+                    mo = insns[j].operands[1]
+                    if mo.type == CS_OP_MEM and insns[j].reg_name(mo.mem.base) == b \
+                       and insns[j].reg_name(mo.mem.index) == ireg and mo.mem.scale in (1, 2, 4) \
+                       and mo.mem.disp == 0 and mo.size == mo.mem.scale:
+                        return {"kind": "ARR_GET_PTR", "off": m1[1], "scale": mo.mem.scale, "esz": mo.size, "mask": mask}
+    return None
+
+
 def fwd_spec(insns, epi):
     n = len(insns)
     def mn(i): return insns[i].mnemonic
@@ -207,6 +276,17 @@ for f in funcs:
     insns = list(md.disasm(body, 0))
     if not insns or sum(len(x.bytes) for x in insns) != len(body):
         continue
+    c2 = classify2(insns)
+    if c2 is not None:
+        c2["ea"] = ea
+        if epi == b"\x8b\xe5\x5d\xc3":
+            c2["retn"] = 0
+        elif len(epi) == 6 and epi[3] == 0xC2:
+            c2["retn"] = int.from_bytes(epi[4:6], "little")
+        else:
+            continue
+        specs.append(c2)
+        continue
     fw = fwd_spec(insns, epi)
     if fw is not None:
         fw["ea"] = ea
@@ -227,6 +307,8 @@ from collections import Counter
 print(Counter(s["kind"] for s in specs))
 
 lines = []
+def padx(off):
+    return "" if off == 0 else "char p[%d]; " % off
 for idx, s in enumerate(specs):
     k = s["kind"]
     if k == "FWD_CALL":
@@ -239,6 +321,32 @@ for idx, s in enumerate(specs):
         rett = ("S%d*" % idx) if rt else "void"
         lines.append("struct S%d { void g(%s); %s f(%s); };" % (idx, gsig, rett, fsig))
         lines.append("%s S%d::f(%s) { g(%s);%s }" % (rett, idx, fsig, callargs, " return this;" if rt else ""))
+        continue
+    if k == "RET_CONST":
+        np = s.get("retn", 0) // 4
+        ps = ", ".join("int a%d" % j for j in range(np))
+        lines.append("struct S%d { int f(%s); };" % (idx, ps))
+        lines.append("int S%d::f(%s) { return %d; }" % (idx, ps, s["imm"]))
+        continue
+    if k == "RET_ARG_ARITH":
+        sg = "-" if s["op"] == "sub" else "+"
+        lines.append("struct S%d { int f(int a); };" % idx)
+        lines.append("int S%d::f(int a) { return a %s %d; }" % (idx, sg, s["imm"]))
+        continue
+    if k == "GET_INT":
+        T = "unsigned char" if s["sz"] == 1 else "unsigned short"
+        lines.append("struct S%d { %s%s v; int f(); };" % (idx, padx(s["off"]), T))
+        if s["mask"] is None:
+            lines.append("int S%d::f() { return v; }" % idx)
+        else:
+            lines.append("int S%d::f() { return v & 0x%X; }" % (idx, s["mask"]))
+        continue
+    if k in ("ARR_GET_INLINE", "ARR_GET_PTR"):
+        T = {1: "char", 2: "unsigned short", 4: "int"}[s["esz"]]
+        IT = {0xff: "unsigned char", 0xffff: "unsigned short"}.get(s["mask"], "int")
+        decl = "%s* a;" % T if k == "ARR_GET_PTR" else "%s a[1];" % T
+        lines.append("struct S%d { %s%s %s f(%s i); };" % (idx, padx(s["off"]), decl, T, IT))
+        lines.append("%s S%d::f(%s i) { return a[i]; }" % (T, idx, IT))
         continue
     T = TYPE[s["kind"]]
     off = s["off"]

@@ -35,6 +35,14 @@
 "ret": 4
 },
 {
+"kind": "GET_INT",
+"off": 38,
+"sz": 1,
+"mask": null,
+"ea": 4222384,
+"retn": 0
+},
+{
 "ea": 4222512,
 "kind": "GET_BYTE",
 "off": 129,
@@ -337,6 +345,15 @@
 "ret": 4
 },
 {
+"kind": "ARR_GET_PTR",
+"off": 0,
+"scale": 4,
+"esz": 4,
+"mask": null,
+"ea": 4253040,
+"retn": 4
+},
+{
 "ea": 4253072,
 "kind": "GET_DWORD",
 "off": 84,
@@ -358,6 +375,14 @@
 "ret": 0
 },
 {
+"kind": "GET_INT",
+"off": 39,
+"sz": 1,
+"mask": null,
+"ea": 4253312,
+"retn": 0
+},
+{
 "ea": 4253344,
 "kind": "SET_BYTE_A",
 "off": 37,
@@ -372,11 +397,61 @@
 "ret": 0
 },
 {
+"kind": "ARR_GET_INLINE",
+"off": 41,
+"scale": 2,
+"esz": 2,
+"mask": 255,
+"ea": 4253408,
+"retn": 4
+},
+{
+"kind": "GET_INT",
+"off": 37,
+"sz": 1,
+"mask": null,
+"ea": 4253872,
+"retn": 0
+},
+{
+"kind": "GET_INT",
+"off": 0,
+"sz": 1,
+"mask": 63,
+"ea": 4253936,
+"retn": 0
+},
+{
+"kind": "GET_INT",
+"off": 21,
+"sz": 1,
+"mask": 15,
+"ea": 4254016,
+"retn": 0
+},
+{
+"kind": "GET_INT",
+"off": 6,
+"sz": 1,
+"mask": 1,
+"ea": 4254048,
+"retn": 0
+},
+{
 "ea": 4254128,
 "kind": "GET_BYTE",
 "off": 5,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "ARR_GET_INLINE",
+"off": 25,
+"scale": 1,
+"esz": 1,
+"mask": 255,
+"ea": 4254304,
+"retn": 4
 },
 {
 "ea": 4254352,
@@ -412,6 +487,15 @@
 "off": 0,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "ARR_GET_INLINE",
+"off": 32,
+"scale": 2,
+"esz": 2,
+"mask": 255,
+"ea": 4254528,
+"retn": 4
 },
 {
 "ea": 4254800,
@@ -549,6 +633,14 @@
 "ea": 4274352
 },
 {
+"kind": "GET_INT",
+"off": 3,
+"sz": 1,
+"mask": 16,
+"ea": 4274416,
+"retn": 0
+},
+{
 "ea": 4274448,
 "kind": "GET_WORD",
 "off": 9,
@@ -556,11 +648,51 @@
 "ret": 0
 },
 {
+"kind": "GET_INT",
+"off": 22,
+"sz": 1,
+"mask": 1,
+"ea": 4283936,
+"retn": 0
+},
+{
+"kind": "GET_INT",
+"off": 21,
+"sz": 1,
+"mask": 15,
+"ea": 4283968,
+"retn": 0
+},
+{
 "ea": 4284000,
 "kind": "GET_BYTE",
 "off": 15,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "GET_INT",
+"off": 6,
+"sz": 1,
+"mask": 8,
+"ea": 4284336,
+"retn": 0
+},
+{
+"kind": "GET_INT",
+"off": 6,
+"sz": 1,
+"mask": 2,
+"ea": 4284432,
+"retn": 0
+},
+{
+"kind": "GET_INT",
+"off": 3,
+"sz": 1,
+"mask": 3,
+"ea": 4284576,
+"retn": 0
 },
 {
 "ea": 4294288,
@@ -603,6 +735,14 @@
 "off": 16,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "GET_INT",
+"off": 6,
+"sz": 1,
+"mask": 4,
+"ea": 4299824,
+"retn": 0
 },
 {
 "ea": 4299856,
@@ -723,6 +863,22 @@
 "ret": 0
 },
 {
+"kind": "GET_INT",
+"off": 42,
+"sz": 2,
+"mask": null,
+"ea": 4315936,
+"retn": 0
+},
+{
+"kind": "GET_INT",
+"off": 44,
+"sz": 2,
+"mask": null,
+"ea": 4315968,
+"retn": 0
+},
+{
 "ea": 4316000,
 "kind": "GET_WORD",
 "off": 47,
@@ -735,6 +891,15 @@
 "off": 8,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "ARR_GET_INLINE",
+"off": 10,
+"scale": 2,
+"esz": 2,
+"mask": 65535,
+"ea": 4316064,
+"retn": 4
 },
 {
 "ea": 4316183,
@@ -920,6 +1085,14 @@
 "off": 19,
 "imm": 255,
 "ret": 0
+},
+{
+"kind": "GET_INT",
+"off": 49,
+"sz": 1,
+"mask": null,
+"ea": 4394688,
+"retn": 0
 },
 {
 "ea": 4394816,
@@ -1369,6 +1542,12 @@
 "ret": 0
 },
 {
+"kind": "RET_CONST",
+"imm": 1,
+"ea": 4438142,
+"retn": 4
+},
+{
 "ea": 4438336,
 "kind": "SET_DWORD_C",
 "off": 5,
@@ -1411,6 +1590,15 @@
 "ret": 0
 },
 {
+"kind": "ARR_GET_INLINE",
+"off": 124,
+"scale": 4,
+"esz": 4,
+"mask": 255,
+"ea": 4445440,
+"retn": 4
+},
+{
 "ea": 4445580,
 "kind": "CALL_SEQ",
 "off": 2,
@@ -1437,6 +1625,15 @@
 "off": 1,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "ARR_GET_INLINE",
+"off": 28,
+"scale": 4,
+"esz": 4,
+"mask": 255,
+"ea": 4494512,
+"retn": 4
 },
 {
 "ea": 4494704,
@@ -1481,6 +1678,24 @@
 "ret": 4
 },
 {
+"kind": "ARR_GET_INLINE",
+"off": 10,
+"scale": 1,
+"esz": 1,
+"mask": 255,
+"ea": 4495568,
+"retn": 4
+},
+{
+"kind": "ARR_GET_INLINE",
+"off": 18,
+"scale": 1,
+"esz": 1,
+"mask": 255,
+"ea": 4495616,
+"retn": 4
+},
+{
 "ea": 4511360,
 "kind": "CALL_SEQ",
 "off": 1,
@@ -1500,6 +1715,20 @@
 "off": 8,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "RET_ARG_ARITH",
+"op": "sub",
+"imm": 23,
+"ea": 4511504,
+"retn": 4
+},
+{
+"kind": "RET_ARG_ARITH",
+"op": "add",
+"imm": 23,
+"ea": 4511536,
+"retn": 4
 },
 {
 "ea": 4511568,
@@ -1556,6 +1785,14 @@
 "off": 832,
 "imm": 0,
 "ret": 0
+},
+{
+"kind": "GET_INT",
+"off": 22,
+"sz": 1,
+"mask": 15,
+"ea": 4522848,
+"retn": 0
 },
 {
 "ea": 4522880,
@@ -1906,6 +2143,15 @@
 "ret": 0
 },
 {
+"kind": "ARR_GET_INLINE",
+"off": 20,
+"scale": 4,
+"esz": 4,
+"mask": 255,
+"ea": 4661056,
+"retn": 4
+},
+{
 "ea": 4661232,
 "kind": "GET_DWORD",
 "off": 52,
@@ -1941,11 +2187,29 @@
 "ret": 0
 },
 {
+"kind": "ARR_GET_INLINE",
+"off": 1186,
+"scale": 4,
+"esz": 4,
+"mask": 65535,
+"ea": 4662656,
+"retn": 4
+},
+{
 "ea": 4662704,
 "kind": "GET_BYTE",
 "off": 40,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "ARR_GET_INLINE",
+"off": 0,
+"scale": 4,
+"esz": 4,
+"mask": 255,
+"ea": 4662736,
+"retn": 4
 },
 {
 "ea": 4662784,
@@ -2294,6 +2558,12 @@
 "ret": 0
 },
 {
+"kind": "RET_CONST",
+"imm": 1,
+"ea": 4729971,
+"retn": 0
+},
+{
 "ea": 4730387,
 "kind": "GET_BYTE",
 "off": 8,
@@ -2467,6 +2737,12 @@
 "ret": 4
 },
 {
+"kind": "RET_CONST",
+"imm": 1,
+"ea": 4782501,
+"retn": 12
+},
+{
 "ea": 4782868,
 "kind": "CALL_SEQ",
 "off": 1,
@@ -2486,6 +2762,36 @@
 "off": 0,
 "imm": 0,
 "ret": 0
+},
+{
+"kind": "RET_CONST",
+"imm": 1,
+"ea": 4786491,
+"retn": 8
+},
+{
+"kind": "GET_INT",
+"off": 272,
+"sz": 2,
+"mask": 4,
+"ea": 4787603,
+"retn": 0
+},
+{
+"kind": "GET_INT",
+"off": 272,
+"sz": 2,
+"mask": 1,
+"ea": 4787631,
+"retn": 0
+},
+{
+"kind": "GET_INT",
+"off": 272,
+"sz": 2,
+"mask": 2,
+"ea": 4787659,
+"retn": 0
 },
 {
 "ea": 4790240,
@@ -2521,6 +2827,15 @@
 "off": 2,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "ARR_GET_INLINE",
+"off": 8,
+"scale": 4,
+"esz": 4,
+"mask": 255,
+"ea": 4800047,
+"retn": 4
 },
 {
 "ea": 4800356,
