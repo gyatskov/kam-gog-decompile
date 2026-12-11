@@ -152,6 +152,13 @@ static void* gP24848D9;
 static int gOff4848D9;
 void f4848D9(unsigned short a) { char buf[0x190]; fnSpr4848D9(buf, gFmt4848D9, a); if (gP14848D9 != 0) fnA4848D9(gP14848D9); gP24848D9 = fnB4848D9(buf, 0x29, 0); fnC4848D9(gP24848D9, &gOff4848D9, 0); fnD4848D9(0xc, gP24848D9); fnE4848D9(0xc, -1); }
 
+struct Glob460715 { void g(void*); int h(); int k(); void p(); void q(void*); };
+static Glob460715* gObj460715;
+static int gOff460715;
+struct S460715 { char g0[0x380]; int f380; void m(int, int); void n(); int f(); };
+int S460715::f() { gObj460715->g(&gOff460715); m(gObj460715->h(), gObj460715->k()); n(); gObj460715->p(); if (f380 == 0) gObj460715->q(&gOff460715); return f380; }
+
+
 
 
 

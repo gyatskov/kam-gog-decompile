@@ -14,11 +14,11 @@ Compiler flags: `/Od /Gd /Zp1 /MT` (static `/MT` CRT), no RTTI (`/GR-`)
 PP toolchain installed at C:\tools\vc6_9044 (from nolffan/toolchains msvc-6.00-9044).
 Build/match with: check.bat <src.cpp> <out.obj> <ann.json>  (uses vc6pp_env.bat)
 
-Progress: **903 / 2306 game functions** matched byte-exact (see build/match_report.json).
+Progress: **904 / 2306 game functions** matched byte-exact (see build/match_report.json).
 
 Of the 4387 total identified functions:
-  - 903 matched byte-exact
-  - 1403 game functions still to match
+  - 904 matched byte-exact
+  - 1402 game functions still to match
   - 132 CRT (byte-identical to libcmt, library code)
   - 1742 jmp-thunks + 191 import-jumps + 16 tiny stubs (linker artifacts, not hand-matchable)
 
