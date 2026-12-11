@@ -4596,6 +4596,12 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x485af2",
+  "sym": "?f485AF2@@YADXZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x4863db",
   "sym": "?f@S552@@QAEXXZ",
   "match": 100.0,

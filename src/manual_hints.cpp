@@ -163,6 +163,17 @@ static VObj488373* gObj488373;
 struct S488373 { char g0[0x3f0]; int f3f0; void g(int); void f(int arg); };
 void S488373::f(int arg) { g(0); f3f0 = 3; g(0); if (gObj488373->target(arg)) { g(0); f3f0 = 4; g(0); } }
 
+struct KObj485AF2 { unsigned char m(); };
+struct VObj485AF2 { virtual void v0(); virtual void v1(); virtual void v2(); };
+struct GObj485AF2 { void g(void*); void h(); KObj485AF2* k(); };
+static GObj485AF2* gP1485AF2;
+static int gP2485AF2;
+static VObj485AF2* gP3485AF2;
+static int gOff485AF2;
+struct ElseObj485AF2 { char fn(); };
+static ElseObj485AF2 gElse485AF2;
+char f485AF2() { if (gP1485AF2 != 0) { gP1485AF2->g(&gOff485AF2); gP1485AF2->h(); if (gP1485AF2->k()->m() == 0x19) { gP2485AF2 = 0; gP3485AF2->v2(); } return 0; } else { return gElse485AF2.fn(); } }
+
 
 
 
