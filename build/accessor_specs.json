@@ -942,6 +942,14 @@
 "retn": 8
 },
 {
+"kind": "BOUNDS_SIGNED",
+"n": 8,
+"m": 12,
+"sv": 2,
+"ea": 4269611,
+"retn": 8
+},
+{
 "kind": "DELEG_SEQ_ARG",
 "ea": 4270489,
 "retn": 4
@@ -1145,6 +1153,14 @@
 "sh": 4,
 "ea": 4294811,
 "retn": 8
+},
+{
+"kind": "ARRAY_GET_BYTE_IDX",
+"o": 5,
+"k": 255,
+"stride": 99,
+"ea": 4295124,
+"retn": 0
 },
 {
 "kind": "OR_BITTEST_RET",
@@ -1545,6 +1561,14 @@
 ],
 "ea": 4321384,
 "retn": 0
+},
+{
+"kind": "IDX_MUL_ADD",
+"n": 0,
+"so": 16,
+"bo": 20,
+"ea": 4321474,
+"retn": 4
 },
 {
 "kind": "DELEG_SEQ_ARG",

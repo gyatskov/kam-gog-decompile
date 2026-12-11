@@ -1423,6 +1423,63 @@ def classify2(insns):
         if o == mem3(7, 0)[1] == mem3(11, 1)[1] == mem3(14, 0)[1] \
            and v > 0 and (imm(12, 1) & 0xffffffff) == ((~v) & 0xffffffff):
             return {"kind": "SETBIT_COND", "o": o, "v": v}
+    # if (x<0||y<0) return 0; if ((unsigned)x>n-SV||(unsigned)y>m-SV) return 0; return 1;
+    if n == 19 and mn(0) == "cmp" and mem3(0, 0) == ("ebp", 8, 4) and imm(0, 1) == 0 \
+       and mn(1) == "jl" and imm(1, 0) is not None \
+       and mn(2) == "cmp" and mem3(2, 0) == ("ebp", 12, 4) and imm(2, 1) == 0 \
+       and mn(3) == "jge" and imm(3, 0) is not None \
+       and mn(4) == "xor" and isreg(4, 0, "eax") and isreg(4, 1, "eax") \
+       and mn(5) == "jmp" and imm(5, 0) is not None \
+       and mn(6) == "mov" and isreg(6, 0, "eax") and mem3(6, 1) == ("ebp", -4, 4) \
+       and mn(7) == "mov" and isreg(7, 0, "ecx") and mem3(7, 1) \
+       and mem3(7, 1)[0] == "eax" and mem3(7, 1)[2] == 4 \
+       and mn(8) == "sub" and isreg(8, 0, "ecx") and imm(8, 1) is not None \
+       and mn(9) == "cmp" and mem3(9, 0) == ("ebp", 8, 4) and isreg(9, 1, "ecx") \
+       and mn(10) == "ja" and imm(10, 0) is not None \
+       and mn(11) == "mov" and isreg(11, 0, "edx") and mem3(11, 1) == ("ebp", -4, 4) \
+       and mn(12) == "mov" and isreg(12, 0, "eax") and mem3(12, 1) \
+       and mem3(12, 1)[0] == "edx" and mem3(12, 1)[2] == 4 \
+       and mn(13) == "sub" and isreg(13, 0, "eax") and imm(13, 1) == imm(8, 1) \
+       and mn(14) == "cmp" and mem3(14, 0) == ("ebp", 12, 4) and isreg(14, 1, "eax") \
+       and mn(15) == "jbe" and imm(15, 0) is not None \
+       and mn(16) == "xor" and isreg(16, 0, "eax") and isreg(16, 1, "eax") \
+       and mn(17) == "jmp" and imm(17, 0) is not None \
+       and mn(18) == "mov" and isreg(18, 0, "eax") and imm(18, 1) == 1:
+        return {"kind": "BOUNDS_SIGNED", "n": mem3(7, 1)[1], "m": mem3(12, 1)[1], "sv": imm(8, 1)}
+    # if (b == K) return 0; return gArr[b].v;
+    if n == 12 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
+       and mn(2) == "mov" and isreg(2, 0, "cl") and mem3(2, 1) \
+       and mem3(2, 1)[0] == "eax" and mem3(2, 1)[2] == 1 \
+       and mn(3) == "cmp" and isreg(3, 0, "ecx") and imm(3, 1) is not None \
+       and mn(4) == "jne" and imm(4, 0) is not None \
+       and mn(5) == "xor" and isreg(5, 0, "eax") and isreg(5, 1, "eax") \
+       and mn(6) == "jmp" and imm(6, 0) is not None \
+       and mn(7) == "mov" and isreg(7, 0, "edx") and mem3(7, 1) == ("ebp", -4, 4) \
+       and mn(8) == "xor" and isreg(8, 0, "eax") and isreg(8, 1, "eax") \
+       and mn(9) == "mov" and isreg(9, 0, "al") and mem3(9, 1) \
+       and mem3(9, 1)[0] == "edx" and mem3(9, 1)[2] == 1 \
+       and mem3(9, 1)[1] == mem3(2, 1)[1] \
+       and mn(10) == "imul" and isreg(10, 0, "eax") and isreg(10, 1, "eax") and imm(10, 2) is not None \
+       and mn(11) == "mov" and isreg(11, 0, "eax") and mem3(11, 1) \
+       and mem3(11, 1)[0] == "eax" and mem3(11, 1)[2] == 4:
+        return {"kind": "ARRAY_GET_BYTE_IDX", "o": mem3(2, 1)[1], "k": imm(3, 1), "stride": imm(10, 2)}
+    # if (i < n) return i*stride + base; return 0;
+    if n == 11 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "mov" and isreg(1, 0, "ecx") and mem3(1, 1) == ("ebp", 8, 4) \
+       and mn(2) == "cmp" and isreg(2, 0, "ecx") and mem3(2, 1) \
+       and mem3(2, 1)[0] == "eax" and mem3(2, 1)[2] == 4 \
+       and mn(3) == "jae" and imm(3, 0) is not None \
+       and mn(4) == "mov" and isreg(4, 0, "edx") and mem3(4, 1) == ("ebp", -4, 4) \
+       and mn(5) == "mov" and isreg(5, 0, "eax") and mem3(5, 1) == ("ebp", 8, 4) \
+       and mn(6) == "imul" and isreg(6, 0, "eax") and mem3(6, 1) \
+       and mem3(6, 1)[0] == "edx" and mem3(6, 1)[2] == 4 \
+       and mn(7) == "mov" and isreg(7, 0, "ecx") and mem3(7, 1) == ("ebp", -4, 4) \
+       and mn(8) == "add" and isreg(8, 0, "eax") and mem3(8, 1) \
+       and mem3(8, 1)[0] == "ecx" and mem3(8, 1)[2] == 4 \
+       and mn(9) == "jmp" and imm(9, 0) is not None \
+       and mn(10) == "xor" and isreg(10, 0, "eax") and isreg(10, 1, "eax"):
+        return {"kind": "IDX_MUL_ADD", "n": mem3(2, 1)[1], "so": mem3(6, 1)[1], "bo": mem3(8, 1)[1]}
     return None
 
 
@@ -1739,6 +1796,39 @@ for idx, s in enumerate(specs):
         p = ("char g%d[%d]; " % (idx, s["o"])) if s["o"] else ""
         lines.append("struct S%d { %sunsigned char b; void f(int a0); };" % (idx, p))
         lines.append("void S%d::f(int a0) { if (a0) b |= %d; else b &= ~%d; }" % (idx, s["v"], s["v"]))
+        continue
+    if k == "BOUNDS_SIGNED":
+        items = sorted([(s["n"], "n"), (s["m"], "m")])
+        decl = ""
+        cur = 0
+        for off, nm in items:
+            if off > cur:
+                decl += "char g%d_%d[%d]; " % (idx, off, off - cur)
+            decl += "unsigned %s; " % nm
+            cur = off + 4
+        lines.append("struct S%d { %sint f(int x, int y); };" % (idx, decl))
+        lines.append("int S%d::f(int x, int y) { if (x < 0 || y < 0) return 0; if ((unsigned)x > n - %d || (unsigned)y > m - %d) return 0; return 1; }" % (idx, s["sv"], s["sv"]))
+        continue
+    if k == "ARRAY_GET_BYTE_IDX":
+        pad = s["stride"] - 4
+        r = ("char r[%d]; " % pad) if pad > 0 else ""
+        lines.append("struct E%d { int v; %s};" % (idx, r))
+        lines.append("extern E%d arr%d[1];" % (idx, idx))
+        p = ("char g%d[%d]; " % (idx, s["o"])) if s["o"] else ""
+        lines.append("struct S%d { %sunsigned char b; int f(); };" % (idx, p))
+        lines.append("int S%d::f() { if (b == %d) return 0; return arr%d[b].v; }" % (idx, s["k"], idx))
+        continue
+    if k == "IDX_MUL_ADD":
+        items = sorted([(s["n"], "unsigned", "n"), (s["so"], "int", "stride"), (s["bo"], "int", "base")])
+        decl = ""
+        cur = 0
+        for off, ty, nm in items:
+            if off > cur:
+                decl += "char g%d_%d[%d]; " % (idx, off, off - cur)
+            decl += "%s %s; " % (ty, nm)
+            cur = off + 4
+        lines.append("struct S%d { %sint f(unsigned i); };" % (idx, decl))
+        lines.append("int S%d::f(unsigned i) { if (i < n) return i * stride + base; return 0; }" % idx)
         continue
     if k == "RET_CONST":
         np = s.get("retn", 0) // 4
