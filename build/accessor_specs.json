@@ -505,6 +505,13 @@
 "ret": 0
 },
 {
+"kind": "COND_INC_WORD",
+"o1": 129,
+"o2": 114,
+"ea": 4253136,
+"retn": 4
+},
+{
 "ea": 4253280,
 "kind": "CALL_SEQ",
 "off": 1,
@@ -569,6 +576,20 @@
 "kind": "DELEG_SUB_ARG16",
 "k": 1652,
 "ea": 4253664,
+"retn": 4
+},
+{
+"kind": "COND_INC_WORD",
+"o1": 129,
+"o2": 116,
+"ea": 4253712,
+"retn": 4
+},
+{
+"kind": "COND_INC_WORD",
+"o1": 129,
+"o2": 118,
+"ea": 4253792,
 "retn": 4
 },
 {
@@ -690,6 +711,13 @@
 "esz": 2,
 "mask": 255,
 "ea": 4254528,
+"retn": 4
+},
+{
+"kind": "COND_INC_WORD",
+"o1": 129,
+"o2": 120,
+"ea": 4254576,
 "retn": 4
 },
 {
@@ -906,6 +934,11 @@
 "k": 23,
 "ea": 4268953,
 "retn": 8
+},
+{
+"kind": "DELEG_SEQ_ARG",
+"ea": 4270489,
+"retn": 4
 },
 {
 "ea": 4274320,
@@ -1230,6 +1263,34 @@
 "ret": 0
 },
 {
+"kind": "COND_INC_WORD",
+"o1": 129,
+"o2": 106,
+"ea": 4303120,
+"retn": 4
+},
+{
+"kind": "COND_INC_WORD",
+"o1": 129,
+"o2": 108,
+"ea": 4303200,
+"retn": 4
+},
+{
+"kind": "COND_INC_WORD",
+"o1": 129,
+"o2": 110,
+"ea": 4303280,
+"retn": 4
+},
+{
+"kind": "COND_INC_WORD",
+"o1": 129,
+"o2": 112,
+"ea": 4303360,
+"retn": 4
+},
+{
 "ea": 4303576,
 "kind": "CALL_SEQ",
 "off": 1,
@@ -1471,6 +1532,11 @@
 ],
 "ea": 4321384,
 "retn": 0
+},
+{
+"kind": "DELEG_SEQ_ARG",
+"ea": 4322169,
+"retn": 4
 },
 {
 "kind": "CTOR_WORDS",

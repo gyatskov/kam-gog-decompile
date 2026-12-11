@@ -1105,6 +1105,14 @@ def classify2(insns):
        and mn(1) == "mov" and isreg(1, 0, "ecx") and mem3(1, 1) == ("ebp", -4, 4) \
        and mn(2) == "call" and imm(2, 0) is not None:
         return {"kind": "DELEG_CONST_ARG", "k": imm(0, 0)}
+    # g(); h(a)
+    if n == 6 and mn(0) == "mov" and isreg(0, 0, "ecx") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "call" and imm(1, 0) is not None \
+       and mn(2) == "mov" and isreg(2, 0, "eax") and mem3(2, 1) == ("ebp", 8, 4) \
+       and mn(3) == "push" and isreg(3, 0, "eax") \
+       and mn(4) == "mov" and isreg(4, 0, "ecx") and mem3(4, 1) == ("ebp", -4, 4) \
+       and mn(5) == "call" and imm(5, 0) is not None:
+        return {"kind": "DELEG_SEQ_ARG"}
     # g(*p); *p = imm16
     if n == 8 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
        and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
@@ -1156,6 +1164,24 @@ def classify2(insns):
        and mn(12) == "call" and imm(12, 0) is not None \
        and mn(13) == "mov" and isreg(13, 0, "eax") and mem3(13, 1) == ("ebp", -4, 4):
         return {"kind": "DELEG_CTOR2", "b": imm(10, 1), "k1": imm(2, 0), "k2": imm(1, 0)}
+    # if (v8 == a) w16++
+    if n == 12 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
+       and mn(2) == "mov" and isreg(2, 0, "cl") and mem3(2, 1) \
+       and mem3(2, 1)[0] == "eax" and mem3(2, 1)[2] == 1 \
+       and mn(3) == "mov" and isreg(3, 0, "edx") and mem3(3, 1) == ("ebp", 8, 4) \
+       and mn(4) == "and" and isreg(4, 0, "edx") and imm(4, 1) == 0xff \
+       and mn(5) == "cmp" and isreg(5, 0, "ecx") and isreg(5, 1, "edx") \
+       and mn(6) == "jne" and imm(6, 0) is not None \
+       and mn(7) == "mov" and isreg(7, 0, "eax") and mem3(7, 1) == ("ebp", -4, 4) \
+       and mn(8) == "mov" and isreg(8, 0, "cx") and mem3(8, 1) \
+       and mem3(8, 1)[0] == "eax" and mem3(8, 1)[2] == 2 \
+       and mn(9) == "add" and isreg(9, 0, "cx") and imm(9, 1) == 1 \
+       and mn(10) == "mov" and isreg(10, 0, "edx") and mem3(10, 1) == ("ebp", -4, 4) \
+       and mn(11) == "mov" and mem3(11, 0) and mem3(11, 0)[0] == "edx" \
+       and mem3(11, 0)[2] == 2 and isreg(11, 1, "cx"):
+        o1, o2 = mem3(2, 1)[1], mem3(8, 1)[1]
+        return {"kind": "COND_INC_WORD", "o1": o1, "o2": o2}
     return None
 
 
@@ -1332,6 +1358,10 @@ for idx, s in enumerate(specs):
         lines.append("struct S%d { void g(int); void f(); };" % idx)
         lines.append("void S%d::f() { g(%d); }" % (idx, s["k"]))
         continue
+    if k == "DELEG_SEQ_ARG":
+        lines.append("struct S%d { void g(); void h(int); void f(int a); };" % idx)
+        lines.append("void S%d::f(int a) { g(); h(a); }" % idx)
+        continue
     if k == "DELEG_THEN_SET16":
         lines.append("struct S%d { void g(int); void f(unsigned short* p); };" % idx)
         lines.append("void S%d::f(unsigned short* p) { g(*p); *p = 0x%X; }" % (idx, s["val"]))
@@ -1353,6 +1383,18 @@ for idx, s in enumerate(specs):
         lines.append("static int t%d;" % idx)
         lines.append("struct S%d { char pB[%d]; S%d* f(); };" % (idx, s["b"], idx))
         lines.append("S%d* S%d::f() { F%d(this, %d, %d, &t%d); F%d((char*)this + %d, %d, %d, &t%d); return this; }" % (idx, idx, idx, s["k1"], s["k2"], idx, idx, s["b"], s["k1"], s["k2"], idx))
+        continue
+    if k == "COND_INC_WORD":
+        o1, o2 = s["o1"], s["o2"]
+        lo, hi = min(o1, o2), max(o1, o2)
+        a_sz = 1 if o1 == lo else 2
+        pad = hi - lo - a_sz
+        p0 = ("char g%d[%d]; " % (idx, lo)) if lo else ""
+        pm = ("char h%d[%d]; " % (idx, pad)) if pad > 0 else ""
+        fa = ("unsigned char v; " if o1 == lo else "unsigned short w; ")
+        fb = ("unsigned short w; " if o1 == lo else "unsigned char v; ")
+        lines.append("struct S%d { %s%s%s%svoid f(unsigned char a); };" % (idx, p0, fa, pm, fb))
+        lines.append("void S%d::f(unsigned char a) { if (v == a) w++; }" % idx)
         continue
     if k == "RET_CONST":
         np = s.get("retn", 0) // 4
