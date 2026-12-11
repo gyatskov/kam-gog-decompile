@@ -4954,6 +4954,22 @@
 "ret": 4
 },
 {
+"kind": "GUARD_IDX_ADDR",
+"k": 20,
+"stride": 28,
+"off": 4,
+"ea": 4782400,
+"retn": 4
+},
+{
+"kind": "GUARD_IDX_ADDR",
+"k": 10,
+"stride": 28,
+"off": 564,
+"ea": 4782449,
+"retn": 4
+},
+{
 "kind": "RET_CONST",
 "imm": 1,
 "ea": 4782501,
@@ -5026,6 +5042,38 @@
 "imm": 1,
 "ea": 4786491,
 "retn": 8
+},
+{
+"kind": "GUARD_BYTE_IDX_AND",
+"g": 8,
+"a": 12,
+"k": 128,
+"ea": 4787431,
+"retn": 4
+},
+{
+"kind": "GUARD_WORD_AND",
+"g": 8,
+"w": 270,
+"k": 4,
+"ea": 4787480,
+"retn": 0
+},
+{
+"kind": "GUARD_WORD_AND",
+"g": 8,
+"w": 270,
+"k": 1,
+"ea": 4787521,
+"retn": 0
+},
+{
+"kind": "GUARD_WORD_AND",
+"g": 8,
+"w": 270,
+"k": 2,
+"ea": 4787562,
+"retn": 0
 },
 {
 "kind": "GET_INT",
@@ -5145,6 +5193,22 @@
 }
 ],
 "ea": 4794926,
+"retn": 0
+},
+{
+"kind": "GUARD_PTR_GET",
+"g": 4,
+"p": 4,
+"o": 12,
+"ea": 4796203,
+"retn": 0
+},
+{
+"kind": "GUARD_PTR_GET",
+"g": 4,
+"p": 4,
+"o": 8,
+"ea": 4796236,
 "retn": 0
 },
 {

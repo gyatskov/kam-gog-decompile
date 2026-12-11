@@ -1178,85 +1178,105 @@ struct S554 { char p554[848]; C554* p; void f(int a); };
 void S554::f(int a) { p->g(a); }
 struct S555 { char p[872];unsigned short v; void f(unsigned short a); };
 void S555::f(unsigned short a) { v = a; }
-struct S556 { int f(int a0, int a1, int a2); };
-int S556::f(int a0, int a1, int a2) { return 1; }
-struct C557 { void g(); };
-struct S557 { char p557[848]; C557* p; void f(); };
-void S557::f() { p->g(); }
-struct S558 { int v0; char g24[20]; int v1; void f(); };
-void S558::f() { v0 = (int)0x0; v1 = (int)0x0; }
-struct S559 { void g1(); void f(); };
-void S559::f() { g1(); }
-struct S560 { void g1(); void f(); };
-void S560::f() { g1(); }
-struct E561 { char x, y, z; };
-struct S561 { E561 a[1]; void f(unsigned char i, char x, char y, char z); };
-void S561::f(unsigned char i, char x, char y, char z) { a[i].x = x; a[i].y = y; a[i].z = z; }
-struct E562 { unsigned short w; char c; };
-struct S562 { E562 a[1]; void f(unsigned char i, E562* p); };
-void S562::f(unsigned char i, E562* p) { a[i] = *p; }
-struct E563 { char b[3]; };
-struct S563 { E563 a[1]; E563* f(unsigned char i); };
-E563* S563::f(unsigned char i) { return a + i; }
-struct S564 { int v; void f(); };
-void S564::f() { v = (int)0x0; }
-struct S565 { int f(int a0, int a1); };
-int S565::f(int a0, int a1) { return 1; }
-struct S566 { char p[272]; unsigned short v; int f(); };
-int S566::f() { return v & 0x4; }
-struct S567 { char p[272]; unsigned short v; int f(); };
-int S567::f() { return v & 0x1; }
-struct S568 { char p[272]; unsigned short v; int f(); };
-int S568::f() { return v & 0x2; }
-struct S569 { char p[80];int v; void f(int a); };
-void S569::f(int a) { v = a; }
-struct S570 { char p[84];int v; void f(); };
-void S570::f() { v = (int)0x1; }
-struct S571 { void g1(); void g2(); void g3(); void f(); };
-void S571::f() { g1(); g2(); g3(); }
-struct S572 { char g4[4]; int v2; int v1; char g40[28]; int v3; char g60[16]; int v0; char g65[1]; unsigned short v4; void f(); };
-void S572::f() { v0 = (int)0x0; v1 = (int)0x0; v2 = (int)0x0; v3 = (int)0x0; v4 = (unsigned short)0x0; }
-struct C573 { int g(int, int); };
-struct S573 { char p573[24]; C573 sub; unsigned char f(int a); };
-unsigned char S573::f(int a) { return sub.g(0, a) & 0xff; }
-struct C574 { int g(int, int); };
-struct S574 { char p574[12]; C574 sub; unsigned char f(int a); };
-unsigned char S574::f(int a) { return sub.g(0, a) & 0xff; }
-struct S575 { void g1(); void f(); };
-void S575::f() { g1(); }
-struct S576 { void g1(); void g2(); void f(); };
-void S576::f() { g1(); g2(); }
-struct S577 { int v1; int v0; void f(); };
-void S577::f() { v0 = (int)0x0; v1 = (int)0x0; }
-struct S578 { char p[2]; unsigned short v; int f(); };
-int S578::f() { return (v << 2) / 3; }
-struct S579 { char p[8]; int a[1]; int f(unsigned char i); };
-int S579::f(unsigned char i) { return a[i]; }
-struct S580 { char p[32];int v; void f(); };
-void S580::f() { v = (int)0x0; }
-struct S581 { char p[32];int v; void g(); void f(int a); };
-void S581::f(int a) { v = a; g(); }
-struct S582 { char p[36];int v; void g(); void f(int a); };
-void S582::f(int a) { if (v != a) { v = a; g(); } }
-struct S583 { char p[32];int v; void f(); };
-void S583::f() { v = (int)0x0; }
-struct S584 { char p[32];int v; void f(); };
-void S584::f() { v = (int)0x0; }
-struct S585 { char p[32];int v; void f(); };
-void S585::f() { v = (int)0x0; }
-struct S586 { char p[32];int v; void f(); };
-void S586::f() { v = (int)0x0; }
-struct S587 { int v0; int v1; int v3; int v2; unsigned short v5; unsigned short v4; int v6; unsigned short v7; void f(); };
-void S587::f() { v0 = (int)0x0; v1 = (int)0x64; v2 = (int)0x0; v3 = (int)0x0; v4 = (unsigned short)0x0; v5 = (unsigned short)0x0; v6 = (int)0x0; v7 = (unsigned short)0xFFFF; }
-struct S588 { int v1; int v0; int v4; int v9; unsigned short v6; unsigned short v7; char g44[24]; int v8; int v2; int v3; char g60[4]; int v5; int v10; void f(); };
-void S588::f() { v0 = (int)0x0; v1 = (int)0x0; v2 = (int)0x0; v3 = (int)0x0; v4 = (int)0x0; v5 = (int)0x0; v6 = (unsigned short)0x0; v7 = (unsigned short)0x0; v8 = (int)0x0; v9 = (int)0xFFFFFFFF; v10 = (int)0x0; }
-struct S589 { char p[12];int v; void g(int); void f(); };
-void S589::f() { g(v); }
-struct S590 { int v0; int v1; char g12[4]; int v2; int v3; void f(); };
-void S590::f() { v0 = (int)0x0; v1 = (int)0x0; v2 = (int)0xFFF; v3 = (int)0x0; }
-struct S591 { char p[12];int v; int f(); };
-int S591::f() { return v; }
-struct S592 { char p[8];int v; int f(); };
-int S592::f() { return v; }
-struct S593 { char p[22];int v; void f(); };
+struct E556 { char d[28]; };
+struct S556 { char g556[4]; E556 arr[1]; E556* f(unsigned char i); };
+E556* S556::f(unsigned char i) { if (i >= 20) return 0; return &arr[i]; }
+struct E557 { char d[28]; };
+struct S557 { char g557[564]; E557 arr[1]; E557* f(unsigned char i); };
+E557* S557::f(unsigned char i) { if (i >= 10) return 0; return &arr[i]; }
+struct S558 { int f(int a0, int a1, int a2); };
+int S558::f(int a0, int a1, int a2) { return 1; }
+struct C559 { void g(); };
+struct S559 { char p559[848]; C559* p; void f(); };
+void S559::f() { p->g(); }
+struct S560 { int v0; char g24[20]; int v1; void f(); };
+void S560::f() { v0 = (int)0x0; v1 = (int)0x0; }
+struct S561 { void g1(); void f(); };
+void S561::f() { g1(); }
+struct S562 { void g1(); void f(); };
+void S562::f() { g1(); }
+struct E563 { char x, y, z; };
+struct S563 { E563 a[1]; void f(unsigned char i, char x, char y, char z); };
+void S563::f(unsigned char i, char x, char y, char z) { a[i].x = x; a[i].y = y; a[i].z = z; }
+struct E564 { unsigned short w; char c; };
+struct S564 { E564 a[1]; void f(unsigned char i, E564* p); };
+void S564::f(unsigned char i, E564* p) { a[i] = *p; }
+struct E565 { char b[3]; };
+struct S565 { E565 a[1]; E565* f(unsigned char i); };
+E565* S565::f(unsigned char i) { return a + i; }
+struct S566 { int v; void f(); };
+void S566::f() { v = (int)0x0; }
+struct S567 { int f(int a0, int a1); };
+int S567::f(int a0, int a1) { return 1; }
+struct S568 { char g568_8[8]; int p; unsigned char b[1]; int f(unsigned char i); };
+int S568::f(unsigned char i) { if (!p) return 0; return b[i] & 128; }
+struct S569 { char g569_8[8]; int p; char g569_270[258]; unsigned short w; int f(); };
+int S569::f() { if (!p) return 0; return w & 4; }
+struct S570 { char g570_8[8]; int p; char g570_270[258]; unsigned short w; int f(); };
+int S570::f() { if (!p) return 0; return w & 1; }
+struct S571 { char g571_8[8]; int p; char g571_270[258]; unsigned short w; int f(); };
+int S571::f() { if (!p) return 0; return w & 2; }
+struct S572 { char p[272]; unsigned short v; int f(); };
+int S572::f() { return v & 0x4; }
+struct S573 { char p[272]; unsigned short v; int f(); };
+int S573::f() { return v & 0x1; }
+struct S574 { char p[272]; unsigned short v; int f(); };
+int S574::f() { return v & 0x2; }
+struct S575 { char p[80];int v; void f(int a); };
+void S575::f(int a) { v = a; }
+struct S576 { char p[84];int v; void f(); };
+void S576::f() { v = (int)0x1; }
+struct S577 { void g1(); void g2(); void g3(); void f(); };
+void S577::f() { g1(); g2(); g3(); }
+struct S578 { char g4[4]; int v2; int v1; char g40[28]; int v3; char g60[16]; int v0; char g65[1]; unsigned short v4; void f(); };
+void S578::f() { v0 = (int)0x0; v1 = (int)0x0; v2 = (int)0x0; v3 = (int)0x0; v4 = (unsigned short)0x0; }
+struct C579 { int g(int, int); };
+struct S579 { char p579[24]; C579 sub; unsigned char f(int a); };
+unsigned char S579::f(int a) { return sub.g(0, a) & 0xff; }
+struct C580 { int g(int, int); };
+struct S580 { char p580[12]; C580 sub; unsigned char f(int a); };
+unsigned char S580::f(int a) { return sub.g(0, a) & 0xff; }
+struct S581 { void g1(); void f(); };
+void S581::f() { g1(); }
+struct S582 { void g1(); void g2(); void f(); };
+void S582::f() { g1(); g2(); }
+struct S583 { int v1; int v0; void f(); };
+void S583::f() { v0 = (int)0x0; v1 = (int)0x0; }
+struct T584 { char g[12]; int v; };
+struct S584 { char g584[4]; T584* p; int f(); };
+int S584::f() { if (!p) return 0; return p->v; }
+struct T585 { char g[8]; int v; };
+struct S585 { char g585[4]; T585* p; int f(); };
+int S585::f() { if (!p) return 0; return p->v; }
+struct S586 { char p[2]; unsigned short v; int f(); };
+int S586::f() { return (v << 2) / 3; }
+struct S587 { char p[8]; int a[1]; int f(unsigned char i); };
+int S587::f(unsigned char i) { return a[i]; }
+struct S588 { char p[32];int v; void f(); };
+void S588::f() { v = (int)0x0; }
+struct S589 { char p[32];int v; void g(); void f(int a); };
+void S589::f(int a) { v = a; g(); }
+struct S590 { char p[36];int v; void g(); void f(int a); };
+void S590::f(int a) { if (v != a) { v = a; g(); } }
+struct S591 { char p[32];int v; void f(); };
+void S591::f() { v = (int)0x0; }
+struct S592 { char p[32];int v; void f(); };
+void S592::f() { v = (int)0x0; }
+struct S593 { char p[32];int v; void f(); };
 void S593::f() { v = (int)0x0; }
+struct S594 { char p[32];int v; void f(); };
+void S594::f() { v = (int)0x0; }
+struct S595 { int v0; int v1; int v3; int v2; unsigned short v5; unsigned short v4; int v6; unsigned short v7; void f(); };
+void S595::f() { v0 = (int)0x0; v1 = (int)0x64; v2 = (int)0x0; v3 = (int)0x0; v4 = (unsigned short)0x0; v5 = (unsigned short)0x0; v6 = (int)0x0; v7 = (unsigned short)0xFFFF; }
+struct S596 { int v1; int v0; int v4; int v9; unsigned short v6; unsigned short v7; char g44[24]; int v8; int v2; int v3; char g60[4]; int v5; int v10; void f(); };
+void S596::f() { v0 = (int)0x0; v1 = (int)0x0; v2 = (int)0x0; v3 = (int)0x0; v4 = (int)0x0; v5 = (int)0x0; v6 = (unsigned short)0x0; v7 = (unsigned short)0x0; v8 = (int)0x0; v9 = (int)0xFFFFFFFF; v10 = (int)0x0; }
+struct S597 { char p[12];int v; void g(int); void f(); };
+void S597::f() { g(v); }
+struct S598 { int v0; int v1; char g12[4]; int v2; int v3; void f(); };
+void S598::f() { v0 = (int)0x0; v1 = (int)0x0; v2 = (int)0xFFF; v3 = (int)0x0; }
+struct S599 { char p[12];int v; int f(); };
+int S599::f() { return v; }
+struct S600 { char p[8];int v; int f(); };
+int S600::f() { return v; }
+struct S601 { char p[22];int v; void f(); };
+void S601::f() { v = (int)0x0; }

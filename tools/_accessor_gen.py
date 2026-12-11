@@ -1480,6 +1480,62 @@ def classify2(insns):
        and mn(9) == "jmp" and imm(9, 0) is not None \
        and mn(10) == "xor" and isreg(10, 0, "eax") and isreg(10, 1, "eax"):
         return {"kind": "IDX_MUL_ADD", "n": mem3(2, 1)[1], "so": mem3(6, 1)[1], "bo": mem3(8, 1)[1]}
+    # if (!p) return 0; return w & K;
+    if n == 10 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "cmp" and mem3(1, 0) and mem3(1, 0)[0] == "eax" \
+       and mem3(1, 0)[2] == 4 and imm(1, 1) == 0 \
+       and mn(2) == "jne" and imm(2, 0) is not None \
+       and mn(3) == "xor" and isreg(3, 0, "eax") and isreg(3, 1, "eax") \
+       and mn(4) == "jmp" and imm(4, 0) is not None \
+       and mn(5) == "mov" and isreg(5, 0, "ecx") and mem3(5, 1) == ("ebp", -4, 4) \
+       and mn(6) == "xor" and isreg(6, 0, "edx") and isreg(6, 1, "edx") \
+       and mn(7) == "mov" and isreg(7, 0, "dx") and mem3(7, 1) \
+       and mem3(7, 1)[0] == "ecx" and mem3(7, 1)[2] == 2 \
+       and mn(8) == "mov" and isreg(8, 0, "eax") and isreg(8, 1, "edx") \
+       and mn(9) == "and" and isreg(9, 0, "eax") and imm(9, 1) is not None:
+        return {"kind": "GUARD_WORD_AND", "g": mem3(1, 0)[1], "w": mem3(7, 1)[1], "k": imm(9, 1)}
+    # if (!p) return 0; return p->v;
+    if n == 8 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "cmp" and mem3(1, 0) and mem3(1, 0)[0] == "eax" \
+       and mem3(1, 0)[2] == 4 and imm(1, 1) == 0 \
+       and mn(2) == "jne" and imm(2, 0) is not None \
+       and mn(3) == "xor" and isreg(3, 0, "eax") and isreg(3, 1, "eax") \
+       and mn(4) == "jmp" and imm(4, 0) is not None \
+       and mn(5) == "mov" and isreg(5, 0, "ecx") and mem3(5, 1) == ("ebp", -4, 4) \
+       and mn(6) == "mov" and isreg(6, 0, "edx") and mem3(6, 1) \
+       and mem3(6, 1)[0] == "ecx" and mem3(6, 1)[2] == 4 \
+       and mn(7) == "mov" and isreg(7, 0, "eax") and mem3(7, 1) \
+       and mem3(7, 1)[0] == "edx" and mem3(7, 1)[2] == 4:
+        return {"kind": "GUARD_PTR_GET", "g": mem3(1, 0)[1], "p": mem3(6, 1)[1], "o": mem3(7, 1)[1]}
+    # if (i >= K) return 0; return &arr[i];
+    if n == 11 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "and" and isreg(1, 0, "eax") and imm(1, 1) == 0xff \
+       and mn(2) == "cmp" and isreg(2, 0, "eax") and imm(2, 1) is not None \
+       and mn(3) == "jl" and imm(3, 0) is not None \
+       and mn(4) == "xor" and isreg(4, 0, "eax") and isreg(4, 1, "eax") \
+       and mn(5) == "jmp" and imm(5, 0) is not None \
+       and mn(6) == "mov" and isreg(6, 0, "ecx") and mem3(6, 1) == ("ebp", 8, 4) \
+       and mn(7) == "and" and isreg(7, 0, "ecx") and imm(7, 1) == 0xff \
+       and mn(8) == "imul" and isreg(8, 0, "ecx") and isreg(8, 1, "ecx") and imm(8, 2) is not None \
+       and mn(9) == "mov" and isreg(9, 0, "edx") and mem3(9, 1) == ("ebp", -4, 4) \
+       and mn(10) == "lea" and isreg(10, 0, "eax") and mem3(10, 1) \
+       and mem3(10, 1)[0] == "edx":
+        return {"kind": "GUARD_IDX_ADDR", "k": imm(2, 1), "stride": imm(8, 2), "off": mem3(10, 1)[1]}
+    # if (!p) return 0; return b[i] & K;
+    if n == 11 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "cmp" and mem3(1, 0) and mem3(1, 0)[0] == "eax" \
+       and mem3(1, 0)[2] == 4 and imm(1, 1) == 0 \
+       and mn(2) == "jne" and imm(2, 0) is not None \
+       and mn(3) == "xor" and isreg(3, 0, "eax") and isreg(3, 1, "eax") \
+       and mn(4) == "jmp" and imm(4, 0) is not None \
+       and mn(5) == "mov" and isreg(5, 0, "ecx") and mem3(5, 1) == ("ebp", 8, 4) \
+       and mn(6) == "and" and isreg(6, 0, "ecx") and imm(6, 1) == 0xff \
+       and mn(7) == "mov" and isreg(7, 0, "edx") and mem3(7, 1) == ("ebp", -4, 4) \
+       and mn(8) == "xor" and isreg(8, 0, "eax") and isreg(8, 1, "eax") \
+       and mn(9) == "mov" and isreg(9, 0, "al") and mem3(9, 1) \
+       and mem3(9, 1)[0] == "edx" and mem3(9, 1)[2] == 1 \
+       and mn(10) == "and" and isreg(10, 0, "eax") and imm(10, 1) is not None:
+        return {"kind": "GUARD_BYTE_IDX_AND", "g": mem3(1, 0)[1], "a": mem3(9, 1)[1], "k": imm(10, 1)}
     return None
 
 
@@ -1829,6 +1885,46 @@ for idx, s in enumerate(specs):
             cur = off + 4
         lines.append("struct S%d { %sint f(unsigned i); };" % (idx, decl))
         lines.append("int S%d::f(unsigned i) { if (i < n) return i * stride + base; return 0; }" % idx)
+        continue
+    if k == "GUARD_WORD_AND":
+        items = sorted([(s["g"], "int", "p", 4), (s["w"], "unsigned short", "w", 2)])
+        decl = ""
+        cur = 0
+        for off, ty, nm, sz in items:
+            if off > cur:
+                decl += "char g%d_%d[%d]; " % (idx, off, off - cur)
+            decl += "%s %s; " % (ty, nm)
+            cur = off + sz
+        lines.append("struct S%d { %sint f(); };" % (idx, decl))
+        lines.append("int S%d::f() { if (!p) return 0; return w & %d; }" % (idx, s["k"]))
+        continue
+    if k == "GUARD_PTR_GET":
+        tp = ("char g[%d]; " % s["o"]) if s["o"] else ""
+        lines.append("struct T%d { %sint v; };" % (idx, tp))
+        p = ("char g%d[%d]; " % (idx, s["p"])) if s["p"] else ""
+        lines.append("struct S%d { %sT%d* p; int f(); };" % (idx, p, idx))
+        lines.append("int S%d::f() { if (!p) return 0; return p->v; }" % idx)
+        continue
+    if k == "GUARD_IDX_ADDR":
+        lines.append("struct E%d { char d[%d]; };" % (idx, s["stride"]))
+        p = ("char g%d[%d]; " % (idx, s["off"])) if s["off"] else ""
+        lines.append("struct S%d { %sE%d arr[1]; E%d* f(unsigned char i); };" % (idx, p, idx, idx))
+        lines.append("E%d* S%d::f(unsigned char i) { if (i >= %d) return 0; return &arr[i]; }" % (idx, idx, s["k"]))
+        continue
+    if k == "GUARD_BYTE_IDX_AND":
+        items = sorted([(s["g"], "int", "p", 4), (s["a"], "unsigned char", "b", 1)])
+        decl = ""
+        cur = 0
+        for off, ty, nm, sz in items:
+            if off > cur:
+                decl += "char g%d_%d[%d]; " % (idx, off, off - cur)
+            if nm == "b":
+                decl += "%s %s[1]; " % (ty, nm)
+            else:
+                decl += "%s %s; " % (ty, nm)
+            cur = off + sz
+        lines.append("struct S%d { %sint f(unsigned char i); };" % (idx, decl))
+        lines.append("int S%d::f(unsigned char i) { if (!p) return 0; return b[i] & %d; }" % (idx, s["k"]))
         continue
     if k == "RET_CONST":
         np = s.get("retn", 0) // 4
