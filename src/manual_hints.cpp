@@ -64,3 +64,17 @@ static Rec41AAFE gBase41AAFE[2];
 extern "C" int fnCmp41AAFE(const char*, const char*);
 struct S41AAFE { unsigned short f(char* name); };
 unsigned short S41AAFE::f(char* name) { Rec41AAFE* p = gBase41AAFE; while (p->id != 0x42) { if (fnCmp41AAFE(name, p->name) == 0) return p->id; p++; } return 0x42; }
+
+extern "C" unsigned __cdecl fnStrlen(const char*);
+extern "C" void* __cdecl fnMalloc(unsigned);
+extern "C" void __cdecl fnStrcpy(void*, const char*);
+extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char*, unsigned, unsigned, void*, unsigned, unsigned, void*);
+struct S48B68E { void* handle; char* f4; void g(); void f(char* name); };
+void S48B68E::f(char* name) { g(); f4 = (char*)fnMalloc(fnStrlen(name) + 1); fnStrcpy(f4, name); handle = CreateFileA(name, 0xC0000000, 0, 0, 4, 0x80, 0); }
+
+extern "C" __declspec(dllimport) int __stdcall impPalA(void*);
+extern "C" __declspec(dllimport) int __stdcall impPalB(void*, void*);
+extern "C" __declspec(dllimport) int __stdcall impPalC(void*);
+extern "C" __declspec(dllimport) int __stdcall impPalD(void*, void*);
+struct S45EF2E { void* h0; void* f4; void* f8; void* fc; void* f10; void g(); void f(); };
+void S45EF2E::f() { g(); if (!impPalA(f8)) { } else { impPalB(f8, f4); impPalC(h0); impPalD(f10, fc); } }

@@ -3582,6 +3582,12 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x45ef2e",
+  "sym": "?f@S45EF2E@@QAEXXZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x4661ef",
   "sym": "?m@P11@@QAEXXZ",
   "match": 100.0,
@@ -4790,6 +4796,12 @@
  {
   "orig": "0x48b670",
   "sym": "?f@S573@@QAEXXZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x48b68e",
+  "sym": "?f@S48B68E@@QAEXPAD@Z",
   "match": 100.0,
   "status": "MATCH"
  },
