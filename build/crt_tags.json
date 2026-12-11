@@ -1,0 +1,662 @@
+[
+{
+"orig": "0x499385",
+"sym": "_abs",
+"size": 11
+},
+{
+"orig": "0x499390",
+"sym": "??3@YAXPAX@Z",
+"size": 11
+},
+{
+"orig": "0x49939b",
+"sym": "??2@YAPAXI@Z",
+"size": 14
+},
+{
+"orig": "0x4996d0",
+"sym": "__unwind_handler",
+"size": 34
+},
+{
+"orig": "0x49975a",
+"sym": "__abnormal_termination",
+"size": 35
+},
+{
+"orig": "0x49977d",
+"sym": "__NLG_Notify1",
+"size": 9
+},
+{
+"orig": "0x49979e",
+"sym": "__fpmath",
+"size": 23
+},
+{
+"orig": "0x499800",
+"sym": "__ftol",
+"size": 39
+},
+{
+"orig": "0x499827",
+"sym": "_srand",
+"size": 13
+},
+{
+"orig": "0x499860",
+"sym": "_exp",
+"size": 10
+},
+{
+"orig": "0x49986a",
+"sym": "_exp",
+"size": 10
+},
+{
+"orig": "0x499880",
+"sym": "__CIasin",
+"size": 20
+},
+{
+"orig": "0x499940",
+"sym": "_strcmp",
+"size": 132
+},
+{
+"orig": "0x4999d0",
+"sym": "__CIasin",
+"size": 20
+},
+{
+"orig": "0x499a80",
+"sym": "_strlen",
+"size": 123
+},
+{
+"orig": "0x499afb",
+"sym": "_sprintf",
+"size": 82
+},
+{
+"orig": "0x499b60",
+"sym": "__mbscat",
+"size": 224
+},
+{
+"orig": "0x499c40",
+"sym": "_strncpy",
+"size": 254
+},
+{
+"orig": "0x499d3e",
+"sym": "__findfirst",
+"size": 205
+},
+{
+"orig": "0x499f60",
+"sym": "_memset",
+"size": 88
+},
+{
+"orig": "0x499fc0",
+"sym": "__alloca_probe",
+"size": 47
+},
+{
+"orig": "0x499ff0",
+"sym": "_strstr",
+"size": 128
+},
+{
+"orig": "0x49a080",
+"sym": "_strncat",
+"size": 291
+},
+{
+"orig": "0x49a1a3",
+"sym": "_WinMainCRTStartup",
+"size": 264
+},
+{
+"orig": "0x49a2f4",
+"sym": "_free",
+"size": 233
+},
+{
+"orig": "0x49a3dd",
+"sym": "_malloc",
+"size": 18
+},
+{
+"orig": "0x49a517",
+"sym": "___InternalCxxFrameHandler",
+"size": 155
+},
+{
+"orig": "0x49ad7c",
+"sym": "__mtinit",
+"size": 84
+},
+{
+"orig": "0x49af14",
+"sym": "?terminate@@YAXXZ",
+"size": 97
+},
+{
+"orig": "0x49afe3",
+"sym": "__setdefaultprecision",
+"size": 18
+},
+{
+"orig": "0x49aff5",
+"sym": "__ms_p5_test_fdiv",
+"size": 62
+},
+{
+"orig": "0x49b05c",
+"sym": "__forcdecpt",
+"size": 90
+},
+{
+"orig": "0x49b4fc",
+"sym": "__rtpiby2",
+"size": 9
+},
+{
+"orig": "0x49b540",
+"sym": "__cintrindisp2",
+"size": 62
+},
+{
+"orig": "0x49b57e",
+"sym": "__cintrindisp1",
+"size": 61
+},
+{
+"orig": "0x49b73b",
+"sym": "__ctrandisp1",
+"size": 51
+},
+{
+"orig": "0x49b76e",
+"sym": "__fload",
+"size": 60
+},
+{
+"orig": "0x49b7b0",
+"sym": "__trandisp1",
+"size": 103
+},
+{
+"orig": "0x49b817",
+"sym": "__trandisp2",
+"size": 140
+},
+{
+"orig": "0x49b8ef",
+"sym": "__tosnan2",
+"size": 40
+},
+{
+"orig": "0x49b917",
+"sym": "__nan2",
+"size": 63
+},
+{
+"orig": "0x49b969",
+"sym": "__rttosnpopde",
+"size": 10
+},
+{
+"orig": "0x49b980",
+"sym": "__startTwoArgErrorHandling",
+"size": 23
+},
+{
+"orig": "0x49b997",
+"sym": "__startOneArgErrorHandling",
+"size": 60
+},
+{
+"orig": "0x49b9e0",
+"sym": "__twoToTOS",
+"size": 21
+},
+{
+"orig": "0x49b9f5",
+"sym": "__load_CW",
+"size": 23
+},
+{
+"orig": "0x49ba0c",
+"sym": "__convertTOStoQNaN",
+"size": 25
+},
+{
+"orig": "0x49ba25",
+"sym": "__fload_withFB",
+"size": 67
+},
+{
+"orig": "0x49ba68",
+"sym": "__checkTOS_withFB",
+"size": 22
+},
+{
+"orig": "0x49bb6c",
+"sym": "__flsbuf",
+"size": 280
+},
+{
+"orig": "0x49c48e",
+"sym": "__dosmaperr",
+"size": 115
+},
+{
+"orig": "0x49c513",
+"sym": "___loctotime_t",
+"size": 194
+},
+{
+"orig": "0x49c6ac",
+"sym": "__cinit",
+"size": 45
+},
+{
+"orig": "0x49c7ea",
+"sym": "__XcptFilter",
+"size": 318
+},
+{
+"orig": "0x49c962",
+"sym": "__wincmdln",
+"size": 88
+},
+{
+"orig": "0x49c9ba",
+"sym": "__setenvp",
+"size": 185
+},
+{
+"orig": "0x49ca73",
+"sym": "__setargv",
+"size": 153
+},
+{
+"orig": "0x49ccc0",
+"sym": "___crtGetEnvironmentStringsA",
+"size": 306
+},
+{
+"orig": "0x49cdf2",
+"sym": "__ioinit",
+"size": 444
+},
+{
+"orig": "0x49d002",
+"sym": "__GetLinkerVersion",
+"size": 45
+},
+{
+"orig": "0x49d284",
+"sym": "__except_handler3",
+"size": 189
+},
+{
+"orig": "0x49d341",
+"sym": "__seh_longjmp_unwind@4",
+"size": 27
+},
+{
+"orig": "0x49d35c",
+"sym": "__FF_MSGBANNER",
+"size": 57
+},
+{
+"orig": "0x49ed7f",
+"sym": "__mtinitlocks",
+"size": 41
+},
+{
+"orig": "0x49eea2",
+"sym": "?_set_new_handler@@YAP6AHI@ZP6AHI@Z@Z",
+"size": 36
+},
+{
+"orig": "0x49eee7",
+"sym": "?__CxxUnhandledExceptionFilter@@YGJPAU_EXCEPTION_POINTERS@@@Z",
+"size": 70
+},
+{
+"orig": "0x49ef4b",
+"sym": "?_ValidateRead@@YAHPBXI@Z",
+"size": 28
+},
+{
+"orig": "0x49ef67",
+"sym": "?_ValidateRead@@YAHPBXI@Z",
+"size": 28
+},
+{
+"orig": "0x49f2d5",
+"sym": "_calloc",
+"size": 317
+},
+{
+"orig": "0x49f412",
+"sym": "_abort",
+"size": 23
+},
+{
+"orig": "0x49f429",
+"sym": "__statusfp",
+"size": 19
+},
+{
+"orig": "0x49f616",
+"sym": "__isctype",
+"size": 117
+},
+{
+"orig": "0x49f68b",
+"sym": "__tolower",
+"size": 8
+},
+{
+"orig": "0x49f7cd",
+"sym": "__ZeroTail",
+"size": 73
+},
+{
+"orig": "0x49fc61",
+"sym": "__fptostr",
+"size": 119
+},
+{
+"orig": "0x49fcd8",
+"sym": "__fltout2",
+"size": 92
+},
+{
+"orig": "0x49fdf3",
+"sym": "__87except",
+"size": 208
+},
+{
+"orig": "0x49fec3",
+"sym": "__lseek",
+"size": 101
+},
+{
+"orig": "0x49ff9b",
+"sym": "__lseek",
+"size": 101
+},
+{
+"orig": "0x4a018b",
+"sym": "__getbuf",
+"size": 68
+},
+{
+"orig": "0x4a01cf",
+"sym": "__isatty",
+"size": 41
+},
+{
+"orig": "0x4a01f8",
+"sym": "___initstdio",
+"size": 168
+},
+{
+"orig": "0x4a0358",
+"sym": "_wctomb",
+"size": 89
+},
+{
+"orig": "0x4a0420",
+"sym": "__aulldiv",
+"size": 104
+},
+{
+"orig": "0x4a0490",
+"sym": "__aullrem",
+"size": 117
+},
+{
+"orig": "0x4a0505",
+"sym": "___tzset",
+"size": 46
+},
+{
+"orig": "0x4a0beb",
+"sym": "__setmbcp",
+"size": 429
+},
+{
+"orig": "0x4a0fef",
+"sym": "_strtol",
+"size": 23
+},
+{
+"orig": "0x4a1230",
+"sym": "_strncmp",
+"size": 56
+},
+{
+"orig": "0x4a1268",
+"sym": "___crtMessageBoxA",
+"size": 137
+},
+{
+"orig": "0x4a12f1",
+"sym": "_signal",
+"size": 386
+},
+{
+"orig": "0x4a16a6",
+"sym": "___crtGetStringTypeA",
+"size": 329
+},
+{
+"orig": "0x4a17ef",
+"sym": "_setlocale",
+"size": 582
+},
+{
+"orig": "0x4a1e68",
+"sym": "___crtLCMapStringA",
+"size": 548
+},
+{
+"orig": "0x4a20b7",
+"sym": "___addl",
+"size": 33
+},
+{
+"orig": "0x4a2765",
+"sym": "_$I10_OUTPUT",
+"size": 659
+},
+{
+"orig": "0x4a29f8",
+"sym": "__handle_qnan1",
+"size": 84
+},
+{
+"orig": "0x4a31b8",
+"sym": "__statfp",
+"size": 14
+},
+{
+"orig": "0x4a324e",
+"sym": "__alloc_osfhnd",
+"size": 291
+},
+{
+"orig": "0x4a35d6",
+"sym": "__fcloseall",
+"size": 129
+},
+{
+"orig": "0x4a3657",
+"sym": "_fflush",
+"size": 47
+},
+{
+"orig": "0x4a37bd",
+"sym": "_atol",
+"size": 139
+},
+{
+"orig": "0x4a39ab",
+"sym": "__toupper",
+"size": 8
+},
+{
+"orig": "0x4a3aee",
+"sym": "___init_time",
+"size": 145
+},
+{
+"orig": "0x4a405d",
+"sym": "___init_numeric",
+"size": 469
+},
+{
+"orig": "0x4a4269",
+"sym": "___init_monetary",
+"size": 203
+},
+{
+"orig": "0x4a44db",
+"sym": "___init_ctype",
+"size": 581
+},
+{
+"orig": "0x4a4730",
+"sym": "_strcspn",
+"size": 62
+},
+{
+"orig": "0x4a4770",
+"sym": "_strpbrk",
+"size": 58
+},
+{
+"orig": "0x4a47aa",
+"sym": "___get_qualified_locale",
+"size": 381
+},
+{
+"orig": "0x4a5051",
+"sym": "___ld12mul",
+"size": 544
+},
+{
+"orig": "0x4a52ed",
+"sym": "__set_exp",
+"size": 41
+},
+{
+"orig": "0x4a5495",
+"sym": "_fclose",
+"size": 49
+},
+{
+"orig": "0x4a5512",
+"sym": "__commit",
+"size": 147
+},
+{
+"orig": "0x4a55b0",
+"sym": "__allmul",
+"size": 52
+},
+{
+"orig": "0x4a55e4",
+"sym": "__mbsnbicoll",
+"size": 63
+},
+{
+"orig": "0x4a5623",
+"sym": "___wtomb_environ",
+"size": 110
+},
+{
+"orig": "0x4a5691",
+"sym": "__Getdays",
+"size": 143
+},
+{
+"orig": "0x4a6299",
+"sym": "___getlocaleinfo",
+"size": 312
+},
+{
+"orig": "0x4a63d7",
+"sym": "___crtGetStringTypeW",
+"size": 453
+},
+{
+"orig": "0x4a659c",
+"sym": "__itoa",
+"size": 45
+},
+{
+"orig": "0x4a6740",
+"sym": "__strcmpi",
+"size": 208
+},
+{
+"orig": "0x4a6810",
+"sym": "__strnicmp",
+"size": 257
+},
+{
+"orig": "0x4a6911",
+"sym": "__close",
+"size": 93
+},
+{
+"orig": "0x4a69f1",
+"sym": "__freebuf",
+"size": 43
+},
+{
+"orig": "0x4a6a1c",
+"sym": "___crtCompareStringA",
+"size": 637
+},
+{
+"orig": "0x4a6cc4",
+"sym": "___crtsetenv",
+"size": 391
+},
+{
+"orig": "0x4a6f0a",
+"sym": "___crtGetLocaleInfoW",
+"size": 275
+},
+{
+"orig": "0x4a701d",
+"sym": "___crtGetLocaleInfoA",
+"size": 286
+},
+{
+"orig": "0x4a713b",
+"sym": "_realloc",
+"size": 815
+},
+{
+"orig": "0x4a746a",
+"sym": "__mbschr",
+"size": 151
+},
+{
+"orig": "0x4a7501",
+"sym": "__mbsdup",
+"size": 43
+}
+]
