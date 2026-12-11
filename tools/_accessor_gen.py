@@ -1210,6 +1210,52 @@ def classify2(insns):
        and mn(3) == "setne" and isreg(3, 0, "cl") \
        and mn(4) == "mov" and isreg(4, 0, "eax") and isreg(4, 1, "ecx"):
         return {"kind": "INT_CMP_SETNE", "o": mem3(2, 0)[1], "k": imm(2, 1)}
+    # return (a + A) % M  (M power of 2, thiscall unused)
+    if n == 8 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "and" and isreg(1, 0, "eax") and imm(1, 1) == 0xff \
+       and mn(2) == "add" and isreg(2, 0, "eax") and imm(2, 1) is not None \
+       and mn(3) == "and" and isreg(3, 0, "eax") and imm(3, 1) is not None \
+       and mn(4) == "jns" and imm(4, 0) is not None \
+       and mn(5) == "dec" and isreg(5, 0, "eax") \
+       and mn(6) == "or" and isreg(6, 0, "eax") and imm(6, 1) is not None \
+       and mn(7) == "inc" and isreg(7, 0, "eax"):
+        m = (imm(3, 1) & 0x7fffffff) + 1
+        if (imm(3, 1) & 0x80000000) and (imm(6, 1) & 0xffffffff) == (~(m - 1) & 0xffffffff) and (m & (m - 1)) == 0:
+            return {"kind": "MOD_ARG_RET", "a": imm(2, 1), "m": m}
+    # return (a % M) != 0  (M power of 2)
+    if n == 10 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "and" and isreg(1, 0, "eax") and imm(1, 1) == 0xff \
+       and mn(2) == "and" and isreg(2, 0, "eax") and imm(2, 1) is not None \
+       and mn(3) == "jns" and imm(3, 0) is not None \
+       and mn(4) == "dec" and isreg(4, 0, "eax") \
+       and mn(5) == "or" and isreg(5, 0, "eax") and imm(5, 1) is not None \
+       and mn(6) == "inc" and isreg(6, 0, "eax") \
+       and mn(7) == "neg" and isreg(7, 0, "eax") \
+       and mn(8) == "sbb" and isreg(8, 0, "eax") and isreg(8, 1, "eax") \
+       and mn(9) == "neg" and isreg(9, 0, "eax"):
+        m = (imm(2, 1) & 0x7fffffff) + 1
+        if (imm(2, 1) & 0x80000000) and (imm(5, 1) & 0xffffffff) == (~(m - 1) & 0xffffffff) and (m & (m - 1)) == 0:
+            return {"kind": "MOD_ARG_BOOL", "m": m}
+    # v = (v + A) % M; return 1;
+    if n == 12 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
+       and mn(2) == "mov" and isreg(2, 0, "cl") and mem3(2, 1) \
+       and mem3(2, 1)[0] == "eax" and mem3(2, 1)[2] == 1 \
+       and mn(3) == "add" and isreg(3, 0, "ecx") and imm(3, 1) is not None \
+       and mn(4) == "and" and isreg(4, 0, "ecx") and imm(4, 1) is not None \
+       and mn(5) == "jns" and imm(5, 0) is not None \
+       and mn(6) == "dec" and isreg(6, 0, "ecx") \
+       and mn(7) == "or" and isreg(7, 0, "ecx") and imm(7, 1) is not None \
+       and mn(8) == "inc" and isreg(8, 0, "ecx") \
+       and mn(9) == "mov" and isreg(9, 0, "edx") and mem3(9, 1) == ("ebp", -4, 4) \
+       and mn(10) == "mov" and mem3(10, 0) and mem3(10, 0)[0] == "edx" \
+       and mem3(10, 0)[2] == 1 and isreg(10, 1, "cl") \
+       and mn(11) == "mov" and isreg(11, 0, "eax") and imm(11, 1) == 1:
+        o = mem3(2, 1)[1]
+        if o == mem3(10, 0)[1]:
+            m = (imm(4, 1) & 0x7fffffff) + 1
+            if (imm(4, 1) & 0x80000000) and (imm(7, 1) & 0xffffffff) == (~(m - 1) & 0xffffffff) and (m & (m - 1)) == 0:
+                return {"kind": "MOD_SET_RET1", "o": o, "a": imm(3, 1), "m": m}
     return None
 
 
@@ -1442,6 +1488,19 @@ for idx, s in enumerate(specs):
         p = ("char g%d[%d]; " % (idx, s["o"])) if s["o"] else ""
         lines.append("struct S%d { %sint v; int f(); };" % (idx, p))
         lines.append("int S%d::f() { return v != %d; }" % (idx, s["k"]))
+        continue
+    if k == "MOD_ARG_RET":
+        lines.append("struct S%d { int f(unsigned char a); };" % idx)
+        lines.append("int S%d::f(unsigned char a) { return (a + %d) %% %d; }" % (idx, s["a"], s["m"]))
+        continue
+    if k == "MOD_ARG_BOOL":
+        lines.append("struct S%d { int f(unsigned char a); };" % idx)
+        lines.append("int S%d::f(unsigned char a) { return (a %% %d) != 0; }" % (idx, s["m"]))
+        continue
+    if k == "MOD_SET_RET1":
+        p = ("char g%d[%d]; " % (idx, s["o"])) if s["o"] else ""
+        lines.append("struct S%d { %sunsigned char v; int f(); };" % (idx, p))
+        lines.append("int S%d::f() { v = (v + %d) %% %d; return 1; }" % (idx, s["a"], s["m"]))
         continue
     if k == "RET_CONST":
         np = s.get("retn", 0) // 4

@@ -1646,12 +1646,35 @@
 "retn": 0
 },
 {
+"kind": "MOD_ARG_RET",
+"a": 4,
+"m": 8,
+"ea": 4334464,
+"retn": 4
+},
+{
 "kind": "DELEG_CTOR_SEQ",
 "a": 22,
 "b": 7862,
 "k1": 70,
 "k2": 112,
 "ea": 4334960,
+"retn": 0
+},
+{
+"kind": "MOD_SET_RET1",
+"o": 4,
+"a": 7,
+"m": 8,
+"ea": 4339315,
+"retn": 0
+},
+{
+"kind": "MOD_SET_RET1",
+"o": 4,
+"a": 1,
+"m": 8,
+"ea": 4339361,
 "retn": 0
 },
 {
@@ -1795,6 +1818,12 @@
 "ret_this": false,
 "ret": 4,
 "ea": 4379215
+},
+{
+"kind": "MOD_ARG_BOOL",
+"m": 2,
+"ea": 4394448,
+"retn": 4
 },
 {
 "kind": "OR_FIELD",
