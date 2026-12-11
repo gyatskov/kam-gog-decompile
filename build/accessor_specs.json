@@ -381,6 +381,13 @@
 "retn": 4
 },
 {
+"kind": "GLOBAL_PTR",
+"off": 0,
+"stride": 1688,
+"ea": 4252592,
+"retn": 0
+},
+{
 "kind": "FWD_CALL",
 "nparams": 3,
 "params": {
@@ -550,6 +557,12 @@
 "sz": 1,
 "val": 5,
 "ea": 4253504,
+"retn": 4
+},
+{
+"kind": "ARR_DIV_GET",
+"voff": 60,
+"ea": 4253552,
 "retn": 4
 },
 {
@@ -809,6 +822,14 @@
 "retn": 8
 },
 {
+"kind": "PTR2D_GET",
+"poff": 1,
+"stride": 303,
+"esz": 2,
+"ea": 4268080,
+"retn": 8
+},
+{
 "ea": 4268144,
 "kind": "NE_BYTE",
 "off": 0,
@@ -848,6 +869,13 @@
 ],
 "ea": 4268903,
 "retn": 0
+},
+{
+"kind": "ARG_MIX_CALC",
+"o8": 8,
+"k": 23,
+"ea": 4268953,
+"retn": 8
 },
 {
 "ea": 4274320,
@@ -929,6 +957,12 @@
 "retn": 4
 },
 {
+"kind": "GLOBAL_AND",
+"off": 17,
+"ea": 4284288,
+"retn": 4
+},
+{
 "kind": "GET_INT",
 "off": 6,
 "sz": 1,
@@ -975,11 +1009,23 @@
 "retn": 8
 },
 {
+"kind": "CTOR_SHORTS",
+"ea": 4284880,
+"retn": 8
+},
+{
 "ea": 4294288,
 "kind": "SET_BYTE_A",
 "off": 5,
 "imm": null,
 "ret": 4
+},
+{
+"kind": "GLOBAL_PTR",
+"off": 0,
+"stride": 7898,
+"ea": 4294320,
+"retn": 0
 },
 {
 "kind": "OR_FIELD",
@@ -1023,6 +1069,12 @@
 "sh": 4,
 "ea": 4294811,
 "retn": 8
+},
+{
+"kind": "OR_BITTEST_RET",
+"off": 13,
+"ea": 4295172,
+"retn": 4
 },
 {
 "kind": "BIT_PACK_OR",
@@ -1239,6 +1291,15 @@
 "retn": 4
 },
 {
+"kind": "PTR2D_SETC",
+"poff": 1,
+"stride": 303,
+"disp": 274,
+"val": 1,
+"ea": 4315872,
+"retn": 8
+},
+{
 "kind": "GET_INT",
 "off": 42,
 "sz": 2,
@@ -1367,6 +1428,12 @@
 ],
 "ea": 4323341,
 "retn": 0
+},
+{
+"kind": "ARR_INC_WORD",
+"off": 3,
+"ea": 4326318,
+"retn": 4
 },
 {
 "ea": 4326412,
@@ -1513,6 +1580,13 @@
 "off": 1,
 "imm": 255,
 "ret": 0
+},
+{
+"kind": "ARR_INT_STRIDE",
+"off": 865,
+"stride": 1022,
+"ea": 4352432,
+"retn": 4
 },
 {
 "ea": 4374120,
@@ -2425,6 +2499,14 @@
 "ret": 0
 },
 {
+"kind": "PTR2D_GETC",
+"poff": 1,
+"stride": 303,
+"disp": 204,
+"ea": 4493792,
+"retn": 8
+},
+{
 "kind": "ARR_GET_INLINE",
 "off": 28,
 "scale": 4,
@@ -2432,6 +2514,14 @@
 "mask": 255,
 "ea": 4494512,
 "retn": 4
+},
+{
+"kind": "PTR2D_GETC",
+"poff": 1,
+"stride": 303,
+"disp": 233,
+"ea": 4494560,
+"retn": 8
 },
 {
 "ea": 4494704,
@@ -3969,6 +4059,13 @@
 "retn": 4
 },
 {
+"kind": "ARR_GET_INT",
+"off": 42,
+"sz": 2,
+"ea": 4699008,
+"retn": 4
+},
+{
 "kind": "INC_WORD",
 "off": 32,
 "ea": 4705296,
@@ -4353,6 +4450,16 @@
 "retn": 16
 },
 {
+"kind": "RECT_RB",
+"ea": 4766884,
+"retn": 8
+},
+{
+"kind": "RECT_ADD",
+"ea": 4766926,
+"retn": 8
+},
+{
 "kind": "MULTI_SET",
 "fields": [
 {
@@ -4424,6 +4531,11 @@
 "off": 1,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "STRCUT3_COPY",
+"ea": 4783103,
+"retn": 8
 },
 {
 "kind": "ARR_ADDR",
