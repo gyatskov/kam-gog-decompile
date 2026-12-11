@@ -1215,16 +1215,23 @@ for idx, s in enumerate(specs):
         continue
     if k == "MULTI_SET" or k == "MULTI_SET_RET":
         items = [dict(f, name="v%d" % j) for j, f in enumerate(s["fields"])]
+        name = {}
         pos = 0
         decls = []
         bad = False
-        for j in sorted(range(len(items)), key=lambda x: items[x]["off"]):
+        for j in sorted(range(len(items)), key=lambda x: (items[x]["off"], items[x]["sz"])):
             it = items[j]
+            if it["off"] in name:
+                if name[it["off"]][1] != it["sz"]:
+                    bad = True; break
+                it["name"] = name[it["off"]][0]
+                continue
             if it["off"] < pos:
                 bad = True; break
             if it["off"] > pos:
                 decls.append("char g%d[%d];" % (it["off"], it["off"] - pos))
             decls.append("%s %s;" % ({1: "char", 2: "unsigned short", 4: "int"}[it["sz"]], it["name"]))
+            name[it["off"]] = (it["name"], it["sz"])
             pos = it["off"] + it["sz"]
         if bad:
             continue
@@ -1232,7 +1239,7 @@ for idx, s in enumerate(specs):
         for j, it in enumerate(items):
             T = {1: "char", 2: "unsigned short", 4: "int"}[it["sz"]]
             val = it["imm"] & {1: 0xFF, 2: 0xFFFF, 4: 0xFFFFFFFF}[it["sz"]]
-            stmts.append("%s = (%s)0x%X;" % (it["name"], T, val))
+            stmts.append("%s = (%s)0x%X;" % (name[it["off"]][0], T, val))
         if k == "MULTI_SET_RET":
             lines.append("struct S%d { %s S%d(); };" % (idx, " ".join(decls), idx))
             lines.append("S%d::S%d() { %s }" % (idx, idx, " ".join(stmts)))

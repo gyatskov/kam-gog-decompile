@@ -966,6 +966,8 @@ struct S467 { char p[16];unsigned char v; bool f(); };
 bool S467::f() { return v != (unsigned char)0xFF; }
 struct S468 { char p[16];char v; void f(); };
 void S468::f() { v = (char)0xFF; }
+struct S469 { char g285[285]; int v0; unsigned short v2; void f(); };
+void S469::f() { v0 = (int)0x0; v0 = (int)0x0; v2 = (unsigned short)0x0; }
 struct S470 { char p[84];int v; int f(); };
 int S470::f() { return v; }
 struct S471 { char p[891];char v; char f(); };
