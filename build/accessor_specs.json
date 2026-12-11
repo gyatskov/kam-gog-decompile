@@ -1699,6 +1699,13 @@
 "retn": 0
 },
 {
+"kind": "WORD_MIN_FLOOR",
+"a": 6,
+"b": 8,
+"ea": 4338883,
+"retn": 0
+},
+{
 "kind": "MOD_SET_RET1",
 "o": 4,
 "a": 7,
@@ -5193,6 +5200,20 @@
 }
 ],
 "ea": 4794926,
+"retn": 0
+},
+{
+"kind": "LIST_ADVANCE",
+"p": 4,
+"o2": 0,
+"ea": 4796021,
+"retn": 0
+},
+{
+"kind": "LIST_ADVANCE",
+"p": 4,
+"o2": 4,
+"ea": 4796076,
 "retn": 0
 },
 {
