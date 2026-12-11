@@ -30,3 +30,26 @@ struct Rec48EF79 { char pad[0xc8]; int id; };
 static Rec48EF79 gBase48EF79[2];
 struct S48EF79 { Rec48EF79* f(int id); };
 Rec48EF79* S48EF79::f(int id) { Rec48EF79* p = gBase48EF79; do { if (p->id == id) return p; p++; } while (p->id != 0); return p; }
+
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned);
+extern "C" void __stdcall fnFade(int, int);
+
+struct S41AAB1 { void g(); void h(int); void f(int a, int b); };
+void S41AAB1::f(int a, int b) { g(); if (b == 0) h(a); }
+
+struct S484999 { char g0[0xa]; unsigned fa; void f(); };
+void S484999::f() { for (int i = fa >> 8; i > 0; i--) { fnFade(12, i); Sleep(3); } }
+
+struct S484957 { char g0[0xa]; unsigned fa; void f(); };
+void S484957::f() { for (unsigned i = 0; i <= fa >> 8; i++) { fnFade(12, i); Sleep(3); } }
+
+struct C487A80 { void g(); };
+struct S487A80 { char g0[0xa]; C487A80 sub; void h(int, int, unsigned short); S487A80* f(int a, int b, unsigned short c); };
+S487A80* S487A80::f(int a, int b, unsigned short c) { sub.g(); h(a, b, c); return this; }
+
+static int t497040;
+extern "C" int __stdcall h497040(void*, void*);
+struct S497040 { void g(); int f(); };
+#pragma warning(disable: 4716)
+int S497040::f() { int r = 0x80004005; g(); r = h497040(&t497040, this); }
+#pragma warning(default: 4716)
