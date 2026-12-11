@@ -3624,6 +3624,12 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x45eb39",
+  "sym": "?f@S45EB39@@QAEHPAUSt45EB39@@@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x45ed20",
   "sym": "?f@S445@@QAEXXZ",
   "match": 100.0,

@@ -108,3 +108,8 @@ void S458E9F::f() { if (handle != 0) { unsigned ec; while (!GetExitCodeThread(ha
 extern "C" void __stdcall fnFreeS(void*);
 struct S4527EF { char g0[0x34]; void* arr[12]; char g1[0x30]; unsigned short count; void f(); };
 void S4527EF::f() { for (unsigned short i = 0; i < 12; i++) { if (arr[i] == 0) continue; fnFreeS(arr[i]); arr[i] = 0; count--; } }
+
+struct St45EB39 { int m1(void*, int); int m2(void*, int); int m4(void*, int); int m6(void*, int); };
+extern "C" unsigned __cdecl fnAlloc45EB39(unsigned);
+struct S45EB39 { unsigned short w0; unsigned f2; unsigned f6; unsigned fa; void m3(unsigned short); int f(St45EB39* s); };
+int S45EB39::f(St45EB39* s) { unsigned local; if (!(s->m1(this, 2) && s->m2(&local, 4))) return 0; m3(w0); if (!s->m4((void*)f6, w0 * 2)) return 0; f2 = local; fa = fnAlloc45EB39(f2); return s->m6((void*)fa, f2); }
