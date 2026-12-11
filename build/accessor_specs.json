@@ -1,5 +1,19 @@
 [
 {
+"ea": 4217408,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4217427,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4222160,
 "kind": "GET_BYTE",
 "off": 128,
@@ -28,6 +42,82 @@
 "ret": 0
 },
 {
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 4
+},
+"order": [
+0
+],
+"ret_this": true,
+"ret": 4,
+"ea": 4227760
+},
+{
+"ea": 4227808,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"kind": "FWD_CALL",
+"nparams": 3,
+"params": {
+"2": 1,
+"1": 4,
+"0": 4
+},
+"order": [
+0,
+1,
+2
+],
+"ret_this": true,
+"ret": 12,
+"ea": 4227840
+},
+{
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 4
+},
+"order": [
+0
+],
+"ret_this": false,
+"ret": 4,
+"ea": 4227888
+},
+{
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 4
+},
+"order": [
+0
+],
+"ret_this": false,
+"ret": 4,
+"ea": 4227920
+},
+{
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 4
+},
+"order": [
+0
+],
+"ret_this": false,
+"ret": 4,
+"ea": 4227952
+},
+{
 "ea": 4228032,
 "kind": "GET_DWORD",
 "off": 8,
@@ -40,6 +130,162 @@
 "off": 12,
 "imm": null,
 "ret": 0
+},
+{
+"ea": 4228160,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4228256,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4228352,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4228448,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4228544,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4228640,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4228736,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4228832,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4228928,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4229024,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4229120,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4229216,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4229312,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"kind": "FWD_CALL",
+"nparams": 2,
+"params": {
+"1": 2,
+"0": 2
+},
+"order": [
+0,
+1
+],
+"ret_this": true,
+"ret": 8,
+"ea": 4229344
+},
+{
+"ea": 4229664,
+"kind": "CALL_SEQ_RET",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 2
+},
+"order": [
+0
+],
+"ret_this": true,
+"ret": 4,
+"ea": 4229696
+},
+{
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 1
+},
+"order": [
+0
+],
+"ret_this": true,
+"ret": 4,
+"ea": 4229744
+},
+{
+"kind": "FWD_CALL",
+"nparams": 3,
+"params": {
+"2": 4,
+"1": 2,
+"0": 2
+},
+"order": [
+0,
+1,
+2
+],
+"ret_this": true,
+"ret": 12,
+"ea": 4252640
 },
 {
 "ea": 4252688,
@@ -101,6 +347,13 @@
 "ea": 4253104,
 "kind": "GET_DWORD",
 "off": 67,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4253280,
+"kind": "CALL_SEQ",
+"off": 1,
 "imm": null,
 "ret": 0
 },
@@ -203,6 +456,45 @@
 "ret": 0
 },
 {
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 4
+},
+"order": [
+0
+],
+"ret_this": true,
+"ret": 4,
+"ea": 4267664
+},
+{
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 4
+},
+"order": [
+0
+],
+"ret_this": false,
+"ret": 4,
+"ea": 4267712
+},
+{
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 4
+},
+"order": [
+0
+],
+"ret_this": false,
+"ret": 4,
+"ea": 4267744
+},
+{
 "ea": 4267776,
 "kind": "SET_DWORD_A",
 "off": 24,
@@ -231,6 +523,32 @@
 "ret": 0
 },
 {
+"ea": 4274320,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"kind": "FWD_CALL",
+"nparams": 4,
+"params": {
+"3": 4,
+"2": 4,
+"1": 4,
+"0": 4
+},
+"order": [
+0,
+1,
+2,
+3
+],
+"ret_this": true,
+"ret": 16,
+"ea": 4274352
+},
+{
 "ea": 4274448,
 "kind": "GET_WORD",
 "off": 9,
@@ -250,6 +568,13 @@
 "off": 5,
 "imm": null,
 "ret": 4
+},
+{
+"ea": 4295815,
+"kind": "CALL_SEQ",
+"off": 2,
+"imm": null,
+"ret": 0
 },
 {
 "ea": 4299632,
@@ -287,6 +612,26 @@
 "ret": 0
 },
 {
+"ea": 4299967,
+"kind": "CALL_SEQ",
+"off": 2,
+"imm": null,
+"ret": 0
+},
+{
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 4
+},
+"order": [
+0
+],
+"ret_this": false,
+"ret": 4,
+"ea": 4302098
+},
+{
 "ea": 4303008,
 "kind": "NE_BYTE",
 "off": 1,
@@ -301,11 +646,33 @@
 "ret": 0
 },
 {
+"ea": 4303576,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4303595,
 "kind": "SET_WORD_C",
 "off": 0,
 "imm": 0,
 "ret": 0
+},
+{
+"kind": "FWD_CALL",
+"nparams": 2,
+"params": {
+"1": 4,
+"0": 4
+},
+"order": [
+0,
+1
+],
+"ret_this": true,
+"ret": 8,
+"ea": 4315344
 },
 {
 "ea": 4315392,
@@ -327,6 +694,19 @@
 "off": 1064,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 1
+},
+"order": [
+0
+],
+"ret_this": true,
+"ret": 4,
+"ea": 4315632
 },
 {
 "ea": 4315680,
@@ -357,11 +737,51 @@
 "ret": 0
 },
 {
+"ea": 4316183,
+"kind": "CALL_SEQ",
+"off": 2,
+"imm": null,
+"ret": 0
+},
+{
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 4
+},
+"order": [
+0
+],
+"ret_this": false,
+"ret": 4,
+"ea": 4317074
+},
+{
 "ea": 4321088,
 "kind": "SET_BYTE_C",
 "off": 6,
 "imm": 255,
 "ret": 0
+},
+{
+"ea": 4326412,
+"kind": "CALL_SEQ",
+"off": 2,
+"imm": null,
+"ret": 0
+},
+{
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 4
+},
+"order": [
+0
+],
+"ret_this": false,
+"ret": 4,
+"ea": 4326669
 },
 {
 "ea": 4327712,
@@ -390,6 +810,33 @@
 "off": 54,
 "imm": null,
 "ret": 4
+},
+{
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 2
+},
+"order": [
+0
+],
+"ret_this": false,
+"ret": 4,
+"ea": 4347280
+},
+{
+"ea": 4347338,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4347357,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
 },
 {
 "ea": 4350736,
@@ -434,11 +881,38 @@
 "ret": 0
 },
 {
+"ea": 4351130,
+"kind": "CALL_SEQ",
+"off": 2,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4352400,
 "kind": "SET_BYTE_C",
 "off": 1,
 "imm": 255,
 "ret": 0
+},
+{
+"ea": 4374120,
+"kind": "CALL_SEQ",
+"off": 2,
+"imm": null,
+"ret": 0
+},
+{
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 4
+},
+"order": [
+0
+],
+"ret_this": false,
+"ret": 4,
+"ea": 4379215
 },
 {
 "ea": 4394544,
@@ -476,6 +950,26 @@
 "ret": 0
 },
 {
+"ea": 4395499,
+"kind": "CALL_SEQ",
+"off": 2,
+"imm": null,
+"ret": 0
+},
+{
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 4
+},
+"order": [
+0
+],
+"ret_this": false,
+"ret": 4,
+"ea": 4402354
+},
+{
 "ea": 4404320,
 "kind": "SET_WORD_C",
 "off": 240,
@@ -486,6 +980,13 @@
 "ea": 4404352,
 "kind": "GET_DWORD",
 "off": 16,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4407389,
+"kind": "CALL_SEQ",
+"off": 1,
 "imm": null,
 "ret": 0
 },
@@ -616,6 +1117,20 @@
 "ret": 0
 },
 {
+"ea": 4415584,
+"kind": "CALL_SEQ_RET",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4415616,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4415920,
 "kind": "GET_DWORD",
 "off": 904,
@@ -651,6 +1166,13 @@
 "ret": 0
 },
 {
+"ea": 4416848,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4416867,
 "kind": "SET_WORD_C",
 "off": 32,
@@ -658,10 +1180,24 @@
 "ret": 0
 },
 {
+"ea": 4417157,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4417176,
 "kind": "SET_WORD_C",
 "off": 32,
 "imm": 65535,
+"ret": 0
+},
+{
+"ea": 4418540,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
 "ret": 0
 },
 {
@@ -707,11 +1243,25 @@
 "ret": 4
 },
 {
+"ea": 4422664,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4422683,
 "kind": "SETIFCALL_DWORD_A",
 "off": 32,
 "imm": null,
 "ret": 4
+},
+{
+"ea": 4426078,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
 },
 {
 "ea": 4429171,
@@ -726,6 +1276,13 @@
 "off": 36,
 "imm": null,
 "ret": 4
+},
+{
+"ea": 4429914,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
 },
 {
 "ea": 4434384,
@@ -819,6 +1376,13 @@
 "ret": 0
 },
 {
+"ea": 4438437,
+"kind": "CALL_SEQ",
+"off": 2,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4441740,
 "kind": "SETCALL_DWORD_C",
 "off": 67,
@@ -847,6 +1411,13 @@
 "ret": 0
 },
 {
+"ea": 4445580,
+"kind": "CALL_SEQ",
+"off": 2,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4445618,
 "kind": "SET_BYTE_A",
 "off": 67,
@@ -857,6 +1428,13 @@
 "ea": 4493072,
 "kind": "GET_DWORD",
 "off": 44,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4493440,
+"kind": "CALL_SEQ",
+"off": 1,
 "imm": null,
 "ret": 0
 },
@@ -901,6 +1479,13 @@
 "off": 4,
 "imm": null,
 "ret": 4
+},
+{
+"ea": 4511360,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
 },
 {
 "ea": 4511392,
@@ -952,6 +1537,20 @@
 "ret": 0
 },
 {
+"ea": 4515232,
+"kind": "CALL_SEQ_RET",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4515328,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4515360,
 "kind": "SET_WORD_C",
 "off": 832,
@@ -963,6 +1562,20 @@
 "kind": "SET_BYTE_C",
 "off": 14,
 "imm": 0,
+"ret": 0
+},
+{
+"ea": 4523136,
+"kind": "CALL_SEQ_RET",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4526368,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
 "ret": 0
 },
 {
@@ -1029,6 +1642,13 @@
 "ret": 0
 },
 {
+"ea": 4536176,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4541776,
 "kind": "SET_DWORD_C",
 "off": 84,
@@ -1085,6 +1705,32 @@
 "ret": 0
 },
 {
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 4
+},
+"order": [
+0
+],
+"ret_this": true,
+"ret": 4,
+"ea": 4570720
+},
+{
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 1
+},
+"order": [
+0
+],
+"ret_this": true,
+"ret": 4,
+"ea": 4570768
+},
+{
 "ea": 4570816,
 "kind": "ADDR",
 "off": 4,
@@ -1099,10 +1745,101 @@
 "ret": 0
 },
 {
+"ea": 4571136,
+"kind": "CALL_SEQ_RET",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4571264,
 "kind": "SET_DWORD_C",
 "off": 104,
 "imm": 1,
+"ret": 0
+},
+{
+"ea": 4571360,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4571488,
+"kind": "CALL_SEQ_RET",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4571888,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4571984,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4572080,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4572176,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4572448,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4572544,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4572640,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4572736,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4572832,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4572928,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
 "ret": 0
 },
 {
@@ -1124,6 +1861,13 @@
 "kind": "NE_BYTE",
 "off": 0,
 "imm": 255,
+"ret": 0
+},
+{
+"ea": 4573120,
+"kind": "FIELD_CALL",
+"off": 12,
+"imm": null,
 "ret": 0
 },
 {
@@ -1155,6 +1899,13 @@
 "ret": 4
 },
 {
+"ea": 4661024,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4661232,
 "kind": "GET_DWORD",
 "off": 52,
@@ -1169,10 +1920,24 @@
 "ret": 0
 },
 {
+"ea": 4661344,
+"kind": "CALL_SEQ_RET",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4662400,
 "kind": "SET_BYTE_C",
 "off": 81,
 "imm": 1,
+"ret": 0
+},
+{
+"ea": 4662624,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
 "ret": 0
 },
 {
@@ -1211,6 +1976,13 @@
 "ret": 4
 },
 {
+"ea": 4664720,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4664752,
 "kind": "GET_WORD",
 "off": 69,
@@ -1225,10 +1997,66 @@
 "ret": 0
 },
 {
+"kind": "FWD_CALL",
+"nparams": 2,
+"params": {
+"1": 4,
+"0": 4
+},
+"order": [
+0,
+1
+],
+"ret_this": true,
+"ret": 8,
+"ea": 4664976
+},
+{
+"ea": 4665024,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 4
+},
+"order": [
+0
+],
+"ret_this": true,
+"ret": 4,
+"ea": 4665056
+},
+{
+"ea": 4665208,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4668314,
 "kind": "SET_DWORD_C",
 "off": 32,
 "imm": 0,
+"ret": 0
+},
+{
+"ea": 4674693,
+"kind": "CALL_SEQ",
+"off": 3,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4678141,
+"kind": "CALL_SEQ",
+"off": 3,
+"imm": null,
 "ret": 0
 },
 {
@@ -1237,6 +2065,13 @@
 "off": 32,
 "imm": null,
 "ret": 4
+},
+{
+"ea": 4685255,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
 },
 {
 "ea": 4685887,
@@ -1274,6 +2109,19 @@
 "ret": 0
 },
 {
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 4
+},
+"order": [
+0
+],
+"ret_this": true,
+"ret": 4,
+"ea": 4698368
+},
+{
 "ea": 4698464,
 "kind": "SET_DWORD_A",
 "off": 65,
@@ -1281,11 +2129,64 @@
 "ret": 4
 },
 {
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 4
+},
+"order": [
+0
+],
+"ret_this": true,
+"ret": 4,
+"ea": 4698496
+},
+{
 "ea": 4698544,
 "kind": "SET_DWORD_A",
 "off": 2,
 "imm": null,
 "ret": 4
+},
+{
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 1
+},
+"order": [
+0
+],
+"ret_this": true,
+"ret": 4,
+"ea": 4698624
+},
+{
+"kind": "FWD_CALL",
+"nparams": 1,
+"params": {
+"0": 1
+},
+"order": [
+0
+],
+"ret_this": true,
+"ret": 4,
+"ea": 4698720
+},
+{
+"ea": 4698832,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4698928,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
 },
 {
 "ea": 4708093,
@@ -1314,6 +2215,13 @@
 "off": 0,
 "imm": null,
 "ret": 4
+},
+{
+"ea": 4711117,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
 },
 {
 "ea": 4729568,
@@ -1400,9 +2308,23 @@
 "ret": 4
 },
 {
+"ea": 4730589,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4731920,
 "kind": "GET_WORD",
 "off": 63,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4732373,
+"kind": "CALL_SEQ",
+"off": 2,
 "imm": null,
 "ret": 0
 },
@@ -1449,11 +2371,51 @@
 "ret": 0
 },
 {
+"kind": "FWD_CALL",
+"nparams": 4,
+"params": {
+"3": 4,
+"2": 4,
+"1": 4,
+"0": 4
+},
+"order": [
+0,
+1,
+2,
+3
+],
+"ret_this": true,
+"ret": 16,
+"ea": 4749888
+},
+{
 "ea": 4750016,
 "kind": "SET_DWORD_A",
 "off": 158,
 "imm": null,
 "ret": 4
+},
+{
+"ea": 4750112,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4750208,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4750304,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
 },
 {
 "ea": 4751488,
@@ -1491,11 +2453,32 @@
 "ret": 0
 },
 {
+"ea": 4781574,
+"kind": "CALL_SEQ",
+"off": 2,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4782373,
 "kind": "SET_WORD_A",
 "off": 872,
 "imm": null,
 "ret": 4
+},
+{
+"ea": 4782868,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4782887,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
 },
 {
 "ea": 4785664,
@@ -1516,6 +2499,27 @@
 "kind": "SET_DWORD_C",
 "off": 84,
 "imm": 1,
+"ret": 0
+},
+{
+"ea": 4790514,
+"kind": "CALL_SEQ",
+"off": 3,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4794880,
+"kind": "CALL_SEQ",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4794899,
+"kind": "CALL_SEQ",
+"off": 2,
+"imm": null,
 "ret": 0
 },
 {
@@ -1565,6 +2569,13 @@
 "kind": "SET_DWORD_C",
 "off": 32,
 "imm": 0,
+"ret": 0
+},
+{
+"ea": 4808632,
+"kind": "FIELD_CALL",
+"off": 12,
+"imm": null,
 "ret": 0
 },
 {
