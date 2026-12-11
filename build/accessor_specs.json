@@ -826,6 +826,7 @@
 "poff": 1,
 "stride": 303,
 "esz": 2,
+"disp": 0,
 "ea": 4268080,
 "retn": 8
 },
@@ -1074,6 +1075,12 @@
 "kind": "OR_BITTEST_RET",
 "off": 13,
 "ea": 4295172,
+"retn": 4
+},
+{
+"kind": "GLOBAL_ANDNOT",
+"off": 17,
+"ea": 4295410,
 "retn": 4
 },
 {
@@ -1413,6 +1420,12 @@
 "retn": 0
 },
 {
+"kind": "CTOR_WORDS",
+"k": 65244,
+"ea": 4322464,
+"retn": 4
+},
+{
 "kind": "MULTI_SET",
 "fields": [
 {
@@ -1476,6 +1489,15 @@
 "val": 32767,
 "ea": 4327792,
 "retn": 4
+},
+{
+"kind": "MIXED_SET3",
+"o1": 38,
+"k": 1,
+"o2": 40,
+"o3": 10,
+"ea": 4328660,
+"retn": 8
 },
 {
 "ea": 4330397,
@@ -2521,6 +2543,15 @@
 "stride": 303,
 "disp": 233,
 "ea": 4494560,
+"retn": 8
+},
+{
+"kind": "PTR2D_GET",
+"poff": 1,
+"stride": 303,
+"esz": 2,
+"disp": 120,
+"ea": 4494640,
 "retn": 8
 },
 {
@@ -4066,6 +4097,11 @@
 "retn": 4
 },
 {
+"kind": "CTOR_ZEROS4",
+"ea": 4703236,
+"retn": 16
+},
+{
 "kind": "INC_WORD",
 "off": 32,
 "ea": 4705296,
@@ -4455,11 +4491,6 @@
 "retn": 8
 },
 {
-"kind": "RECT_ADD",
-"ea": 4766926,
-"retn": 8
-},
-{
 "kind": "MULTI_SET",
 "fields": [
 {
@@ -4531,6 +4562,11 @@
 "off": 1,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "STR3_SET",
+"ea": 4783028,
+"retn": 16
 },
 {
 "kind": "STRCUT3_COPY",
