@@ -87,3 +87,9 @@ char* S45E058::f() { char* p = ptr; while (!g(*p)) { if (*p++ == 0 || (unsigned)
 
 struct S45E352 { char* ptr; char* f4; char* g(); unsigned char h(char); bool f(char* out); };
 bool S45E352::f(char* out) { f4 = ptr; ptr = g(); if (ptr != 0) { while (h(*ptr)) { *out++ = *ptr++; } *out = 0; return 1; } else { ptr = f4; return 0; } }
+
+struct S45E3D3 { char* ptr; char* f4; char* g(); unsigned char h(char); bool f(char* out); };
+bool S45E3D3::f(char* out) { f4 = ptr; ptr = g(); if (ptr != 0) { while (h(*ptr) || *ptr == '.' || *ptr == '\\') { *out++ = *ptr++; } *out = 0; return 1; } else { ptr = f4; return 0; } }
+
+struct S45E11E { char* ptr; char* f4; char* g(); unsigned char h(char); bool f(int* out); };
+bool S45E11E::f(int* out) { int neg = 0; f4 = ptr; ptr = g(); if (ptr != 0) { if (*ptr == '-') { neg = 1; ptr++; } *out = 0; while (h(*ptr)) { *out = *out * 10 + (unsigned char)*ptr - '0'; ptr++; } if (neg) *out *= -1; return 1; } else { ptr = f4; return 0; } }
