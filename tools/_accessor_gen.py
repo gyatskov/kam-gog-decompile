@@ -1256,6 +1256,173 @@ def classify2(insns):
             m = (imm(4, 1) & 0x7fffffff) + 1
             if (imm(4, 1) & 0x80000000) and (imm(7, 1) & 0xffffffff) == (~(m - 1) & 0xffffffff) and (m & (m - 1)) == 0:
                 return {"kind": "MOD_SET_RET1", "o": o, "a": imm(3, 1), "m": m}
+    # return w > 0
+    if n == 6 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
+       and mn(2) == "mov" and isreg(2, 0, "cx") and mem3(2, 1) \
+       and mem3(2, 1)[0] == "eax" and mem3(2, 1)[2] == 2 \
+       and mn(3) == "xor" and isreg(3, 0, "eax") and isreg(3, 1, "eax") \
+       and mn(4) == "test" and isreg(4, 0, "ecx") and isreg(4, 1, "ecx") \
+       and mn(5) == "setg" and isreg(5, 0, "al"):
+        return {"kind": "GET_WORD_GT0", "o": mem3(2, 1)[1]}
+    # return v != K  (char return, direct setne al)
+    if n == 3 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "cmp" and mem3(1, 0) and mem3(1, 0)[0] == "eax" \
+       and mem3(1, 0)[2] == 4 and imm(1, 1) is not None \
+       and mn(2) == "setne" and isreg(2, 0, "al"):
+        return {"kind": "CHAR_CMP_SETNE", "o": mem3(1, 0)[1], "k": imm(1, 1)}
+    # x = a; if (x) y = b;
+    if n == 9 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "mov" and isreg(1, 0, "ecx") and mem3(1, 1) == ("ebp", 8, 4) \
+       and mn(2) == "mov" and mem3(2, 0) and mem3(2, 0)[0] == "eax" \
+       and mem3(2, 0)[2] == 4 and isreg(2, 1, "ecx") \
+       and mn(3) == "mov" and isreg(3, 0, "edx") and mem3(3, 1) == ("ebp", -4, 4) \
+       and mn(4) == "cmp" and mem3(4, 0) and mem3(4, 0)[0] == "edx" \
+       and mem3(4, 0)[2] == 4 and imm(4, 1) == 0 \
+       and mn(5) == "je" and imm(5, 0) is not None \
+       and mn(6) == "mov" and isreg(6, 0, "eax") and mem3(6, 1) == ("ebp", -4, 4) \
+       and mn(7) == "mov" and isreg(7, 0, "ecx") and mem3(7, 1) == ("ebp", 12, 4) \
+       and mn(8) == "mov" and mem3(8, 0) and mem3(8, 0)[0] == "eax" \
+       and mem3(8, 0)[2] == 4 and isreg(8, 1, "ecx"):
+        return {"kind": "COND_ASSIGN2", "o1": mem3(2, 0)[1], "o2": mem3(8, 0)[1]}
+    # x = a; if (x) y = b; else y = z;
+    if n == 14 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "mov" and isreg(1, 0, "ecx") and mem3(1, 1) == ("ebp", 8, 4) \
+       and mn(2) == "mov" and mem3(2, 0) and mem3(2, 0)[0] == "eax" \
+       and mem3(2, 0)[2] == 4 and isreg(2, 1, "ecx") \
+       and mn(3) == "mov" and isreg(3, 0, "edx") and mem3(3, 1) == ("ebp", -4, 4) \
+       and mn(4) == "cmp" and mem3(4, 0) and mem3(4, 0)[0] == "edx" \
+       and mem3(4, 0)[2] == 4 and imm(4, 1) == 0 \
+       and mn(5) == "je" and imm(5, 0) is not None \
+       and mn(6) == "mov" and isreg(6, 0, "eax") and mem3(6, 1) == ("ebp", -4, 4) \
+       and mn(7) == "mov" and isreg(7, 0, "ecx") and mem3(7, 1) == ("ebp", 12, 4) \
+       and mn(8) == "mov" and mem3(8, 0) and mem3(8, 0)[0] == "eax" \
+       and mem3(8, 0)[2] == 4 and isreg(8, 1, "ecx") \
+       and mn(9) == "jmp" and imm(9, 0) is not None \
+       and mn(10) == "mov" and isreg(10, 0, "edx") and mem3(10, 1) == ("ebp", -4, 4) \
+       and mn(11) == "mov" and isreg(11, 0, "eax") and mem3(11, 1) == ("ebp", -4, 4) \
+       and mn(12) == "mov" and isreg(12, 0, "ecx") and mem3(12, 1) \
+       and mem3(12, 1)[0] == "eax" and mem3(12, 1)[2] == 4 \
+       and mn(13) == "mov" and mem3(13, 0) and mem3(13, 0)[0] == "edx" \
+       and mem3(13, 0)[2] == 4 and isreg(13, 1, "ecx"):
+        return {"kind": "COND_ASSIGN_ELSE", "o1": mem3(2, 0)[1], "o2": mem3(8, 0)[1],
+                "o3": mem3(12, 1)[1]}
+    # if (i >= n) return 0; return a[i];
+    if n == 10 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "mov" and isreg(1, 0, "ecx") and mem3(1, 1) == ("ebp", 8, 4) \
+       and mn(2) == "cmp" and isreg(2, 0, "ecx") and mem3(2, 1) \
+       and mem3(2, 1)[0] == "eax" and mem3(2, 1)[2] == 4 \
+       and mn(3) == "jb" and imm(3, 0) is not None \
+       and mn(4) == "xor" and isreg(4, 0, "eax") and isreg(4, 1, "eax") \
+       and mn(5) == "jmp" and imm(5, 0) is not None \
+       and mn(6) == "mov" and isreg(6, 0, "edx") and mem3(6, 1) == ("ebp", -4, 4) \
+       and mn(7) == "mov" and isreg(7, 0, "eax") and mem3(7, 1) \
+       and mem3(7, 1)[0] == "edx" and mem3(7, 1)[1] == 0 and mem3(7, 1)[2] == 4 \
+       and mn(8) == "mov" and isreg(8, 0, "ecx") and mem3(8, 1) == ("ebp", 8, 4) \
+       and mn(9) == "mov" and isreg(9, 0, "eax") and mem3(9, 1) \
+       and mem3(9, 1)[0] == "eax" and mem3(9, 1)[2] == 4:
+        return {"kind": "IDX_GET"}
+    # if (x == K) x = V1; else x = V2;
+    if n == 8 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "cmp" and mem3(1, 0) and mem3(1, 0)[0] == "eax" \
+       and mem3(1, 0)[2] == 4 and imm(1, 1) is not None \
+       and mn(2) == "jne" and imm(2, 0) is not None \
+       and mn(3) == "mov" and isreg(3, 0, "ecx") and mem3(3, 1) == ("ebp", -4, 4) \
+       and mn(4) == "mov" and mem3(4, 0) and mem3(4, 0)[0] == "ecx" \
+       and mem3(4, 0)[2] == 4 and imm(4, 1) is not None \
+       and mn(5) == "jmp" and imm(5, 0) is not None \
+       and mn(6) == "mov" and isreg(6, 0, "edx") and mem3(6, 1) == ("ebp", -4, 4) \
+       and mn(7) == "mov" and mem3(7, 0) and mem3(7, 0)[0] == "edx" \
+       and mem3(7, 0)[2] == 4 and imm(7, 1) is not None:
+        return {"kind": "TERNARY_SET", "o": mem3(1, 0)[1], "k": imm(1, 1),
+                "v1": imm(4, 1), "v2": imm(7, 1)}
+    # if (a < w2) w1 = a;
+    if n == 10 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "and" and isreg(1, 0, "eax") and imm(1, 1) == 0xffff \
+       and mn(2) == "mov" and isreg(2, 0, "ecx") and mem3(2, 1) == ("ebp", -4, 4) \
+       and mn(3) == "xor" and isreg(3, 0, "edx") and isreg(3, 1, "edx") \
+       and mn(4) == "mov" and isreg(4, 0, "dx") and mem3(4, 1) \
+       and mem3(4, 1)[0] == "ecx" and mem3(4, 1)[2] == 2 \
+       and mn(5) == "cmp" and isreg(5, 0, "eax") and isreg(5, 1, "edx") \
+       and mn(6) == "jge" and imm(6, 0) is not None \
+       and mn(7) == "mov" and isreg(7, 0, "eax") and mem3(7, 1) == ("ebp", -4, 4) \
+       and mn(8) == "mov" and isreg(8, 0, "cx") and mem3(8, 1) == ("ebp", 8, 2) \
+       and mn(9) == "mov" and mem3(9, 0) and mem3(9, 0)[0] == "eax" \
+       and mem3(9, 0)[2] == 2 and isreg(9, 1, "cx"):
+        o2, o1 = mem3(4, 1)[1], mem3(9, 0)[1]
+        if o1 != o2:
+            return {"kind": "MIN_WORD", "o1": o1, "o2": o2}
+    # if (b < K) b++;
+    if n == 10 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
+       and mn(2) == "mov" and isreg(2, 0, "cl") and mem3(2, 1) \
+       and mem3(2, 1)[0] == "eax" and mem3(2, 1)[2] == 1 \
+       and mn(3) == "cmp" and isreg(3, 0, "ecx") and imm(3, 1) is not None \
+       and mn(4) == "jge" and imm(4, 0) is not None \
+       and mn(5) == "mov" and isreg(5, 0, "edx") and mem3(5, 1) == ("ebp", -4, 4) \
+       and mn(6) == "mov" and isreg(6, 0, "al") and mem3(6, 1) \
+       and mem3(6, 1)[0] == "edx" and mem3(6, 1)[2] == 1 \
+       and mn(7) == "add" and isreg(7, 0, "al") and imm(7, 1) == 1 \
+       and mn(8) == "mov" and isreg(8, 0, "ecx") and mem3(8, 1) == ("ebp", -4, 4) \
+       and mn(9) == "mov" and mem3(9, 0) and mem3(9, 0)[0] == "ecx" \
+       and mem3(9, 0)[2] == 1 and isreg(9, 1, "al"):
+        o = mem3(2, 1)[1]
+        if o == mem3(6, 1)[1] == mem3(9, 0)[1]:
+            return {"kind": "COND_INC_BYTE_MAX", "o": o, "k": imm(3, 1)}
+    # rect containment: if (x<l||x>r) return 0; if (y<t||y>b) return 0; return 1;
+    if n == 21 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "mov" and isreg(1, 0, "ecx") and mem3(1, 1) == ("ebp", 8, 4) \
+       and mn(2) == "cmp" and isreg(2, 0, "ecx") and mem3(2, 1) \
+       and mem3(2, 1)[0] == "eax" and mem3(2, 1)[1] == 0 and mem3(2, 1)[2] == 4 \
+       and mn(3) == "jl" and imm(3, 0) is not None \
+       and mn(4) == "mov" and isreg(4, 0, "edx") and mem3(4, 1) == ("ebp", -4, 4) \
+       and mn(5) == "mov" and isreg(5, 0, "eax") and mem3(5, 1) == ("ebp", 8, 4) \
+       and mn(6) == "cmp" and isreg(6, 0, "eax") and mem3(6, 1) \
+       and mem3(6, 1)[0] == "edx" and mem3(6, 1)[2] == 4 \
+       and mn(7) == "jle" and imm(7, 0) is not None \
+       and mn(8) == "xor" and isreg(8, 0, "eax") and isreg(8, 1, "eax") \
+       and mn(9) == "jmp" and imm(9, 0) is not None \
+       and mn(10) == "mov" and isreg(10, 0, "ecx") and mem3(10, 1) == ("ebp", -4, 4) \
+       and mn(11) == "mov" and isreg(11, 0, "edx") and mem3(11, 1) == ("ebp", 12, 4) \
+       and mn(12) == "cmp" and isreg(12, 0, "edx") and mem3(12, 1) \
+       and mem3(12, 1)[0] == "ecx" and mem3(12, 1)[2] == 4 \
+       and mn(13) == "jl" and imm(13, 0) is not None \
+       and mn(14) == "mov" and isreg(14, 0, "eax") and mem3(14, 1) == ("ebp", -4, 4) \
+       and mn(15) == "mov" and isreg(15, 0, "ecx") and mem3(15, 1) == ("ebp", 12, 4) \
+       and mn(16) == "cmp" and isreg(16, 0, "ecx") and mem3(16, 1) \
+       and mem3(16, 1)[0] == "eax" and mem3(16, 1)[2] == 4 \
+       and mn(17) == "jle" and imm(17, 0) is not None \
+       and mn(18) == "xor" and isreg(18, 0, "eax") and isreg(18, 1, "eax") \
+       and mn(19) == "jmp" and imm(19, 0) is not None \
+       and mn(20) == "mov" and isreg(20, 0, "eax") and imm(20, 1) == 1:
+        return {"kind": "RANGE_BOOL2", "l": mem3(2, 1)[1], "r": mem3(6, 1)[1],
+                "t": mem3(12, 1)[1], "b": mem3(16, 1)[1]}
+    # if (a) b |= V; else b &= ~V;
+    if n == 15 and mn(0) == "cmp" and mem3(0, 0) and mem3(0, 0)[0] == "ebp" \
+       and mem3(0, 0)[1] == 8 and mem3(0, 0)[2] == 4 and imm(0, 1) == 0 \
+       and mn(1) == "je" and imm(1, 0) is not None \
+       and mn(2) == "mov" and isreg(2, 0, "eax") and mem3(2, 1) == ("ebp", -4, 4) \
+       and mn(3) == "xor" and isreg(3, 0, "ecx") and isreg(3, 1, "ecx") \
+       and mn(4) == "mov" and isreg(4, 0, "cl") and mem3(4, 1) \
+       and mem3(4, 1)[0] == "eax" and mem3(4, 1)[2] == 1 \
+       and mn(5) == "or" and isreg(5, 0, "ecx") and imm(5, 1) is not None \
+       and mn(6) == "mov" and isreg(6, 0, "edx") and mem3(6, 1) == ("ebp", -4, 4) \
+       and mn(7) == "mov" and mem3(7, 0) and mem3(7, 0)[0] == "edx" \
+       and mem3(7, 0)[2] == 1 and isreg(7, 1, "cl") \
+       and mn(8) == "jmp" and imm(8, 0) is not None \
+       and mn(9) == "mov" and isreg(9, 0, "eax") and mem3(9, 1) == ("ebp", -4, 4) \
+       and mn(10) == "xor" and isreg(10, 0, "ecx") and isreg(10, 1, "ecx") \
+       and mn(11) == "mov" and isreg(11, 0, "cl") and mem3(11, 1) \
+       and mem3(11, 1)[0] == "eax" and mem3(11, 1)[2] == 1 \
+       and mn(12) == "and" and isreg(12, 0, "ecx") and imm(12, 1) is not None \
+       and mn(13) == "mov" and isreg(13, 0, "edx") and mem3(13, 1) == ("ebp", -4, 4) \
+       and mn(14) == "mov" and mem3(14, 0) and mem3(14, 0)[0] == "edx" \
+       and mem3(14, 0)[2] == 1 and isreg(14, 1, "cl"):
+        o = mem3(4, 1)[1]
+        v = imm(5, 1)
+        if o == mem3(7, 0)[1] == mem3(11, 1)[1] == mem3(14, 0)[1] \
+           and v > 0 and (imm(12, 1) & 0xffffffff) == ((~v) & 0xffffffff):
+            return {"kind": "SETBIT_COND", "o": o, "v": v}
     return None
 
 
@@ -1501,6 +1668,77 @@ for idx, s in enumerate(specs):
         p = ("char g%d[%d]; " % (idx, s["o"])) if s["o"] else ""
         lines.append("struct S%d { %sunsigned char v; int f(); };" % (idx, p))
         lines.append("int S%d::f() { v = (v + %d) %% %d; return 1; }" % (idx, s["a"], s["m"]))
+        continue
+    if k == "GET_WORD_GT0":
+        p = ("char g%d[%d]; " % (idx, s["o"])) if s["o"] else ""
+        lines.append("struct S%d { %sunsigned short w; int f(); };" % (idx, p))
+        lines.append("int S%d::f() { return w > 0; }" % idx)
+        continue
+    if k == "CHAR_CMP_SETNE":
+        p = ("char g%d[%d]; " % (idx, s["o"])) if s["o"] else ""
+        lines.append("struct S%d { %sint v; char f(); };" % (idx, p))
+        lines.append("char S%d::f() { return v != %d; }" % (idx, s["k"]))
+        continue
+    if k in ("COND_ASSIGN2", "COND_ASSIGN_ELSE"):
+        items = [(s["o1"], "x"), (s["o2"], "y")]
+        if k == "COND_ASSIGN_ELSE":
+            items.append((s["o3"], "z"))
+        items.sort()
+        decl = ""
+        cur = 0
+        for off, nm in items:
+            if off > cur:
+                decl += "char g%d_%d[%d]; " % (idx, off, off - cur)
+            decl += "int %s; " % nm
+            cur = off + 4
+        lines.append("struct S%d { %svoid f(int a0, int b0); };" % (idx, decl))
+        if k == "COND_ASSIGN2":
+            lines.append("void S%d::f(int a0, int b0) { x = a0; if (x) y = b0; }" % idx)
+        else:
+            lines.append("void S%d::f(int a0, int b0) { x = a0; if (x) y = b0; else y = z; }" % idx)
+        continue
+    if k == "IDX_GET":
+        lines.append("struct S%d { int* a; unsigned n; int f(unsigned i); };" % idx)
+        lines.append("int S%d::f(unsigned i) { if (i >= n) return 0; return a[i]; }" % idx)
+        continue
+    if k == "TERNARY_SET":
+        p = ("char g%d[%d]; " % (idx, s["o"])) if s["o"] else ""
+        lines.append("struct S%d { %sint x; void f(); };" % (idx, p))
+        lines.append("void S%d::f() { if (x == %d) x = %d; else x = %d; }" % (idx, s["k"], s["v1"], s["v2"]))
+        continue
+    if k == "MIN_WORD":
+        items = sorted([(s["o1"], "w1"), (s["o2"], "w2")])
+        decl = ""
+        cur = 0
+        for off, nm in items:
+            if off > cur:
+                decl += "char g%d_%d[%d]; " % (idx, off, off - cur)
+            decl += "unsigned short %s; " % nm
+            cur = off + 2
+        lines.append("struct S%d { %svoid f(unsigned short a0); };" % (idx, decl))
+        lines.append("void S%d::f(unsigned short a0) { if (a0 < w2) w1 = a0; }" % idx)
+        continue
+    if k == "COND_INC_BYTE_MAX":
+        p = ("char g%d[%d]; " % (idx, s["o"])) if s["o"] else ""
+        lines.append("struct S%d { %sunsigned char b; void f(); };" % (idx, p))
+        lines.append("void S%d::f() { if (b < %d) b++; }" % (idx, s["k"]))
+        continue
+    if k == "RANGE_BOOL2":
+        items = sorted([(s["l"], "l"), (s["t"], "t"), (s["r"], "r"), (s["b"], "b")])
+        decl = ""
+        cur = 0
+        for off, nm in items:
+            if off > cur:
+                decl += "char g%d_%d[%d]; " % (idx, off, off - cur)
+            decl += "int %s; " % nm
+            cur = off + 4
+        lines.append("struct S%d { %sint f(int x, int y); };" % (idx, decl))
+        lines.append("int S%d::f(int x, int y) { if (x < l || x > r) return 0; if (y < t || y > b) return 0; return 1; }" % idx)
+        continue
+    if k == "SETBIT_COND":
+        p = ("char g%d[%d]; " % (idx, s["o"])) if s["o"] else ""
+        lines.append("struct S%d { %sunsigned char b; void f(int a0); };" % (idx, p))
+        lines.append("void S%d::f(int a0) { if (a0) b |= %d; else b &= ~%d; }" % (idx, s["v"], s["v"]))
         continue
     if k == "RET_CONST":
         np = s.get("retn", 0) // 4
