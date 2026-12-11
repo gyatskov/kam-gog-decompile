@@ -187,6 +187,38 @@ def classify2(insns):
                        and insns[j].reg_name(mo.mem.index) == ireg and mo.mem.scale in (1, 2, 4) \
                        and mo.mem.disp == 0 and mo.size == mo.mem.scale:
                         return {"kind": "ARR_GET_PTR", "off": m1[1], "scale": mo.mem.scale, "esz": mo.size, "mask": mask}
+    # indexed array setter: mov idx,[ebp+8]; [and idx,m]; mov ecx,[ebp-4]; mov V,[ebp+0xc]; mov [ecx+idx*s+off],V
+    if n in (4, 5) and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4):
+        j, mask = 1, None
+        if j < n and mn(j) == "and" and isreg(j, 0, "eax") and imm(j, 1) is not None:
+            mask = imm(j, 1); j += 1
+        if j + 3 == n and mn(j) == "mov" and isreg(j, 0, "ecx") and mem3(j, 1) == ("ebp", -4, 4) \
+           and mn(j + 1) == "mov" and mem3(j + 1, 1) and mem3(j + 1, 1)[0] == "ebp" and mem3(j + 1, 1)[1] == 0xc \
+           and mn(j + 2) == "mov":
+            V = regn(j + 1, 0); vsz = mem3(j + 1, 1)[2]
+            o = insns[j + 2].operands[0]
+            if V and o.type == CS_OP_MEM and insns[j + 2].reg_name(o.mem.base) == "ecx" \
+               and insns[j + 2].reg_name(o.mem.index) == "eax" and o.mem.scale in (1, 2, 4) \
+               and o.size == o.mem.scale and regn(j + 2, 1) == V:
+                return {"kind": "ARR_SET", "off": o.mem.disp, "esz": o.size, "vsz": vsz, "mask": mask}
+    # bitfield or/and assign: v op= a
+    if n in (8, 9) and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", 8, 4) \
+       and mn(1) == "and" and isreg(1, 0, "eax") and imm(1, 1) is not None:
+        j = 2; neg = False
+        if j < n and mn(j) == "not" and isreg(j, 0, "eax"):
+            neg = True; j += 1
+        if j + 6 == n and mn(j) == "mov" and isreg(j, 0, "ecx") and mem3(j, 1) == ("ebp", -4, 4) \
+           and mn(j + 1) == "xor" and isreg(j + 1, 0, "edx") and isreg(j + 1, 1, "edx") \
+           and mn(j + 2) == "mov" and regn(j + 2, 0) in ("dl", "dx") and mem3(j + 2, 1) and mem3(j + 2, 1)[0] == "ecx" \
+           and mn(j + 3) in ("or", "and") and isreg(j + 3, 0, "edx") and isreg(j + 3, 1, "eax") \
+           and mn(j + 4) == "mov" and isreg(j + 4, 0, "eax") and mem3(j + 4, 1) == ("ebp", -4, 4) \
+           and mn(j + 5) == "mov":
+            m = mem3(j + 2, 1); off = m[1]; sz = m[2]
+            o = insns[j + 5].operands[0]
+            if o.type == CS_OP_MEM and insns[j + 5].reg_name(o.mem.base) == "eax" \
+               and o.mem.disp == off and o.size == sz and regn(j + 5, 1) == regn(j + 2, 0):
+                kind = "OR_FIELD" if mn(j + 3) == "or" else ("ANDNOT_FIELD" if neg else "AND_FIELD")
+                return {"kind": kind, "off": off, "sz": sz}
     # multi constant field stores: (mov R,[ebp-4]; mov [R+off],imm)+
     if n >= 4 and n % 2 == 0:
         fields = []
@@ -389,6 +421,20 @@ for idx, s in enumerate(specs):
             stmts.append("%s = (%s)0x%X;" % (it["name"], T, val))
         lines.append("struct S%d { %s void f(); };" % (idx, " ".join(decls)))
         lines.append("void S%d::f() { %s }" % (idx, " ".join(stmts)))
+        continue
+    if k == "ARR_SET":
+        T = {1: "char", 2: "unsigned short", 4: "int"}[s["esz"]]
+        VT = {1: "char", 2: "unsigned short", 4: "int"}[s["vsz"]]
+        IT = {0xff: "unsigned char", 0xffff: "unsigned short"}.get(s["mask"], "int")
+        lines.append("struct S%d { %s%s a[1]; void f(%s i, %s v); };" % (idx, padx(s["off"]), T, IT, VT))
+        lines.append("void S%d::f(%s i, %s v) { a[i] = v; }" % (idx, IT, VT))
+        continue
+    if k in ("OR_FIELD", "AND_FIELD", "ANDNOT_FIELD"):
+        T = {1: "unsigned char", 2: "unsigned short"}[s["sz"]]
+        op = "|=" if k == "OR_FIELD" else "&="
+        rhs = "~a" if k == "ANDNOT_FIELD" else "a"
+        lines.append("struct S%d { %s%s v; void f(%s a); };" % (idx, padx(s["off"]), T, T))
+        lines.append("void S%d::f(%s a) { v %s %s; }" % (idx, T, op, rhs))
         continue
     T = TYPE[s["kind"]]
     off = s["off"]
