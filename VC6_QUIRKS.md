@@ -144,6 +144,22 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
 | InitializeMapFromFile | 0x4074D0 | 304 | unmatched | multi-state SEH (§2) |
 | LoadVideo | 0x486A50 | 196 | unmatched | SEH + chkstk + local obj (§2) |
 | CleanupFileHandle | 0x48B6F5 | 102 | unmatched | bool normalize (§6) |
+| GameLoop | 0x46509F | 1727 | structure recovered | switch state-machine, see below |
+| LoadMission | 0x41ACAF | 6974 | not started | very large |
+
+### GameLoop (0x46509F) recovered structure
+`this` at `[ebp-0x408]`; `sub esp,0x41c; push esi`. Timing via GetTickCount import -> `[ebp-0x3fc]`.
+`f4b6 = tick - f4ba`; local `dt1 = tick - f4be` (`[ebp-4]`); `dt2 = tick - f4c2` (`[ebp-0xc]`).
+If `state(f373) != nextstate(f377)` call a member, else `switch(state)`:
+byte-table 0x465782 + jump-table 0x46575e, switch var = `state-8`, range 0..0x14.
+Cases (state -> body EA): 8->0x4656B9, 16->0x4652F2, 19->0x465431, 22->0x46517D,
+24->0x4654D6, 25->0x46569C, 27->0x465672, 28->0x4656A9, default->0x4656DE.
+Case 24 has a nested char-translation switch (byte-table 0x4657b7, jump-table 0x465797,
+var = `c+0x3c`, range 0..0xb8): maps 0x7c->0xfc, 0xf6->0xf6, 0xf8->0xfc, 0xc4->0xc4,
+0xdc->0xd6, 0xd6->0xe4, 0xdf->0xdf; uses `esi` for the loop counter.
+Post-switch: `if (state>=0x17 && f441) { ... if (f49a) ... }`.
+Object fields: f373 state, f377 nextstate, f388, f3bc(byte), f3bd, f3c1/f441/f446/f47a/f49a/f49e/f4f6 (sub-object ptrs), f4b6/f4ba/f4be/f4c2 (timing).
+Reconstructing byte-exact requires identifying each member call's owner/args/return — a large per-call effort.
 
 Very large, not yet attempted: LoadMission 0x41ACAF (6974), MultiplayerCommands 0x460788 (6261),
 InitialLoad 0x45665B (3816), ReadAssetsAndSetupStuff 0x45F660 (2831),
