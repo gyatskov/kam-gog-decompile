@@ -113,3 +113,10 @@ struct St45EB39 { int m1(void*, int); int m2(void*, int); int m4(void*, int); in
 extern "C" unsigned __cdecl fnAlloc45EB39(unsigned);
 struct S45EB39 { unsigned short w0; unsigned f2; unsigned f6; unsigned fa; void m3(unsigned short); int f(St45EB39* s); };
 int S45EB39::f(St45EB39* s) { unsigned local; if (!(s->m1(this, 2) && s->m2(&local, 4))) return 0; m3(w0); if (!s->m4((void*)f6, w0 * 2)) return 0; f2 = local; fa = fnAlloc45EB39(f2); return s->m6((void*)fa, f2); }
+
+struct StR { int m1(void*, int); int m3(void*, int); int m4(void*, int); int m5(void*, void*); };
+extern "C" void* __cdecl fnRS(void*);
+static int tRS1, tRS2;
+struct S452877 { char g0[0x20]; unsigned short f20; unsigned short f22; void** f24; void* f28; void** f2c; void m2(unsigned short, unsigned short); void m6(StR*); void m7(void*); int f(StR* s); };
+int S452877::f(StR* s) { unsigned local; s->m1(&f20, 2); s->m1(&f22, 2); m2(f20, f22); s->m3(f2c, f22 * 4); s->m3(f28, f22 * 2); for (unsigned short i = 0; i < f22; i++) { s->m4(&local, 4); if (local != 0) { f24[i] = fnRS(f2c[i]); s->m5(f24[i], f2c[i]); } } m6(s); m7(&tRS1); m7(&tRS2); return 1; }
+
