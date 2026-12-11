@@ -35,9 +35,37 @@
 "ret": 0
 },
 {
+"ea": 4228064,
+"kind": "GET_DWORD",
+"off": 12,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4252688,
+"kind": "GET_DWORD",
+"off": 12,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4252720,
 "kind": "GET_WORD",
 "off": 0,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4252752,
+"kind": "GET_WORD",
+"off": 2,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4252832,
+"kind": "GET_DWORD",
+"off": 4,
 "imm": null,
 "ret": 0
 },
@@ -105,6 +133,13 @@
 "ret": 0
 },
 {
+"ea": 4254384,
+"kind": "GET_DWORD",
+"off": 12,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4254416,
 "kind": "NE_BYTE",
 "off": 1,
@@ -123,6 +158,13 @@
 "kind": "GET_BYTE",
 "off": 0,
 "imm": null,
+"ret": 0
+},
+{
+"ea": 4254800,
+"kind": "NE_BYTE",
+"off": 0,
+"imm": 255,
 "ret": 0
 },
 {
@@ -154,6 +196,13 @@
 "ret": 0
 },
 {
+"ea": 4267632,
+"kind": "SET_BYTE_C",
+"off": 0,
+"imm": 255,
+"ret": 0
+},
+{
 "ea": 4267776,
 "kind": "SET_DWORD_A",
 "off": 24,
@@ -166,6 +215,13 @@
 "off": 28,
 "imm": null,
 "ret": 4
+},
+{
+"ea": 4268144,
+"kind": "NE_BYTE",
+"off": 0,
+"imm": 255,
+"ret": 0
 },
 {
 "ea": 4268272,
@@ -194,6 +250,20 @@
 "off": 5,
 "imm": null,
 "ret": 4
+},
+{
+"ea": 4299632,
+"kind": "NE_BYTE",
+"off": 0,
+"imm": 255,
+"ret": 0
+},
+{
+"ea": 4299680,
+"kind": "SET_BYTE_C",
+"off": 0,
+"imm": 255,
+"ret": 0
 },
 {
 "ea": 4299712,
@@ -238,9 +308,30 @@
 "ret": 0
 },
 {
+"ea": 4315392,
+"kind": "GET_DWORD",
+"off": 12,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4315424,
 "kind": "GET_DWORD",
 "off": 144,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4315552,
+"kind": "ADDR",
+"off": 1064,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4315680,
+"kind": "ADDR",
+"off": 1,
 "imm": null,
 "ret": 0
 },
@@ -270,6 +361,76 @@
 "kind": "SET_BYTE_C",
 "off": 6,
 "imm": 255,
+"ret": 0
+},
+{
+"ea": 4327712,
+"kind": "NE_WORD",
+"off": 0,
+"imm": 65535,
+"ret": 0
+},
+{
+"ea": 4327760,
+"kind": "SET_WORD_C",
+"off": 0,
+"imm": 65535,
+"ret": 0
+},
+{
+"ea": 4330397,
+"kind": "SET_BYTE_A",
+"off": 55,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4330419,
+"kind": "SET_BYTE_A",
+"off": 54,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4350736,
+"kind": "SET_BYTE_C",
+"off": 5,
+"imm": 255,
+"ret": 0
+},
+{
+"ea": 4350768,
+"kind": "NE_BYTE",
+"off": 11,
+"imm": 255,
+"ret": 0
+},
+{
+"ea": 4350864,
+"kind": "GET_BYTE",
+"off": 170,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4350896,
+"kind": "GET_BYTE",
+"off": 171,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4350928,
+"kind": "NE_BYTE",
+"off": 5,
+"imm": 255,
+"ret": 0
+},
+{
+"ea": 4350976,
+"kind": "GET_WORD",
+"off": 2,
+"imm": null,
 "ret": 0
 },
 {
@@ -308,6 +469,13 @@
 "ret": 0
 },
 {
+"ea": 4394960,
+"kind": "SET_BYTE_C",
+"off": 0,
+"imm": 255,
+"ret": 0
+},
+{
 "ea": 4404320,
 "kind": "SET_WORD_C",
 "off": 240,
@@ -322,6 +490,13 @@
 "ret": 0
 },
 {
+"ea": 4407408,
+"kind": "SETCALL_DWORD_C",
+"off": 886,
+"imm": 1,
+"ret": 0
+},
+{
 "ea": 4413920,
 "kind": "SET_BYTE_A",
 "off": 25,
@@ -332,6 +507,13 @@
 "ea": 4413952,
 "kind": "GET_DWORD",
 "off": 848,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4414752,
+"kind": "GET_DWORD",
+"off": 4,
 "imm": null,
 "ret": 0
 },
@@ -406,6 +588,13 @@
 "ret": 0
 },
 {
+"ea": 4415152,
+"kind": "ADDR",
+"off": 153,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4415184,
 "kind": "GET_DWORD",
 "off": 14,
@@ -434,9 +623,30 @@
 "ret": 0
 },
 {
+"ea": 4416274,
+"kind": "SETCALL_DWORD_C",
+"off": 67,
+"imm": 1,
+"ret": 0
+},
+{
 "ea": 4416656,
 "kind": "GET_DWORD",
 "off": 0,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4416688,
+"kind": "GET_DWORD",
+"off": 4,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4416752,
+"kind": "ADDR",
+"off": 44,
 "imm": null,
 "ret": 0
 },
@@ -452,6 +662,76 @@
 "kind": "SET_WORD_C",
 "off": 32,
 "imm": 65535,
+"ret": 0
+},
+{
+"ea": 4418695,
+"kind": "SETIFCALL_DWORD_A",
+"off": 40,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4418736,
+"kind": "SETIFCALL_DWORD_A",
+"off": 47,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4418777,
+"kind": "SETIFCALL_DWORD_A",
+"off": 32,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4420316,
+"kind": "SET_DWORD_C",
+"off": 32,
+"imm": 0,
+"ret": 0
+},
+{
+"ea": 4421216,
+"kind": "SETIFCALL_DWORD_A",
+"off": 61,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4421341,
+"kind": "SETIFCALL_DWORD_A",
+"off": 40,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4422683,
+"kind": "SETIFCALL_DWORD_A",
+"off": 32,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4429171,
+"kind": "SET_DWORD_C",
+"off": 32,
+"imm": 0,
+"ret": 0
+},
+{
+"ea": 4429311,
+"kind": "SETIFCALL_DWORD_A",
+"off": 36,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4434384,
+"kind": "ADDR",
+"off": 5,
+"imm": null,
 "ret": 0
 },
 {
@@ -476,6 +756,27 @@
 "ret": 4
 },
 {
+"ea": 4434640,
+"kind": "GET_WORD",
+"off": 2,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4434816,
+"kind": "ADDR",
+"off": 4,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4437232,
+"kind": "ADDR",
+"off": 52,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4437328,
 "kind": "GET_DWORD",
 "off": 46,
@@ -490,6 +791,13 @@
 "ret": 0
 },
 {
+"ea": 4437392,
+"kind": "ADDR",
+"off": 36,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4437424,
 "kind": "GET_DWORD",
 "off": 80,
@@ -497,10 +805,24 @@
 "ret": 0
 },
 {
+"ea": 4437670,
+"kind": "SET_DWORD_C",
+"off": 32,
+"imm": 0,
+"ret": 0
+},
+{
 "ea": 4438336,
 "kind": "SET_DWORD_C",
 "off": 5,
 "imm": 0,
+"ret": 0
+},
+{
+"ea": 4441740,
+"kind": "SETCALL_DWORD_C",
+"off": 67,
+"imm": 1,
 "ret": 0
 },
 {
@@ -557,6 +879,13 @@
 "kind": "GET_DWORD",
 "off": 44,
 "imm": null,
+"ret": 0
+},
+{
+"ea": 4494800,
+"kind": "SET_BYTE_C",
+"off": 0,
+"imm": 255,
 "ret": 0
 },
 {
@@ -665,6 +994,20 @@
 "ret": 0
 },
 {
+"ea": 4534640,
+"kind": "GET_DWORD",
+"off": 4,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4534672,
+"kind": "GET_DWORD",
+"off": 12,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4534704,
 "kind": "GET_WORD",
 "off": 18,
@@ -677,6 +1020,13 @@
 "off": 24,
 "imm": null,
 "ret": 4
+},
+{
+"ea": 4535351,
+"kind": "SET_DWORD_C",
+"off": 0,
+"imm": 0,
+"ret": 0
 },
 {
 "ea": 4541776,
@@ -735,6 +1085,20 @@
 "ret": 0
 },
 {
+"ea": 4570816,
+"kind": "ADDR",
+"off": 4,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4571088,
+"kind": "SETCALL_DWORD_C",
+"off": 0,
+"imm": 0,
+"ret": 0
+},
+{
 "ea": 4571264,
 "kind": "SET_DWORD_C",
 "off": 104,
@@ -742,10 +1106,24 @@
 "ret": 0
 },
 {
+"ea": 4572960,
+"kind": "GET_DWORD",
+"off": 4,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4572992,
 "kind": "SET_DWORD_C",
 "off": 890,
 "imm": 1,
+"ret": 0
+},
+{
+"ea": 4573072,
+"kind": "NE_BYTE",
+"off": 0,
+"imm": 255,
 "ret": 0
 },
 {
@@ -840,6 +1218,34 @@
 "ret": 0
 },
 {
+"ea": 4664944,
+"kind": "ADDR",
+"off": 77,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4668314,
+"kind": "SET_DWORD_C",
+"off": 32,
+"imm": 0,
+"ret": 0
+},
+{
+"ea": 4684959,
+"kind": "SETCALL_DWORD_A",
+"off": 32,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4685887,
+"kind": "SETCALL_DWORD_A",
+"off": 32,
+"imm": null,
+"ret": 4
+},
+{
 "ea": 4691840,
 "kind": "SET_DWORD_A",
 "off": 32,
@@ -850,6 +1256,13 @@
 "ea": 4692656,
 "kind": "SET_DWORD_A",
 "off": 51,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4692896,
+"kind": "CALLSET_BYTE_A",
+"off": 0,
 "imm": null,
 "ret": 4
 },
@@ -896,6 +1309,13 @@
 "ret": 4
 },
 {
+"ea": 4711088,
+"kind": "CALLSET_BYTE_A",
+"off": 0,
+"imm": null,
+"ret": 4
+},
+{
 "ea": 4729568,
 "kind": "SET_WORD_C",
 "off": 0,
@@ -903,10 +1323,24 @@
 "ret": 0
 },
 {
+"ea": 4729600,
+"kind": "SET_BYTE_C",
+"off": 0,
+"imm": 255,
+"ret": 0
+},
+{
 "ea": 4729632,
 "kind": "SET_WORD_C",
 "off": 0,
 "imm": 65535,
+"ret": 0
+},
+{
+"ea": 4729664,
+"kind": "NE_BYTE",
+"off": 0,
+"imm": 255,
 "ret": 0
 },
 {
@@ -938,6 +1372,13 @@
 "ret": 0
 },
 {
+"ea": 4729872,
+"kind": "GET_WORD",
+"off": 2,
+"imm": null,
+"ret": 0
+},
+{
 "ea": 4729904,
 "kind": "GET_BYTE",
 "off": 4,
@@ -950,6 +1391,13 @@
 "off": 8,
 "imm": null,
 "ret": 0
+},
+{
+"ea": 4730560,
+"kind": "CALLSET_BYTE_A",
+"off": 0,
+"imm": null,
+"ret": 4
 },
 {
 "ea": 4731920,
@@ -1015,6 +1463,13 @@
 "ret": 0
 },
 {
+"ea": 4764592,
+"kind": "SET_DWORD_C",
+"off": 0,
+"imm": 0,
+"ret": 0
+},
+{
 "ea": 4764688,
 "kind": "SET_DWORD_A",
 "off": 1012,
@@ -1022,11 +1477,32 @@
 "ret": 4
 },
 {
+"ea": 4764816,
+"kind": "SET_DWORD_C",
+"off": 0,
+"imm": 0,
+"ret": 0
+},
+{
+"ea": 4764944,
+"kind": "SET_DWORD_C",
+"off": 0,
+"imm": 0,
+"ret": 0
+},
+{
 "ea": 4782373,
 "kind": "SET_WORD_A",
 "off": 872,
 "imm": null,
 "ret": 4
+},
+{
+"ea": 4785664,
+"kind": "SET_DWORD_C",
+"off": 0,
+"imm": 0,
+"ret": 0
 },
 {
 "ea": 4790240,
@@ -1040,6 +1516,55 @@
 "kind": "SET_DWORD_C",
 "off": 84,
 "imm": 1,
+"ret": 0
+},
+{
+"ea": 4800356,
+"kind": "SET_DWORD_C",
+"off": 32,
+"imm": 0,
+"ret": 0
+},
+{
+"ea": 4801380,
+"kind": "SETCALL_DWORD_A",
+"off": 32,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4801410,
+"kind": "SETIFCALL_DWORD_A",
+"off": 36,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4802520,
+"kind": "SET_DWORD_C",
+"off": 32,
+"imm": 0,
+"ret": 0
+},
+{
+"ea": 4803425,
+"kind": "SET_DWORD_C",
+"off": 32,
+"imm": 0,
+"ret": 0
+},
+{
+"ea": 4804264,
+"kind": "SET_DWORD_C",
+"off": 32,
+"imm": 0,
+"ret": 0
+},
+{
+"ea": 4805327,
+"kind": "SET_DWORD_C",
+"off": 32,
+"imm": 0,
 "ret": 0
 },
 {

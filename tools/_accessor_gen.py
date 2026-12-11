@@ -6,8 +6,6 @@ from capstone import *
 pe = pefile.PE(r"orig\KM_TPR.exe")
 md = Cs(CS_ARCH_X86, CS_MODE_32); md.detail = True
 funcs = json.load(open(r"build\functions.json"))
-rep = json.load(open(r"build\match_report.json"))
-matched = {int(r["orig"], 16) for r in rep if r.get("status") == "MATCH"}
 
 def kind(d):
     if len(d) == 5 and d[0:1] == b"\xe9": return "thunk5"
@@ -31,6 +29,16 @@ def classify(insns):
         o = insns[i].operands[k]
         return o.imm if o.type == CS_OP_IMM else None
     if not (mn(0) == "mov" and isreg(0, 0, "eax") and mem(0, 1) == ("ebp", -4, 4)):
+        # alternate first-insn: mov ecx,[ebp-4] (call-then-set shape)
+        if not (mn(0) == "mov" and isreg(0, 0, "ecx") and mem(0, 1) == ("ebp", -4, 4)):
+            return None
+        # CALLSET_BYTE_A: mov ecx,[ebp-4]; call; mov eax,[ebp-4]; mov cl,[ebp+8]; mov [eax+off],cl
+        if n == 5 and mn(1) == "call" and mn(2) == "mov" and isreg(2, 0, "eax") and mem(2, 1) == ("ebp", -4, 4) \
+           and mn(3) == "mov" and isreg(3, 0, "cl") and mem(3, 1) == ("ebp", 8, 1) \
+           and mn(4) == "mov":
+            m4 = mem(4, 0)
+            if m4 and m4[0] == "eax" and m4[2] == 1 and isreg(4, 1, "cl"):
+                return ("CALLSET_BYTE_A", m4[1], None, 4)
         return None
     if n == 2 and mn(1) == "mov":
         m1 = mem(1, 1)
@@ -45,6 +53,8 @@ def classify(insns):
             if m0[2] == 1: return ("SET_BYTE_C", m0[1], imm(1, 1), 0)
             if m0[2] == 2: return ("SET_WORD_C", m0[1], imm(1, 1), 0)
             if m0[2] == 4: return ("SET_DWORD_C", m0[1], imm(1, 1), 0)
+    if n == 2 and mn(1) == "add" and isreg(1, 0, "eax") and imm(1, 1) is not None:
+        return ("ADDR", imm(1, 1), None, 0)
     if n == 3 and mn(1) == "mov" and mn(2) == "mov":
         m0 = mem(2, 0)
         if m0 and m0[0] == "eax":
@@ -63,20 +73,43 @@ def classify(insns):
             return ("NE_BYTE", m2[1], imm(4, 1), 0)
         if isreg(2, 0, "cx") and m2 and m2[0] == "eax" and m2[2] == 2:
             return ("NE_WORD", m2[1], imm(4, 1), 0)
+    # set const then call g: n=4
+    if n == 4 and mn(1) == "mov" and mn(2) == "mov" and mn(3) == "call":
+        m1 = mem(1, 0)
+        if m1 and m1[0] == "eax" and m1[2] == 4 and imm(1, 1) is not None \
+           and isreg(2, 0, "ecx") and mem(2, 1) == ("ebp", -4, 4):
+            return ("SETCALL_DWORD_C", m1[1], imm(1, 1), 0)
+    # set arg then call g: n=5
+    if n == 5 and mn(1) == "mov" and mn(2) == "mov" and mn(3) == "mov" and mn(4) == "call":
+        if isreg(1, 0, "ecx") and mem(1, 1) == ("ebp", 8, 4) \
+           and mem(2, 0) and mem(2, 0)[0] == "eax" and mem(2, 0)[2] == 4 and isreg(2, 1, "ecx") \
+           and isreg(3, 0, "ecx") and mem(3, 1) == ("ebp", -4, 4):
+            return ("SETCALL_DWORD_A", mem(2, 0)[1], None, 4)
+    # compare-set-call: n=9
+    if n == 9 and mn(1) == "mov" and mn(2) == "cmp" and mn(3) in ("je", "jne") \
+       and mn(4) == "mov" and mn(5) == "mov" and mn(6) == "mov" and mn(7) == "mov" and mn(8) == "call":
+        m1 = mem(1, 1); m4 = mem(4, 1); m6 = mem(6, 0)
+        if m1 and m1[0] == "eax" and m1[2] == 4 and isreg(1, 0, "ecx") \
+           and isreg(2, 0, "ecx") and mem(2, 1) == ("ebp", 8, 4) and mn(3) == "je" \
+           and isreg(4, 0, "edx") and mem(4, 1) == ("ebp", -4, 4) \
+           and isreg(5, 0, "eax") and mem(5, 1) == ("ebp", 8, 4) \
+           and m6 and m6[0] == "edx" and m6[2] == 4 and isreg(6, 1, "eax") \
+           and isreg(7, 0, "ecx") and mem(7, 1) == ("ebp", -4, 4):
+            return ("SETIFCALL_DWORD_A", m1[1], None, 4)
     return None
 
 TYPE = {
     "GET_DWORD": "int", "GET_WORD": "unsigned short", "GET_BYTE": "char",
     "SET_BYTE_C": "char", "SET_WORD_C": "unsigned short", "SET_DWORD_C": "int",
     "SET_BYTE_A": "char", "SET_WORD_A": "unsigned short", "SET_DWORD_A": "int",
-    "NE_BYTE": "unsigned char", "NE_WORD": "unsigned short",
+    "NE_BYTE": "unsigned char", "NE_WORD": "unsigned short", "ADDR": "char",
+    "SETCALL_DWORD_C": "int", "SETCALL_DWORD_A": "int", "SETIFCALL_DWORD_A": "int",
+    "CALLSET_BYTE_A": "char",
 }
 
 specs = []
 for f in funcs:
     ea, size = f["ea"], f["size"]
-    if ea in matched:
-        continue
     data, ro = orig_func(pe, ea, size)
     if kind(data) != "real":
         continue
@@ -95,7 +128,6 @@ for f in funcs:
     if c is None:
         continue
     k, off, immv, ret = c
-    # verify epilogue ret matches
     if ret == 0 and epi != b"\x8b\xe5\x5d\xc3":
         continue
     if ret == 4 and epi != b"\x8b\xe5\x5d\xc2\x04\x00":
@@ -111,7 +143,15 @@ for idx, s in enumerate(specs):
     T = TYPE[s["kind"]]
     k = s["kind"]
     off = s["off"]
-    pad = "" if off == 0 else "char p%d[%d];" % (idx, off)
+    pad = "" if off == 0 else "char p[%d];" % off
+    g = "void g(); " if k.startswith(("SETCALL", "SETIFCALL", "CALLSET")) else ""
+    if k == "ADDR":
+        lines.append("struct S%d { char* f(); };" % idx)
+        if off == 0:
+            lines.append("char* S%d::f() { return (char*)this; }" % idx)
+        else:
+            lines.append("char* S%d::f() { return (char*)this + %d; }" % (idx, off))
+        continue
     if k == "GET_DWORD": decl = "int f();"; body = "int S%d::f() { return v; }" % idx
     elif k == "GET_WORD": decl = "unsigned short f();"; body = "unsigned short S%d::f() { return v; }" % idx
     elif k == "GET_BYTE": decl = "char f();"; body = "char S%d::f() { return v; }" % idx
@@ -123,7 +163,11 @@ for idx, s in enumerate(specs):
     elif k == "SET_DWORD_A": decl = "void f(int a);"; body = "void S%d::f(int a) { v = a; }" % idx
     elif k == "NE_BYTE": decl = "bool f();"; body = "bool S%d::f() { return v != (unsigned char)0x%X; }" % (idx, s["imm"] & 0xFF)
     elif k == "NE_WORD": decl = "bool f();"; body = "bool S%d::f() { return v != (unsigned short)0x%X; }" % (idx, s["imm"] & 0xFFFF)
-    lines.append("struct S%d { %s %s v; %s };" % (idx, pad, T, decl))
+    elif k == "SETCALL_DWORD_C": decl = "void f();"; body = "void S%d::f() { v = (int)0x%X; g(); }" % (idx, s["imm"] & 0xFFFFFFFF)
+    elif k == "SETCALL_DWORD_A": decl = "void f(int a);"; body = "void S%d::f(int a) { v = a; g(); }" % idx
+    elif k == "SETIFCALL_DWORD_A": decl = "void f(int a);"; body = "void S%d::f(int a) { if (v != a) { v = a; g(); } }" % idx
+    elif k == "CALLSET_BYTE_A": decl = "void f(char a);"; body = "void S%d::f(char a) { g(); v = a; }" % idx
+    lines.append("struct S%d { %s%s v; %s%s };" % (idx, pad, T, g, decl))
     lines.append(body)
 open(r"src\accessors_auto.cpp", "w").write("// auto-generated accessors\n" + "\n".join(lines) + "\n")
 json.dump(specs, open(r"build\accessor_specs.json", "w"), indent=0)
