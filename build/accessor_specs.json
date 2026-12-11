@@ -1655,6 +1655,26 @@
 "retn": 0
 },
 {
+"kind": "IF_EQ2_SETBYTE",
+"o1": 170,
+"k": 3,
+"o2": 174,
+"o3": 171,
+"v": 4,
+"ea": 4346685,
+"retn": 4
+},
+{
+"kind": "IF_EQ2_SETBYTE",
+"o1": 170,
+"k": 2,
+"o2": 174,
+"o3": 171,
+"v": 4,
+"ea": 4346749,
+"retn": 4
+},
+{
 "kind": "FWD_CALL",
 "nparams": 1,
 "params": {
@@ -2082,6 +2102,13 @@
 "off": 1,
 "imm": null,
 "ret": 0
+},
+{
+"kind": "INT_CMP_SETNE",
+"o": 5,
+"k": 0,
+"ea": 4415888,
+"retn": 0
 },
 {
 "ea": 4415920,
@@ -3335,6 +3362,20 @@
 "ret": 0
 },
 {
+"kind": "INT_CMP_SETNE",
+"o": 0,
+"k": -1,
+"ea": 4571520,
+"retn": 0
+},
+{
+"kind": "INT_CMP_SETNE",
+"o": 13,
+"k": 0,
+"ea": 4571552,
+"retn": 0
+},
+{
 "ea": 4571888,
 "kind": "CALL_SEQ",
 "off": 1,
@@ -4133,6 +4174,13 @@
 "k": 4,
 "ret_this": false,
 "ea": 4694400,
+"retn": 0
+},
+{
+"kind": "INT_CMP_SETNE",
+"o": 2,
+"k": 255,
+"ea": 4694432,
 "retn": 0
 },
 {

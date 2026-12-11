@@ -1182,6 +1182,34 @@ def classify2(insns):
        and mem3(11, 0)[2] == 2 and isreg(11, 1, "cx"):
         o1, o2 = mem3(2, 1)[1], mem3(8, 1)[1]
         return {"kind": "COND_INC_WORD", "o1": o1, "o2": o2}
+    # if (v8 == K && w16 == a) z8 = V
+    if n == 14 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
+       and mn(2) == "mov" and isreg(2, 0, "cl") and mem3(2, 1) \
+       and mem3(2, 1)[0] == "eax" and mem3(2, 1)[2] == 1 and imm(2, 1) is None \
+       and mn(3) == "cmp" and isreg(3, 0, "ecx") and imm(3, 1) is not None \
+       and mn(4) == "jne" and imm(4, 0) is not None \
+       and mn(5) == "mov" and isreg(5, 0, "edx") and mem3(5, 1) == ("ebp", -4, 4) \
+       and mn(6) == "xor" and isreg(6, 0, "eax") and isreg(6, 1, "eax") \
+       and mn(7) == "mov" and isreg(7, 0, "ax") and mem3(7, 1) \
+       and mem3(7, 1)[0] == "edx" and mem3(7, 1)[2] == 2 \
+       and mn(8) == "mov" and isreg(8, 0, "ecx") and mem3(8, 1) == ("ebp", 8, 4) \
+       and mn(9) == "and" and isreg(9, 0, "ecx") and imm(9, 1) == 0xffff \
+       and mn(10) == "cmp" and isreg(10, 0, "eax") and isreg(10, 1, "ecx") \
+       and mn(11) == "jne" and imm(11, 0) is not None \
+       and mn(12) == "mov" and isreg(12, 0, "edx") and mem3(12, 1) == ("ebp", -4, 4) \
+       and mn(13) == "mov" and mem3(13, 0) and mem3(13, 0)[0] == "edx" \
+       and mem3(13, 0)[2] == 1 and imm(13, 1) is not None:
+        return {"kind": "IF_EQ2_SETBYTE", "o1": mem3(2, 1)[1], "k": imm(3, 1),
+                "o2": mem3(7, 1)[1], "o3": mem3(13, 0)[1], "v": imm(13, 1) & 0xff}
+    # return *(int*)(this+O) != K
+    if n == 5 and mn(0) == "mov" and isreg(0, 0, "eax") and mem3(0, 1) == ("ebp", -4, 4) \
+       and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
+       and mn(2) == "cmp" and mem3(2, 0) and mem3(2, 0)[0] == "eax" \
+       and mem3(2, 0)[2] == 4 and imm(2, 1) is not None \
+       and mn(3) == "setne" and isreg(3, 0, "cl") \
+       and mn(4) == "mov" and isreg(4, 0, "eax") and isreg(4, 1, "ecx"):
+        return {"kind": "INT_CMP_SETNE", "o": mem3(2, 0)[1], "k": imm(2, 1)}
     return None
 
 
@@ -1395,6 +1423,25 @@ for idx, s in enumerate(specs):
         fb = ("unsigned short w; " if o1 == lo else "unsigned char v; ")
         lines.append("struct S%d { %s%s%s%svoid f(unsigned char a); };" % (idx, p0, fa, pm, fb))
         lines.append("void S%d::f(unsigned char a) { if (v == a) w++; }" % idx)
+        continue
+    if k == "IF_EQ2_SETBYTE":
+        fields = sorted([(s["o1"], "unsigned char", "v", 1),
+                         (s["o2"], "unsigned short", "w", 2),
+                         (s["o3"], "unsigned char", "z", 1)])
+        decl = ""
+        cur = 0
+        for off, ty, nm, sz in fields:
+            if off > cur:
+                decl += "char g%d_%d[%d]; " % (idx, off, off - cur)
+            decl += "%s %s; " % (ty, nm)
+            cur = off + sz
+        lines.append("struct S%d { %svoid f(unsigned short a); };" % (idx, decl))
+        lines.append("void S%d::f(unsigned short a) { if (v == %d && w == a) z = %d; }" % (idx, s["k"], s["v"]))
+        continue
+    if k == "INT_CMP_SETNE":
+        p = ("char g%d[%d]; " % (idx, s["o"])) if s["o"] else ""
+        lines.append("struct S%d { %sint v; int f(); };" % (idx, p))
+        lines.append("int S%d::f() { return v != %d; }" % (idx, s["k"]))
         continue
     if k == "RET_CONST":
         np = s.get("retn", 0) // 4
