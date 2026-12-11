@@ -1,0 +1,130 @@
+import pefile, json, sys, os
+sys.path.insert(0, os.path.dirname(__file__))
+from match import orig_func, normalize
+from capstone import *
+
+pe = pefile.PE(r"orig\KM_TPR.exe")
+md = Cs(CS_ARCH_X86, CS_MODE_32); md.detail = True
+funcs = json.load(open(r"build\functions.json"))
+rep = json.load(open(r"build\match_report.json"))
+matched = {int(r["orig"], 16) for r in rep if r.get("status") == "MATCH"}
+
+def kind(d):
+    if len(d) == 5 and d[0:1] == b"\xe9": return "thunk5"
+    if len(d) == 6 and d[0:2] == b"\xff\x25": return "imp6"
+    if len(d) < 7: return "stub"
+    return "real"
+
+def classify(insns):
+    n = len(insns)
+    if n < 2:
+        return None
+    def mn(i): return insns[i].mnemonic
+    def isreg(i, k, name):
+        o = insns[i].operands[k]
+        return o.type == CS_OP_REG and insns[i].reg_name(o.reg) == name
+    def mem(i, k):
+        o = insns[i].operands[k]
+        if o.type != CS_OP_MEM: return None
+        return (insns[i].reg_name(o.mem.base), o.mem.disp, o.size)
+    def imm(i, k):
+        o = insns[i].operands[k]
+        return o.imm if o.type == CS_OP_IMM else None
+    if not (mn(0) == "mov" and isreg(0, 0, "eax") and mem(0, 1) == ("ebp", -4, 4)):
+        return None
+    if n == 2 and mn(1) == "mov":
+        m1 = mem(1, 1)
+        if isreg(1, 0, "eax") and m1 and m1[0] == "eax" and m1[2] == 4:
+            return ("GET_DWORD", m1[1], None, 0)
+        if isreg(1, 0, "ax") and m1 and m1[0] == "eax" and m1[2] == 2:
+            return ("GET_WORD", m1[1], None, 0)
+        if isreg(1, 0, "al") and m1 and m1[0] == "eax" and m1[2] == 1:
+            return ("GET_BYTE", m1[1], None, 0)
+        m0 = mem(1, 0)
+        if m0 and m0[0] == "eax" and imm(1, 1) is not None:
+            if m0[2] == 1: return ("SET_BYTE_C", m0[1], imm(1, 1), 0)
+            if m0[2] == 2: return ("SET_WORD_C", m0[1], imm(1, 1), 0)
+            if m0[2] == 4: return ("SET_DWORD_C", m0[1], imm(1, 1), 0)
+    if n == 3 and mn(1) == "mov" and mn(2) == "mov":
+        m0 = mem(2, 0)
+        if m0 and m0[0] == "eax":
+            if isreg(1, 0, "ecx") and mem(1, 1) == ("ebp", 8, 4) and m0[2] == 4 and isreg(2, 1, "ecx"):
+                return ("SET_DWORD_A", m0[1], None, 4)
+            if isreg(1, 0, "cl") and mem(1, 1) == ("ebp", 8, 1) and m0[2] == 1 and isreg(2, 1, "cl"):
+                return ("SET_BYTE_A", m0[1], None, 4)
+            if isreg(1, 0, "cx") and mem(1, 1) == ("ebp", 8, 2) and m0[2] == 2 and isreg(2, 1, "cx"):
+                return ("SET_WORD_A", m0[1], None, 4)
+    if n == 6 and mn(1) == "xor" and isreg(1, 0, "ecx") and isreg(1, 1, "ecx") \
+       and mn(2) == "mov" and mn(3) == "xor" and isreg(3, 0, "eax") and isreg(3, 1, "eax") \
+       and mn(4) == "cmp" and isreg(4, 0, "ecx") and imm(4, 1) is not None \
+       and mn(5) == "setne" and isreg(5, 0, "al"):
+        m2 = mem(2, 1)
+        if isreg(2, 0, "cl") and m2 and m2[0] == "eax" and m2[2] == 1:
+            return ("NE_BYTE", m2[1], imm(4, 1), 0)
+        if isreg(2, 0, "cx") and m2 and m2[0] == "eax" and m2[2] == 2:
+            return ("NE_WORD", m2[1], imm(4, 1), 0)
+    return None
+
+TYPE = {
+    "GET_DWORD": "int", "GET_WORD": "unsigned short", "GET_BYTE": "char",
+    "SET_BYTE_C": "char", "SET_WORD_C": "unsigned short", "SET_DWORD_C": "int",
+    "SET_BYTE_A": "char", "SET_WORD_A": "unsigned short", "SET_DWORD_A": "int",
+    "NE_BYTE": "unsigned char", "NE_WORD": "unsigned short",
+}
+
+specs = []
+for f in funcs:
+    ea, size = f["ea"], f["size"]
+    if ea in matched:
+        continue
+    data, ro = orig_func(pe, ea, size)
+    if kind(data) != "real":
+        continue
+    nn = normalize(data, ro, ea, size)
+    if not nn.startswith(b"\x55\x8b\xec\x51\x89\x4d\xfc"):
+        continue
+    i = nn.find(b"\x8b\xe5\x5d")
+    if i < 0:
+        continue
+    body = nn[7:i]
+    epi = nn[i:]
+    insns = list(md.disasm(body, 0))
+    if not insns or sum(len(x.bytes) for x in insns) != len(body):
+        continue
+    c = classify(insns)
+    if c is None:
+        continue
+    k, off, immv, ret = c
+    # verify epilogue ret matches
+    if ret == 0 and epi != b"\x8b\xe5\x5d\xc3":
+        continue
+    if ret == 4 and epi != b"\x8b\xe5\x5d\xc2\x04\x00":
+        continue
+    specs.append({"ea": ea, "kind": k, "off": off, "imm": immv, "ret": ret})
+
+print("recognized simple accessors:", len(specs))
+from collections import Counter
+print(Counter(s["kind"] for s in specs))
+
+lines = []
+for idx, s in enumerate(specs):
+    T = TYPE[s["kind"]]
+    k = s["kind"]
+    off = s["off"]
+    pad = "" if off == 0 else "char p%d[%d];" % (idx, off)
+    if k == "GET_DWORD": decl = "int f();"; body = "int S%d::f() { return v; }" % idx
+    elif k == "GET_WORD": decl = "unsigned short f();"; body = "unsigned short S%d::f() { return v; }" % idx
+    elif k == "GET_BYTE": decl = "char f();"; body = "char S%d::f() { return v; }" % idx
+    elif k == "SET_BYTE_C": decl = "void f();"; body = "void S%d::f() { v = (char)0x%X; }" % (idx, s["imm"] & 0xFF)
+    elif k == "SET_WORD_C": decl = "void f();"; body = "void S%d::f() { v = (unsigned short)0x%X; }" % (idx, s["imm"] & 0xFFFF)
+    elif k == "SET_DWORD_C": decl = "void f();"; body = "void S%d::f() { v = (int)0x%X; }" % (idx, s["imm"] & 0xFFFFFFFF)
+    elif k == "SET_BYTE_A": decl = "void f(char a);"; body = "void S%d::f(char a) { v = a; }" % idx
+    elif k == "SET_WORD_A": decl = "void f(unsigned short a);"; body = "void S%d::f(unsigned short a) { v = a; }" % idx
+    elif k == "SET_DWORD_A": decl = "void f(int a);"; body = "void S%d::f(int a) { v = a; }" % idx
+    elif k == "NE_BYTE": decl = "bool f();"; body = "bool S%d::f() { return v != (unsigned char)0x%X; }" % (idx, s["imm"] & 0xFF)
+    elif k == "NE_WORD": decl = "bool f();"; body = "bool S%d::f() { return v != (unsigned short)0x%X; }" % (idx, s["imm"] & 0xFFFF)
+    lines.append("struct S%d { %s %s v; %s };" % (idx, pad, T, decl))
+    lines.append(body)
+open(r"src\accessors_auto.cpp", "w").write("// auto-generated accessors\n" + "\n".join(lines) + "\n")
+json.dump(specs, open(r"build\accessor_specs.json", "w"), indent=0)
+print("wrote src/accessors_auto.cpp with", len(specs), "functions")

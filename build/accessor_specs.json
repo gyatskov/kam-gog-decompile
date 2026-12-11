@@ -1,0 +1,1066 @@
+[
+{
+"ea": 4222160,
+"kind": "GET_BYTE",
+"off": 128,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4222192,
+"kind": "GET_DWORD",
+"off": 55,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4222352,
+"kind": "SET_BYTE_A",
+"off": 38,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4222512,
+"kind": "GET_BYTE",
+"off": 129,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4228032,
+"kind": "GET_DWORD",
+"off": 8,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4252720,
+"kind": "GET_WORD",
+"off": 0,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4252864,
+"kind": "GET_DWORD",
+"off": 8,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4252896,
+"kind": "SET_BYTE_C",
+"off": 5,
+"imm": 255,
+"ret": 0
+},
+{
+"ea": 4252928,
+"kind": "SET_BYTE_A",
+"off": 15,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4253072,
+"kind": "GET_DWORD",
+"off": 84,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4253104,
+"kind": "GET_DWORD",
+"off": 67,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4253344,
+"kind": "SET_BYTE_A",
+"off": 37,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4253376,
+"kind": "SET_BYTE_C",
+"off": 19,
+"imm": 255,
+"ret": 0
+},
+{
+"ea": 4254128,
+"kind": "GET_BYTE",
+"off": 5,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4254352,
+"kind": "GET_WORD",
+"off": 52,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4254416,
+"kind": "NE_BYTE",
+"off": 1,
+"imm": 255,
+"ret": 0
+},
+{
+"ea": 4254464,
+"kind": "GET_BYTE",
+"off": 1,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4254496,
+"kind": "GET_BYTE",
+"off": 0,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4254848,
+"kind": "GET_BYTE",
+"off": 7,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4256704,
+"kind": "GET_WORD",
+"off": 1626,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4256736,
+"kind": "GET_WORD",
+"off": 7,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4256768,
+"kind": "GET_BYTE",
+"off": 54,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4267776,
+"kind": "SET_DWORD_A",
+"off": 24,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4267808,
+"kind": "SET_DWORD_A",
+"off": 28,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4268272,
+"kind": "NE_BYTE",
+"off": 6,
+"imm": 255,
+"ret": 0
+},
+{
+"ea": 4274448,
+"kind": "GET_WORD",
+"off": 9,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4284000,
+"kind": "GET_BYTE",
+"off": 15,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4294288,
+"kind": "SET_BYTE_A",
+"off": 5,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4299712,
+"kind": "SET_BYTE_A",
+"off": 16,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4299792,
+"kind": "GET_BYTE",
+"off": 16,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4299856,
+"kind": "GET_BYTE",
+"off": 55,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4303008,
+"kind": "NE_BYTE",
+"off": 1,
+"imm": 255,
+"ret": 0
+},
+{
+"ea": 4303056,
+"kind": "SET_BYTE_C",
+"off": 1,
+"imm": 255,
+"ret": 0
+},
+{
+"ea": 4303595,
+"kind": "SET_WORD_C",
+"off": 0,
+"imm": 0,
+"ret": 0
+},
+{
+"ea": 4315424,
+"kind": "GET_DWORD",
+"off": 144,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4315712,
+"kind": "SET_DWORD_C",
+"off": 51,
+"imm": 0,
+"ret": 0
+},
+{
+"ea": 4316000,
+"kind": "GET_WORD",
+"off": 47,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4316032,
+"kind": "GET_WORD",
+"off": 8,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4321088,
+"kind": "SET_BYTE_C",
+"off": 6,
+"imm": 255,
+"ret": 0
+},
+{
+"ea": 4352400,
+"kind": "SET_BYTE_C",
+"off": 1,
+"imm": 255,
+"ret": 0
+},
+{
+"ea": 4394544,
+"kind": "NE_BYTE",
+"off": 19,
+"imm": 255,
+"ret": 0
+},
+{
+"ea": 4394816,
+"kind": "GET_BYTE",
+"off": 56,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4394848,
+"kind": "GET_BYTE",
+"off": 57,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4394880,
+"kind": "SET_BYTE_C",
+"off": 39,
+"imm": 0,
+"ret": 0
+},
+{
+"ea": 4404320,
+"kind": "SET_WORD_C",
+"off": 240,
+"imm": 0,
+"ret": 0
+},
+{
+"ea": 4404352,
+"kind": "GET_DWORD",
+"off": 16,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4413920,
+"kind": "SET_BYTE_A",
+"off": 25,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4413952,
+"kind": "GET_DWORD",
+"off": 848,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4414784,
+"kind": "GET_DWORD",
+"off": 8,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4414816,
+"kind": "GET_WORD",
+"off": 872,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4414848,
+"kind": "GET_WORD",
+"off": 0,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4414880,
+"kind": "GET_WORD",
+"off": 4,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4414912,
+"kind": "GET_DWORD",
+"off": 64,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4414944,
+"kind": "GET_DWORD",
+"off": 68,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4414976,
+"kind": "GET_DWORD",
+"off": 72,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4415008,
+"kind": "GET_DWORD",
+"off": 56,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4415088,
+"kind": "GET_WORD",
+"off": 32,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4415120,
+"kind": "GET_WORD",
+"off": 71,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4415184,
+"kind": "GET_DWORD",
+"off": 14,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4415216,
+"kind": "GET_DWORD",
+"off": 18,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4415248,
+"kind": "GET_DWORD",
+"off": 22,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4415920,
+"kind": "GET_DWORD",
+"off": 904,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4416656,
+"kind": "GET_DWORD",
+"off": 0,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4416867,
+"kind": "SET_WORD_C",
+"off": 32,
+"imm": 0,
+"ret": 0
+},
+{
+"ea": 4417176,
+"kind": "SET_WORD_C",
+"off": 32,
+"imm": 65535,
+"ret": 0
+},
+{
+"ea": 4434496,
+"kind": "GET_DWORD",
+"off": 28,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4434528,
+"kind": "GET_BYTE",
+"off": 4,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4434608,
+"kind": "SET_WORD_A",
+"off": 26,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4437328,
+"kind": "GET_DWORD",
+"off": 46,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4437360,
+"kind": "GET_DWORD",
+"off": 50,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4437424,
+"kind": "GET_DWORD",
+"off": 80,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4438336,
+"kind": "SET_DWORD_C",
+"off": 5,
+"imm": 0,
+"ret": 0
+},
+{
+"ea": 4442992,
+"kind": "SET_DWORD_A",
+"off": 878,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4444336,
+"kind": "GET_DWORD",
+"off": 67,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4445408,
+"kind": "GET_DWORD",
+"off": 0,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4445618,
+"kind": "SET_BYTE_A",
+"off": 67,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4493072,
+"kind": "GET_DWORD",
+"off": 44,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4494704,
+"kind": "SET_WORD_A",
+"off": 104,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4494736,
+"kind": "SET_DWORD_C",
+"off": 882,
+"imm": 1,
+"ret": 0
+},
+{
+"ea": 4494768,
+"kind": "GET_DWORD",
+"off": 44,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4495504,
+"kind": "GET_WORD",
+"off": 6,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4495536,
+"kind": "SET_BYTE_A",
+"off": 4,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4511392,
+"kind": "GET_WORD",
+"off": 4,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4511424,
+"kind": "GET_WORD",
+"off": 8,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4511568,
+"kind": "GET_BYTE",
+"off": 0,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4511600,
+"kind": "GET_BYTE",
+"off": 26,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4511632,
+"kind": "GET_BYTE",
+"off": 27,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4511712,
+"kind": "GET_DWORD",
+"off": 62,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4511744,
+"kind": "GET_DWORD",
+"off": 66,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4515360,
+"kind": "SET_WORD_C",
+"off": 832,
+"imm": 0,
+"ret": 0
+},
+{
+"ea": 4522880,
+"kind": "SET_BYTE_C",
+"off": 14,
+"imm": 0,
+"ret": 0
+},
+{
+"ea": 4534496,
+"kind": "NE_WORD",
+"off": 24,
+"imm": 65535,
+"ret": 0
+},
+{
+"ea": 4534544,
+"kind": "SET_WORD_C",
+"off": 24,
+"imm": 65535,
+"ret": 0
+},
+{
+"ea": 4534576,
+"kind": "GET_DWORD",
+"off": 0,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4534608,
+"kind": "GET_WORD",
+"off": 24,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4534704,
+"kind": "GET_WORD",
+"off": 18,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4534736,
+"kind": "SET_WORD_A",
+"off": 24,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4541776,
+"kind": "SET_DWORD_C",
+"off": 84,
+"imm": 0,
+"ret": 0
+},
+{
+"ea": 4541808,
+"kind": "GET_DWORD",
+"off": 48,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4541840,
+"kind": "GET_DWORD",
+"off": 52,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4541872,
+"kind": "GET_BYTE",
+"off": 68,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4556720,
+"kind": "SET_BYTE_A",
+"off": 129,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4556745,
+"kind": "SET_BYTE_A",
+"off": 128,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4558050,
+"kind": "SET_DWORD_C",
+"off": 133,
+"imm": 1,
+"ret": 0
+},
+{
+"ea": 4570688,
+"kind": "SET_DWORD_C",
+"off": 13,
+"imm": 0,
+"ret": 0
+},
+{
+"ea": 4571264,
+"kind": "SET_DWORD_C",
+"off": 104,
+"imm": 1,
+"ret": 0
+},
+{
+"ea": 4572992,
+"kind": "SET_DWORD_C",
+"off": 890,
+"imm": 1,
+"ret": 0
+},
+{
+"ea": 4660832,
+"kind": "GET_DWORD",
+"off": 904,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4660864,
+"kind": "GET_DWORD",
+"off": 1266,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4660896,
+"kind": "SET_DWORD_C",
+"off": 1266,
+"imm": 0,
+"ret": 0
+},
+{
+"ea": 4660928,
+"kind": "SET_WORD_A",
+"off": 2,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4661232,
+"kind": "GET_DWORD",
+"off": 52,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4661264,
+"kind": "GET_WORD",
+"off": 71,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4662400,
+"kind": "SET_BYTE_C",
+"off": 81,
+"imm": 1,
+"ret": 0
+},
+{
+"ea": 4662704,
+"kind": "GET_BYTE",
+"off": 40,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4662784,
+"kind": "GET_DWORD",
+"off": 1206,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4662816,
+"kind": "GET_WORD",
+"off": 16,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4662848,
+"kind": "GET_WORD",
+"off": 18,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4663184,
+"kind": "SET_DWORD_A",
+"off": 47,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4664752,
+"kind": "GET_WORD",
+"off": 69,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4691840,
+"kind": "SET_DWORD_A",
+"off": 32,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4692656,
+"kind": "SET_DWORD_A",
+"off": 51,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4694368,
+"kind": "SET_DWORD_C",
+"off": 2,
+"imm": 255,
+"ret": 0
+},
+{
+"ea": 4698464,
+"kind": "SET_DWORD_A",
+"off": 65,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4698544,
+"kind": "SET_DWORD_A",
+"off": 2,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4708093,
+"kind": "SET_WORD_A",
+"off": 34,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4708117,
+"kind": "SET_DWORD_C",
+"off": 2,
+"imm": 7,
+"ret": 0
+},
+{
+"ea": 4709824,
+"kind": "SET_BYTE_A",
+"off": 0,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4729568,
+"kind": "SET_WORD_C",
+"off": 0,
+"imm": 65535,
+"ret": 0
+},
+{
+"ea": 4729632,
+"kind": "SET_WORD_C",
+"off": 0,
+"imm": 65535,
+"ret": 0
+},
+{
+"ea": 4729712,
+"kind": "NE_WORD",
+"off": 0,
+"imm": 65535,
+"ret": 0
+},
+{
+"ea": 4729760,
+"kind": "NE_WORD",
+"off": 0,
+"imm": 65535,
+"ret": 0
+},
+{
+"ea": 4729808,
+"kind": "GET_WORD",
+"off": 6,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4729840,
+"kind": "GET_WORD",
+"off": 0,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4729904,
+"kind": "GET_BYTE",
+"off": 4,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4730387,
+"kind": "GET_BYTE",
+"off": 8,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4731920,
+"kind": "GET_WORD",
+"off": 63,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4732400,
+"kind": "SET_WORD_C",
+"off": 32,
+"imm": 0,
+"ret": 0
+},
+{
+"ea": 4735344,
+"kind": "NE_BYTE",
+"off": 16,
+"imm": 255,
+"ret": 0
+},
+{
+"ea": 4735392,
+"kind": "SET_BYTE_C",
+"off": 16,
+"imm": 255,
+"ret": 0
+},
+{
+"ea": 4749504,
+"kind": "GET_DWORD",
+"off": 84,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4749648,
+"kind": "GET_BYTE",
+"off": 891,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4749680,
+"kind": "GET_DWORD",
+"off": 892,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4750016,
+"kind": "SET_DWORD_A",
+"off": 158,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4751488,
+"kind": "GET_DWORD",
+"off": 1178,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4764688,
+"kind": "SET_DWORD_A",
+"off": 1012,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4782373,
+"kind": "SET_WORD_A",
+"off": 872,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4790240,
+"kind": "SET_DWORD_A",
+"off": 80,
+"imm": null,
+"ret": 4
+},
+{
+"ea": 4790300,
+"kind": "SET_DWORD_C",
+"off": 84,
+"imm": 1,
+"ret": 0
+},
+{
+"ea": 4814943,
+"kind": "GET_DWORD",
+"off": 12,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4814960,
+"kind": "GET_DWORD",
+"off": 8,
+"imm": null,
+"ret": 0
+},
+{
+"ea": 4815363,
+"kind": "SET_DWORD_C",
+"off": 22,
+"imm": 0,
+"ret": 0
+}
+]
