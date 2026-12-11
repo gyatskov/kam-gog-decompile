@@ -14,11 +14,11 @@ Compiler flags: `/Od /Gd /Zp1 /MT` (static `/MT` CRT), no RTTI (`/GR-`)
 PP toolchain installed at C:\tools\vc6_9044 (from nolffan/toolchains msvc-6.00-9044).
 Build/match with: check.bat <src.cpp> <out.obj> <ann.json>  (uses vc6pp_env.bat)
 
-Progress: **870 / 2306 game functions** matched byte-exact (see build/match_report.json).
+Progress: **874 / 2306 game functions** matched byte-exact (see build/match_report.json).
 
 Of the 4387 total identified functions:
-  - 870 matched byte-exact
-  - 1436 game functions still to match
+  - 874 matched byte-exact
+  - 1432 game functions still to match
   - 132 CRT (byte-identical to libcmt, library code)
   - 1742 jmp-thunks + 191 import-jumps + 16 tiny stubs (linker artifacts, not hand-matchable)
 
@@ -31,5 +31,10 @@ Bulk accessor sweep: tools/_accessor_gen.py auto-generates matching C++ for simp
   thiscall getters/setters/const-setters/compare-setcc, indexed array/pointer/2D accessors,
   bitfield extract/assign, multi-field constant inits, arg->field setters, and
   call/forwarder wrappers (src/accessors_auto.cpp, built by tools/_accessor_map.py).
+
+Manual hints: named functions from manual-hints.txt hand-reconstructed in
+  src/manual_hints.cpp (EA-tagged symbols S<ea>/f<ea>), mapped by tools/_manual_map.py
+  and matched via tools/match.py. Targets the small/medium real functions the bulk
+  sweep can't template (callbacks, Win32 wrappers, game-logic one-offs).
 
 Note: Hex-Rays return types are unreliable; many "return this" funcs are void.
