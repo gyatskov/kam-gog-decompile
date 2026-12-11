@@ -4734,6 +4734,12 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x488373",
+  "sym": "?f@S488373@@QAEXH@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x48989a",
   "sym": "?m16@E@@QAEXHHHH@Z",
   "match": 100.0,

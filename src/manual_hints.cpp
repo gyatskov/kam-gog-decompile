@@ -158,6 +158,11 @@ static int gOff460715;
 struct S460715 { char g0[0x380]; int f380; void m(int, int); void n(); int f(); };
 int S460715::f() { gObj460715->g(&gOff460715); m(gObj460715->h(), gObj460715->k()); n(); gObj460715->p(); if (f380 == 0) gObj460715->q(&gOff460715); return f380; }
 
+struct VObj488373 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15(); virtual void a16(); virtual void a17(); virtual void a18(); virtual void a19(); virtual void a20(); virtual void a21(); virtual void a22(); virtual void a23(); virtual void a24(); virtual void a25(); virtual void a26(); virtual void a27(); virtual void a28(); virtual void a29(); virtual void a30(); virtual void a31(); virtual void a32(); virtual void a33(); virtual void a34(); virtual void a35(); virtual int target(int); };
+static VObj488373* gObj488373;
+struct S488373 { char g0[0x3f0]; int f3f0; void g(int); void f(int arg); };
+void S488373::f(int arg) { g(0); f3f0 = 3; g(0); if (gObj488373->target(arg)) { g(0); f3f0 = 4; g(0); } }
+
 
 
 
