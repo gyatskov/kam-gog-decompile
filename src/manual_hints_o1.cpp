@@ -33,3 +33,16 @@ static int gArg49E, gRes49E; static int (__stdcall *gFnA49E)(int*);
 void f49EF2D() { gRes49E = gFnA49E(&gArg49E); }
 static int gVal49E; static void (__stdcall *gFnB49E)(int);
 void f49EF3E() { gFnB49E(gVal49E); }
+int f499385(int a) { if (a < 0) a = -a; return a; }
+void fn2a(int, int);
+void f49939B(int a) { fn2a(a, 1); }
+static int g4997;
+int f4997EE(int a) { int old = g4997; g4997 = a; return old; }
+static int g49A3;
+void f49A3DD(int a) { fn2a(a, g49A3); }
+void f49AFE3() { fn2a(0x10000, 0x30000); }
+static int gA0F1, gA0F2;
+int f4A0FC3() { return gA0F1 ? gA0F2 : 0; }
+void f49F485(int a1, int a2) { fn2a(a1, a2 & 0xfff7ffff); }
+struct S49AD { char pad[0x14]; int f14; char pad2[0x38]; volatile int f50; };
+void f49ADEE(S49AD* a) { a->f50 = 0; a->f14 = 1; }

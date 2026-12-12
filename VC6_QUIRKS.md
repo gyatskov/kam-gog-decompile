@@ -159,6 +159,12 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   `int f(){ return fn()+0xc; }` → `call; add eax,0xc; ret`; `void f(){ fn(0xd); }` → `push 0xd; call; pop ecx; ret`;
   global fn-ptr stores `gRes=gFn(&gArg);` / `gFn(gVal);`. ~24 of these matched (0x49Cxxx/0x49Exxx/0x49Fxxx/0x4A0xxx).
   A 5-byte `push 0` (`68 00000000`) in these is `push offset global` (a pointer arg), not literal 0.
+- `/O1` zeroes a memory field with `and dword [reg+off],0` (4B); if the target has `mov dword [reg+off],0`
+  (7B), declare that field **`volatile`** to force the `mov` (matched `f49ADEE`).
+- `/O1` tail-calls a pure forwarder `void f(int a){ fn(a); }` → `jmp fn`. If the target instead has
+  `push [esp+4]; call fn; pop ecx; ret`, it is NOT a tail call — still unresolved (`f499390`).
+- Branchless masks: `return g1 ? g2 : 0;` → `mov eax,[g1]; neg eax; sbb eax,eax; and eax,[g2]` (`f4A0FC3`).
+  `abs`: `if(a<0)a=-a; return a;` → `mov eax,[esp+4]; test; jge; neg eax; ret` (`f499385`).
 - These live in **`src/manual_hints_o1.cpp`**, built with `/O1` (separate from the `/Od`
   `manual_hints.cpp`). Map/match the same way (`_manual_map.py` + `match.py`).
 - `/O1` emits each function as its own COMDAT section; `match.py obj_func` was fixed to compute
@@ -172,7 +178,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1034 matched)
+## Status of hard functions (as of 1042 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|
