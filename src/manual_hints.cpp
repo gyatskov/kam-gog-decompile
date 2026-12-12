@@ -776,3 +776,39 @@ void S46E138::f()
         }
     }
 }
+
+struct Obj449 { char d[8]; Obj449(void*); };
+static int gArg449;
+struct Glob449 { int m3(int); };
+static Glob449* gObj449;
+struct S449E40 {
+    G16 guid;
+    char pad10[4];
+    int field14;
+    int field18;
+    int field1c;
+    int field20;
+    char pad24[4];
+    int field28;
+    char pad2c[0x20];
+    Obj449* field4c;
+    Obj449* field50;
+    Obj449* field54;
+    void init();
+    int m1();
+    int m2();
+    void f(int a1);
+};
+void S449E40::f(int a1)
+{
+    init();
+    *(G16*)this = *(G16*)a1;
+    field1c = m1();
+    field14 = field1c;
+    field20 = m2();
+    field18 = field20;
+    field4c = new Obj449(&gArg449);
+    field50 = new Obj449(&gArg449);
+    field54 = new Obj449(&gArg449);
+    field28 = gObj449->m3(5);
+}

@@ -58,6 +58,11 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   separate ctor-body call — not reproducible with a plain `new T(args)` / implicit ctor / base-ctor
   model. (DirectInputCreate 0x48B9B0.) Also note a `push 0` that is 5-byte `68 00000000` is a
   relocatable global (e.g. a REFIID), not literal 0.
+- **Standard `new T(arg)` IS reproducible** when it emits a single ctor call (no inline member
+  ctors): `field = new T(&g);` → `push size; call new; state N; test; je null; push &g; ecx=p;
+  call ctor; result=p; ...; state -1`. Sequential news use EH states 0,1,2 with -1 between.
+  A `push 0` ctor arg that is `68 00000000` is a global pointer arg, not literal 0.
+  (LoadAssets 0x449E40 — matched, 3 news.)
 - `__try/__except` and `__try/__finally` add callee-saved regs (`push ebx/esi/edi`),
   `add esp,-N`, and a handler block — they do NOT produce the minimal constructor frame.
 - The SEH handler offset and funcinfo are reloc-normalized, so any handler matches.
@@ -228,7 +233,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1053 matched)
+## Status of hard functions (as of 1054 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|
@@ -247,6 +252,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
 | LoadVideo | 0x486A50 | 196 | unmatched | SEH + chkstk + local obj (§2) |
 | DirectInputCreate | 0x48B9B0 | 295 | ~85% | `new` emits inline member ctors + separate ctor call; our `new T(args)` emits a single ctor call (§2) |
 | ConnectFsgs | 0x4880A0 | 448 | ~98% near-miss | nested cdecl cleanup merge, other front-end (§4) |
+| LoadAssets | 0x449E40 | 372 | **matched** | 3x `new Obj(&g)` single-ctor-call + SEH states 0/1/2 (§2) |
 | CleanupFileHandle | 0x48B6F5 | 102 | **matched** | bool normalize via `(g() > 0) != 0` (§6) |
 | (SEH ctor pair) | 0x472400/0x472C50 | 96 | unmatched | decreasing state 1→0, field0=0 before base/member ctor (§2) |
 | (vtable obj-as-arg pair) | 0x49687C/0x49698A | 133 | unmatched | `call [vt+0x68]` with object pushed as arg, ecx clobbered (§3) |

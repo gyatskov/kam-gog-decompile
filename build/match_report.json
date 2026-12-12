@@ -3180,6 +3180,12 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x449e40",
+  "sym": "?f@S449E40@@QAEXH@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x44a0c0",
   "sym": "?f@S361@@QAEXHH@Z",
   "match": 100.0,
