@@ -6012,8 +6012,26 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x495ebc",
+  "sym": "?f@S495EBC@@QAEHHHHHH@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x495fb8",
   "sym": "?f@S634@@QAEXXZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x495fd2",
+  "sym": "?f@S495FD2@@QAEHHHHH@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x4961dc",
+  "sym": "?f@S4961DC@@QAEHXZ",
   "match": 100.0,
   "status": "MATCH"
  },

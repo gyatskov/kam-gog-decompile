@@ -484,13 +484,36 @@ void S451868::f()
 }
 
 struct G495 { int a; };
+struct G16 { int a[4]; };
 static G495 gGuid495BC0 = { 0 };
 static void* gVt495BC0[4];
 
 struct IDP {
     virtual long __stdcall Initialize(const G495* guid, void* p) = 0;
-    virtual long __stdcall m1(void* p) = 0;
+    virtual long __stdcall v1() = 0;
     virtual long __stdcall Release() = 0;
+    virtual long __stdcall v3() = 0;
+    virtual long __stdcall v4() = 0;
+    virtual long __stdcall v5() = 0;
+    virtual long __stdcall CreatePlayer(void* id, void* name, int a2, int a3, int a4, int flag) = 0;
+    virtual long __stdcall v7() = 0;
+    virtual long __stdcall v8() = 0;
+    virtual long __stdcall v9() = 0;
+    virtual long __stdcall v10() = 0;
+    virtual long __stdcall v11() = 0;
+    virtual long __stdcall v12() = 0;
+    virtual long __stdcall v13() = 0;
+    virtual long __stdcall v14() = 0;
+    virtual long __stdcall v15() = 0;
+    virtual long __stdcall v16() = 0;
+    virtual long __stdcall v17() = 0;
+    virtual long __stdcall v18() = 0;
+    virtual long __stdcall v19() = 0;
+    virtual long __stdcall v20() = 0;
+    virtual long __stdcall v21() = 0;
+    virtual long __stdcall GetName(void* id, void* out) = 0;
+    virtual long __stdcall v23() = 0;
+    virtual long __stdcall Open(void* desc, int flags) = 0;
 };
 
 extern "C" long __stdcall dpCreate495BC0(const G495* guid, IDP** pp, void* unk);
@@ -546,6 +569,8 @@ extern "C" void __cdecl free495(void*);
 extern "C" unsigned __cdecl strlen495(const char*);
 extern "C" void* __cdecl malloc495(unsigned);
 extern "C" void __cdecl strcpy495(void*, const char*);
+extern "C" void* __cdecl memset495(void*, int, unsigned);
+extern "C" char* __cdecl strdup495(const char*);
 
 void S495DD8::f(const char* s)
 {
@@ -560,4 +585,118 @@ void S495DD8::f(const char* s)
             field30 = 1;
         }
     }
+}
+
+struct DPNAME495 { unsigned size; unsigned flags; char* shortName; char* longName; };
+
+struct S495EBC {
+    void* field0;
+    IDP* field4;
+    void* field8;
+    char gc[0x20];
+    int f2c;
+    char g30[8];
+    long hr;
+    long f3c;
+    int f(int a1, int a2, int a3, int a4, int a5);
+};
+
+int S495EBC::f(int a1, int a2, int a3, int a4, int a5)
+{
+    DPNAME495 name;
+    memset495(&name, 0, 0x10);
+    name.size = 0x10;
+    name.shortName = (char*)a1;
+    if (a5 != 0) {
+        hr = field4->CreatePlayer((char*)this + 0xc, &name, a2, a3, a4, 0x100);
+    } else {
+        hr = field4->CreatePlayer((char*)this + 0xc, &name, a2, a3, a4, 0);
+    }
+    if (hr != 0) {
+        ((S495D74*)this)->m();
+        return 0;
+    }
+    return 1;
+}
+
+struct S4961DC {
+    void* field0;
+    IDP* field4;
+    char* field8;
+    char g0c[0x2c];
+    long hr;
+    long f3c;
+    int f();
+};
+
+int S4961DC::f()
+{
+    char* p = 0;
+    if (field8 != 0) {
+        free495(field8);
+        field8 = 0;
+    }
+    hr = field4->GetName(0, &p);
+    if (hr == 0x8877001e) {
+        field8 = strdup495(p);
+        if (field8 == 0)
+            return 0;
+        hr = field4->GetName(field8, &p);
+        if (hr != 0) {
+            ((S495D74*)this)->m();
+            return 0;
+        }
+    }
+    return 1;
+}
+
+struct DPSESSION495 {
+    unsigned dwSize;
+    unsigned dwFlags;
+    char guidInstance[0x10];
+    char guidApplication[0x10];
+    unsigned maxPlayers;
+    unsigned curPlayers;
+    char* sessionName;
+    char* password;
+    unsigned retryAce;
+    unsigned user1;
+    unsigned user2;
+    unsigned user3;
+    unsigned user4;
+    unsigned pad;
+};
+
+struct S495FD2 {
+    void* field0;
+    IDP* field4;
+    void* field8;
+    char gc[0x20];
+    int f2c;
+    char g30[8];
+    long hr;
+    long f3c;
+    int f(int a1, int a2, int a3, int a4);
+};
+
+int S495FD2::f(int a1, int a2, int a3, int a4)
+{
+    DPSESSION495 desc;
+    memset495(&desc, 0, 0x50);
+    desc.dwSize = 0x50;
+    desc.dwFlags = 0x444;
+    desc.maxPlayers = a3;
+    desc.sessionName = (char*)a1;
+    desc.password = (char*)a4;
+    if (field0 != 0) {
+        *(G16*)desc.guidApplication = *(G16*)field0;
+    }
+    hr = field4->Open(&desc, 2);
+    if (hr != 0) {
+        ((S495D74*)this)->m();
+        return 0;
+    }
+    ((S4961DC*)this)->f();
+    f2c = 1;
+    return ((S495EBC*)this)->f(a2, 0, 0, 0, 1);
 }
