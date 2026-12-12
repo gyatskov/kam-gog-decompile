@@ -482,3 +482,82 @@ void S451868::f()
         }
     }
 }
+
+struct G495 { int a; };
+static G495 gGuid495BC0 = { 0 };
+static void* gVt495BC0[4];
+
+struct IDP {
+    virtual long __stdcall Initialize(const G495* guid, void* p) = 0;
+    virtual long __stdcall m1(void* p) = 0;
+    virtual long __stdcall Release() = 0;
+};
+
+extern "C" long __stdcall dpCreate495BC0(const G495* guid, IDP** pp, void* unk);
+
+struct Rec495 { int id; char msg[0x12c]; };
+static Rec495 g495Table[51];
+
+struct S495DD8 { char g0[0x30]; int field30; void* field34; void f(const char* s); };
+struct S495CFE { void m(); };
+struct S495D74 { char g0[0x34]; void* field34; long field38; long field3c; void m(); };
+
+struct S495BC0 {
+    void* vt;
+    char guid[0x10];
+    char g14[0x24];
+    long hr;
+    long f3c;
+    char g40[4];
+    void f(const G495*);
+};
+
+void S495BC0::f(const G495* lpGuid)
+{
+    IDP* p = 0;
+    ((S495CFE*)this)->m();
+    vt = &gVt495BC0;
+    hr = dpCreate495BC0(lpGuid, &p, 0);
+    if (hr == 0) {
+        hr = p->Initialize(&gGuid495BC0, (char*)this + 4);
+        if (hr != 0)
+            ((S495D74*)this)->m();
+        p->Release();
+    } else {
+        ((S495D74*)this)->m();
+    }
+}
+
+void S495D74::m()
+{
+    field3c = field38;
+    Rec495* r = g495Table;
+    while (r->msg[0] != '@') {
+        if (field3c == r->id) {
+            ((S495DD8*)this)->f(r->msg);
+            return;
+        }
+        r++;
+    }
+    ((S495DD8*)this)->f("DPlay-Error: Unknown Error.");
+}
+
+extern "C" void __cdecl free495(void*);
+extern "C" unsigned __cdecl strlen495(const char*);
+extern "C" void* __cdecl malloc495(unsigned);
+extern "C" void __cdecl strcpy495(void*, const char*);
+
+void S495DD8::f(const char* s)
+{
+    if (field34 != 0) {
+        free495(field34);
+        field34 = 0;
+    }
+    if (strlen495(s) > 0) {
+        field34 = malloc495(strlen495(s) + 1);
+        if (field34 != 0) {
+            strcpy495(field34, s);
+            field30 = 1;
+        }
+    }
+}

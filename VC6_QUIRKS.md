@@ -66,6 +66,11 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   a class whose target method is the (off/4)-th virtual. Pad with dummy virtuals before it.
   (ConnectToGameNet 0x488373 = 37th virtual at vtable+0x90; HandleGameSessionInput 0x485AF2
   uses vtable+8.) Chained `g->k()->m()` works when `k()` returns a pointer.
+- **COM-style `virtual __stdcall`** pushes `this` as an explicit first stack arg (unlike
+  `virtual` thiscall where it rides in ecx). `p->Initialize(&g, out)` emits
+  `push out; push &g; <load vtbl to edx>; push p; call [edx]`. The same object's helper
+  methods can be recast (`((SHELPER*)this)->m()`) so one class per EA stays matchable.
+  (CreateDirectPlayInterface 0x495BC0 + 0x495D74 + 0x495DD8 — all matched.)
 - **Global arrays indexed by a global byte**: `mov cl,[gIdx]; shl ecx,5; mov dx,[ecx+base]`
   = `gArr[gIdx].field` with `sizeof(entry)=32`. (LoadMissionMap.)
 
@@ -84,8 +89,15 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   Target may place the counter at the TOP slot (declared-first position). Try function-scope
   declaration, but see the array-before-scalar quirk above.
 - **Unused reserved temp**: some targets reserve an extra dword (a dead temp) that shifts the
-  frame. CleanupSamples (0x451868) matches with a dead `int dummy;` local (this=-0xc, i=-6);
-  ResetChannelVolumes (0x486464) has the same extra slot but still unmatched (slot order swaps).
+  frame. CleanupSamples (0x451868) matches with a dead `int dummy;` local (this=-0xc, i=-6).
+- **Front-end slot-order group (blocked)**: 13 targets have `this` in the *middle* of the frame
+  with a temp/byte local *below* it — e.g. ResetChannelVolumes 0x486464: c=-0xc, this=-8, i=-4.
+  Our C1XX 12.00.8964 always puts `this` in the lowest slot (this=-0xc, locals above), across
+  every declaration order / storage class / call convention / optimization-flag combo tested.
+  Same pattern at 0x406EF9 (switch-selector temp @-0xc), 0x410A4B, 0x41DF33 (byte temp @-0xc),
+  0x421880, 0x43D618, 0x4466D0, 0x488604, 0x492614, 0x495631 (fild temp @-0xc), 0x497D06.
+  Likely a different C1XX build; **C:\tools\vc6 is NOT usable** (it is a clang-cl shim with a
+  cl.exe wrapper, not a real VC6). Treat as `<other-front-end>` and skip.
 - **Nested blocks** move a local object's dtor to block end (adds code) — usually wrong.
 
 ## 5. Branch / control-flow codegen
@@ -186,14 +198,15 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1045 matched)
+## Status of hard functions (as of 1048 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|
 | SaveTheGame | 0x458113 | 393 | 98.5% near-miss | loop-var slot (array-before-scalar, §4) |
 | LoadSetupCfg | 0x485B5F | 1009 | 18% | object/buf frame off by dword (§4) |
-| ResetChannelVolumes | 0x486464 | 86 | unmatched | unused reserved temp (§4) |
+| ResetChannelVolumes | 0x486464 | 86 | blocked | front-end slot-order group, this=-8 (§4) |
 | CleanupSamples | 0x451868 | 164 | **matched** | dead `int dummy;` + trailing `continue;` (§4/§5) |
+| CreateDirectPlayInterface | 0x495BC0 | 137 | **matched** | COM-style virtual `__stdcall` (§3); helpers 0x495D74/0x495DD8 matched too |
 | CloseSpeechFileHandles | 0x4529FD | 290 | 88% | frame placement (§4) |
 | RecalculateTerrainCellShading | 0x4123C8 | 276 | 5% | esi register allocation |
 | LoadStructuredData | 0x49377E | 342 | unmatched | new-in-loop frame (§2) |

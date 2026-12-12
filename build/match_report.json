@@ -5988,8 +5988,26 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x495bc0",
+  "sym": "?f@S495BC0@@QAEXPBUG495@@@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x495cfe",
   "sym": "?f@S633@@QAEXXZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x495d74",
+  "sym": "?m@S495D74@@QAEXXZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x495dd8",
+  "sym": "?f@S495DD8@@QAEXPBD@Z",
   "match": 100.0,
   "status": "MATCH"
  },
