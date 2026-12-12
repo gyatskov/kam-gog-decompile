@@ -101,6 +101,11 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   LoadSetupCfg (0x485B5F) frame is off by one dword — object/buf allocation quirk, unmatched.
 - **Buffer size often does NOT change `sub esp`** (VC6 rounds/allocates it fixed); the object
   size is the real lever. Don't waste iterations tuning the char buffer size.
+- **Large locals (>1 page) emit `mov eax,N; call __chkstk`** instead of `sub esp,N`. N is the
+  TOTAL local bytes: deduce each member's size from the offsets (e.g. LoadVideo 0x486A50:
+  chkstk 0x2d38 = buf[0x2848] + object[0x4f0], object at -0x2d44, buf at -0x2854). A mid-function
+  scoped object whose block ends before the trailing calls reproduces the dtor placement. Large
+  aggregate + SEH functions ARE matchable this way (not all aggregate cases are front-end-blocked).
 - **Loop-var placement**: a `for`-init var vs a function-scope var land in different slots.
   Target may place the counter at the TOP slot (declared-first position). Try function-scope
   declaration, but see the array-before-scalar quirk above.
@@ -239,7 +244,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1055 matched)
+## Status of hard functions (as of 1056 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|
@@ -255,7 +260,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
 | RecalculateTerrainShading | 0x4124DC | 271 | 92% near-miss | nested-counter slot order, other front-end (§4) |
 | LoadStructuredData | 0x49377E | 342 | blocked | aggregate-slot order (buf bottom / i top), other front-end (§4); new-in-loop itself is fine |
 | InitializeMapFromFile | 0x4074D0 | 304 | **matched** | nothrow inference: scoped-object helper must be C++, not extern "C" (§2) |
-| LoadVideo | 0x486A50 | 196 | unmatched | SEH + chkstk + local obj (§2) |
+| LoadVideo | 0x486A50 | 196 | **matched** | chkstk = buf+obj sizes; scoped obj + C++ helper (§2/§4) |
 | DirectInputCreate | 0x48B9B0 | 295 | ~85% | `new` emits inline member ctors + separate ctor call; our `new T(args)` emits a single ctor call (§2) |
 | ConnectFsgs | 0x4880A0 | 448 | ~98% near-miss | nested cdecl cleanup merge, other front-end (§4) |
 | LoadAssets | 0x449E40 | 372 | **matched** | 3x `new Obj(&g)` single-ctor-call + SEH states 0/1/2 (§2) |

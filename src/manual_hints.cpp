@@ -841,3 +841,29 @@ void f4074D0(int a1)
     }
     someFunc407b();
 }
+
+extern "C" __declspec(dllimport) int __cdecl sprintf486(char*, const char*, int);
+static char gFmt486[] = "%s";
+static int gVal486;
+struct Glob486 { void methodA(); };
+static Glob486* gObj486;
+extern "C" void __cdecl someFunc486();
+extern "C" void __cdecl someFunc486b();
+struct VideoObj486 { char d[0x4f0]; VideoObj486(void*, int, int, int); ~VideoObj486(); int method2(); void method3(int); };
+int f486A50(int a1)
+{
+    char buf[0x2848];
+    sprintf486(buf, gFmt486, a1);
+    gObj486->methodA();
+    someFunc486();
+    Sleep(100);
+    {
+        VideoObj486 obj(buf, 0, 0x50, 1);
+        if (obj.method2() != 0) {
+            obj.method3(gVal486);
+        }
+    }
+    someFunc486b();
+    Sleep(100);
+    return 1;
+}

@@ -5088,6 +5088,12 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x486a50",
+  "sym": "?f486A50@@YAHH@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x4878c0",
   "sym": "?f@S553@@QAEHXZ",
   "match": 100.0,
