@@ -187,6 +187,18 @@ extern "C" void g45871D();
 struct S45871D { int f(int arg); };
 int S45871D::f(int arg) { g45871D(); fn145871D(arg); gA45871D->h(); gA45871D->k(gArr145871D[gB45871D].w, gArr245871D[gB45871D].w); gA45871D->m(); gA45871D->n(); gA45871D->p(); if (gC45871D != 0) gC45871D->q(); return 1; }
 
+struct G40E { void m(); };
+static G40E gObj40E;
+void f40ECCF() { gObj40E.m(); }
+void f4223DF() { gObj40E.m(); }
+void f485787() { gObj40E.m(); }
+static G40E* gPtr413;
+void f4139C0() { gPtr413->m(); }
+void f43D3FF() { gPtr413->m(); }
+extern "C" __declspec(dllimport) void __cdecl imp48B(int);
+void f48BBCD(int a) { imp48B(a); }
+void f48BBDF(int a) { imp48B(a); }
+
 
 
 
