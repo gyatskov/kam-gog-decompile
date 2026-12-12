@@ -263,6 +263,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
 | LoadVideo | 0x486A50 | 196 | **matched** | chkstk = buf+obj sizes; scoped obj + C++ helper (§2/§4) |
 | DirectInputCreate | 0x48B9B0 | 295 | ~85% | `new` emits inline member ctors + separate ctor call; our `new T(args)` emits a single ctor call (§2) |
 | ConnectFsgs | 0x4880A0 | 448 | ~98% near-miss | nested cdecl cleanup merge, other front-end (§4) |
+| CleanupDirectStuff | 0x484BF6 | 282 | ~95% near-miss | double-temp release `if(p){T*t=p;T*t2=t; r=t2?t2->rel(1):0;}` reproduced; tmp/result slot order differs (§4) |
 | LoadAssets | 0x449E40 | 372 | **matched** | 3x `new Obj(&g)` single-ctor-call + SEH states 0/1/2 (§2) |
 | CleanupFileHandle | 0x48B6F5 | 102 | **matched** | bool normalize via `(g() > 0) != 0` (§6) |
 | (SEH ctor pair) | 0x472400/0x472C50 | 96 | unmatched | decreasing state 1→0, field0=0 before base/member ctor (§2) |
