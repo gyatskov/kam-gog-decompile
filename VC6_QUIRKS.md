@@ -51,6 +51,12 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   ctor called with `lea ecx,[ebp-obj]`, state 0 after ctor, -1 before dtor, dtor at end.
   (LoadMissionFromFile 0x41AA50, LoadSoundFile 0x451526.) The local object's **size controls
   the frame** — see quirk 4.
+- **Nothrow inference gates nested-block EH states**: a scoped object `{ Obj o(..); f(&o); }`
+  only gets the `state N ... state -1` stores if `f` is a **C++ (potentially-throwing)** function.
+  If `f` is `extern "C"` (inferred nothrow), VC6 sees no exception risk and emits NO state stores
+  (28 bytes short for two objects). Declare the called helper as a plain C++ `void __cdecl f(void*);`
+  (NOT extern "C") to get the states. (InitializeMapFromFile 0x4074D0 — matched, states 0/1 news +
+  2/3 scoped objects.)
 - **`new Obj(args)`** gives: `push size; call operator new; add esp,4; mov [ebp-4],0;
   test ptr; je null; <ctor>; ...; mov [ebp-4],-1`. (LoadStructuredData 0x49377E — not yet matched.)
   Our `new T(args)` emits ONE ctor call (member ctors live inside it). Some targets instead emit
@@ -233,7 +239,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1054 matched)
+## Status of hard functions (as of 1055 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|
@@ -247,8 +253,8 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
 | CloseSpeechFileHandles | 0x4529FD | 290 | 88% | frame placement (§4) |
 | RecalculateTerrainCellShading | 0x4123C8 | 276 | 5% | esi register allocation |
 | RecalculateTerrainShading | 0x4124DC | 271 | 92% near-miss | nested-counter slot order, other front-end (§4) |
-| LoadStructuredData | 0x49377E | 342 | unmatched | new-in-loop frame (§2) |
-| InitializeMapFromFile | 0x4074D0 | 304 | unmatched | multi-state SEH (§2) |
+| LoadStructuredData | 0x49377E | 342 | blocked | aggregate-slot order (buf bottom / i top), other front-end (§4); new-in-loop itself is fine |
+| InitializeMapFromFile | 0x4074D0 | 304 | **matched** | nothrow inference: scoped-object helper must be C++, not extern "C" (§2) |
 | LoadVideo | 0x486A50 | 196 | unmatched | SEH + chkstk + local obj (§2) |
 | DirectInputCreate | 0x48B9B0 | 295 | ~85% | `new` emits inline member ctors + separate ctor call; our `new T(args)` emits a single ctor call (§2) |
 | ConnectFsgs | 0x4880A0 | 448 | ~98% near-miss | nested cdecl cleanup merge, other front-end (§4) |

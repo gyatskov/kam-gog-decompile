@@ -812,3 +812,32 @@ void S449E40::f(int a1)
     field54 = new Obj449(&gArg449);
     field28 = gObj449->m3(5);
 }
+
+struct MapObj407 { char d[0x14]; MapObj407(int); MapObj407(int, int, int); };
+static MapObj407* gA407;
+static MapObj407* gB407;
+struct Obj407 { char d[8]; Obj407(void*); ~Obj407(); };
+static int gArg407;
+extern "C" void __cdecl init407();
+extern "C" void __cdecl someFunc407();
+extern "C" void __cdecl someFunc407b();
+void __cdecl func407(void*);
+void f4074D0(int a1)
+{
+    init407();
+    if (a1 != 0) {
+        gA407 = new MapObj407(a1);
+    } else {
+        gB407 = new MapObj407(0x60, 0x60, 0);
+    }
+    someFunc407();
+    {
+        Obj407 o1(&gArg407);
+        func407(&o1);
+    }
+    {
+        Obj407 o2(&gArg407);
+        func407(&o2);
+    }
+    someFunc407b();
+}
