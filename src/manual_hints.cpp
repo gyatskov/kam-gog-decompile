@@ -245,6 +245,16 @@ int S416030::f() { return (b0 >= 0xab && b0 < 0xb0 && !m2()) ? 1 : 0; }
 struct S4160C0 { unsigned char b0; unsigned char m2(); int f(); };
 int S4160C0::f() { return (b0 >= 0xa6 && b0 < 0xab && !m2()) ? 1 : 0; }
 
+struct G4196 { int m1(void*, int); };
+struct S4196D2 { char pad[0x44]; int m2(void*); int f(G4196* arg); };
+int S4196D2::f(G4196* arg) { if (!arg->m1((char*)this + 0x20, 0x20)) return 0; if (!arg->m1((char*)this + 0x40, 0x20)) return 0; return m2(arg); }
+struct S426674 { char pad[0x34]; int m2(void*); int f(G4196* arg); };
+int S426674::f(G4196* arg) { if (!arg->m1((char*)this + 0x20, 0x10)) return 0; if (!arg->m1((char*)this + 0x30, 0x10)) return 0; return m2(arg); }
+struct S41F63F { char b[8]; int f(G4196* arg); };
+int S41F63F::f(G4196* arg) { return (arg->m1(this, 2) && arg->m1((char*)this + 2, 2) && arg->m1((char*)this + 4, 8)) ? 1 : 0; }
+struct S41F69D { char b[8]; int f(G4196* arg); };
+int S41F69D::f(G4196* arg) { return (arg->m1(this, 2) && arg->m1((char*)this + 2, 2) && arg->m1((char*)this + 4, 8)) ? 1 : 0; }
+
 
 
 
