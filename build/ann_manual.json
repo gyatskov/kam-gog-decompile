@@ -92,6 +92,10 @@
 "sym": "?f@S426674@@QAEHPAUG4196@@@Z"
 },
 {
+"orig": "0x435a50",
+"sym": "??0S435A50@@QAE@HE@Z"
+},
+{
 "orig": "0x43d0d0",
 "sym": "?f43D0D0@@YAXE@Z"
 },
@@ -122,6 +126,18 @@
 {
 "orig": "0x43d3ff",
 "sym": "?f43D3FF@@YAXXZ"
+},
+{
+"orig": "0x448dd0",
+"sym": "??0S448DD0@@QAE@HGHEGE@Z"
+},
+{
+"orig": "0x448f30",
+"sym": "??0S448F30@@QAE@HGHEGE@Z"
+},
+{
+"orig": "0x449620",
+"sym": "??0S449620@@QAE@HG@Z"
 },
 {
 "orig": "0x45041a",
@@ -192,8 +208,56 @@
 "sym": "?f46E277@@YAXHH@Z"
 },
 {
+"orig": "0x471f70",
+"sym": "??0S471F70@@QAE@H@Z"
+},
+{
+"orig": "0x472080",
+"sym": "??0S472080@@QAE@HGHEE@Z"
+},
+{
+"orig": "0x472660",
+"sym": "??0S472660@@QAE@HG@Z"
+},
+{
+"orig": "0x472dd0",
+"sym": "??0S472DD0@@QAE@H@Z"
+},
+{
+"orig": "0x47340e",
+"sym": "??0S47340E@@QAE@HGGEE@Z"
+},
+{
+"orig": "0x473486",
+"sym": "?f@S473486@@QAEXHGHEE@Z"
+},
+{
+"orig": "0x473ade",
+"sym": "??0S473ADE@@QAE@HGGEE@Z"
+},
+{
+"orig": "0x473b56",
+"sym": "?f@S473B56@@QAEXHGHEE@Z"
+},
+{
+"orig": "0x4795c0",
+"sym": "??0S4795C0@@QAE@HGHEE@Z"
+},
+{
 "orig": "0x479850",
 "sym": "??0S479850@@QAE@HGE@Z"
+},
+{
+"orig": "0x479980",
+"sym": "??0S479980@@QAE@HG@Z"
+},
+{
+"orig": "0x47c110",
+"sym": "?f47C110@@YAHPAUG47C@@@Z"
+},
+{
+"orig": "0x47c19a",
+"sym": "?f47C19A@@YAHPAUG47C@@@Z"
 },
 {
 "orig": "0x48326d",
@@ -252,6 +316,10 @@
 "sym": "?f@S487A80@@QAEPAU1@HHG@Z"
 },
 {
+"orig": "0x487c00",
+"sym": "??0S487C00@@QAE@HE@Z"
+},
+{
 "orig": "0x487f90",
 "sym": "??0S487F90@@QAE@HHHE@Z"
 },
@@ -262,6 +330,14 @@
 {
 "orig": "0x488373",
 "sym": "?f@S488373@@QAEXH@Z"
+},
+{
+"orig": "0x489621",
+"sym": "?f@S489621@@QAEXXZ"
+},
+{
+"orig": "0x489659",
+"sym": "?f@S489659@@QAEXXZ"
 },
 {
 "orig": "0x4898a7",
@@ -330,6 +406,22 @@
 {
 "orig": "0x48ef79",
 "sym": "?f@S48EF79@@QAEPAURec48EF79@@H@Z"
+},
+{
+"orig": "0x4945ce",
+"sym": "?f@S4945CE@@QAEXPAUA494@@@Z"
+},
+{
+"orig": "0x49468b",
+"sym": "?f@S49468B@@QAEXPAUA494@@@Z"
+},
+{
+"orig": "0x4947a5",
+"sym": "?f@S4947A5@@QAEXXZ"
+},
+{
+"orig": "0x494e75",
+"sym": "?f@S494E75@@QAEXXZ"
 },
 {
 "orig": "0x497040",
