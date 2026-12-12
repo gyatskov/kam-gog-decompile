@@ -114,6 +114,12 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   RecalculateTerrainShading 0x4124DC have the reverse (i=-0xc, j=-8). Declaration order, unsigned,
   and inner-block scope do NOT flip it. 92% near-miss (only the two counter disp8s differ).
   Passing an `int` local to a `char` param gives the target's `mov al,[x]; push eax` (no cast needed).
+- **Nested cdecl cleanup merge (same group)**: `strncpy(dst, F(0x3e8), 0x3e8)` in a few targets
+  pushes `0x3e8` ONCE (as F's arg), calls F, then `push eax; push dst; call strncpy; add esp,0xc`
+  — F's leftover arg doubles as strncpy's count. Our C1XX pushes the count separately and cleans
+  F's arg with its own `add esp,4` (8 bytes more), at /Od, /O1 AND /O2. ConnectFsgs 0x4880A0 is a
+  ~98% near-miss blocked only by this (SEH ctor, big memset block, fsgs dllimports, thiscall vtable
+  tail all match).
 - **Nested blocks** move a local object's dtor to block end (adds code) — usually wrong.
 
 ## 5. Branch / control-flow codegen
@@ -240,6 +246,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
 | InitializeMapFromFile | 0x4074D0 | 304 | unmatched | multi-state SEH (§2) |
 | LoadVideo | 0x486A50 | 196 | unmatched | SEH + chkstk + local obj (§2) |
 | DirectInputCreate | 0x48B9B0 | 295 | ~85% | `new` emits inline member ctors + separate ctor call; our `new T(args)` emits a single ctor call (§2) |
+| ConnectFsgs | 0x4880A0 | 448 | ~98% near-miss | nested cdecl cleanup merge, other front-end (§4) |
 | CleanupFileHandle | 0x48B6F5 | 102 | **matched** | bool normalize via `(g() > 0) != 0` (§6) |
 | (SEH ctor pair) | 0x472400/0x472C50 | 96 | unmatched | decreasing state 1→0, field0=0 before base/member ctor (§2) |
 | (vtable obj-as-arg pair) | 0x49687C/0x49698A | 133 | unmatched | `call [vt+0x68]` with object pushed as arg, ecx clobbered (§3) |
