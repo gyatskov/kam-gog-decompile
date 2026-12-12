@@ -354,6 +354,24 @@ struct G47C { int m1(); int m2(); int m3(); int m4(); unsigned char m5(); int m6
 static unsigned char gByte47C, gByte247C;
 int f47C110(G47C* a1) { if (!a1->m1()) return 0; if (!a1->m2()) return 0; if (a1->m3()) return 0; if (a1->m4() && a1->m5() == gByte47C) return 0; if (a1->m6(gByte247C)) return 0; if (a1->m7()) return 0; return 1; }
 int f47C19A(G47C* a1) { if (!a1->m1()) return 0; if (!a1->m2()) return 0; if (a1->m3()) return 0; if (a1->m4() && a1->m5() == gByte47C) return 0; if (a1->m6(gByte247C)) return 0; if (a1->m7()) return 0; return 1; }
+struct Sub475 { unsigned short m1(); };
+struct S47551F { char pad[0x47]; unsigned short field47; char pad2[4]; Sub475 sub; unsigned short f(); };
+unsigned short S47551F::f() { if (!(unsigned char)sub.m1()) return 0xffff; for (unsigned short i = 0; i < field47; i++) { if (!(unsigned char)sub.m1()) return 0xffff; } return sub.m1(); }
+struct S476263 { char pad[0x47]; unsigned short field47; char pad2[4]; Sub475 sub; unsigned short f(); };
+unsigned short S476263::f() { if (!(unsigned char)sub.m1()) return 0xffff; for (unsigned short i = 0; i < field47; i++) { if (!(unsigned char)sub.m1()) return 0xffff; } return sub.m1(); }
+struct Sub496 { int m1(); };
+struct S49653A { char pad[0x20]; Sub496 sub; int f(unsigned short a1); };
+int S49653A::f(unsigned short a1) { if (!(unsigned char)sub.m1()) return 0; while (a1 > 0) { a1--; if (!(unsigned char)sub.m1()) return 0; } return sub.m1(); }
+struct S496705 { char pad[0x14]; Sub496 sub; int f(unsigned short a1); };
+int S496705::f(unsigned short a1) { if (!(unsigned char)sub.m1()) return 0; while (a1 > 0) { a1--; if (!(unsigned char)sub.m1()) return 0; } return sub.m1(); }
+struct S496767 { char pad[0x14]; Sub496 sub; int f(unsigned short a1); };
+int S496767::f(unsigned short a1) { if (!(unsigned char)sub.m1()) return 0; while (a1 > 0) { a1--; if (!(unsigned char)sub.m1()) return 0; } return sub.m1(); }
+void fn475(int);
+struct Sub475B { unsigned short m1(); int m2(); int m3(); };
+struct S475BC0 { char pad[0x45]; unsigned short f45; unsigned short f47; char gap[2]; unsigned short f4b; Sub475B sub; void m4(); void f(); };
+void S475BC0::f() { if ((unsigned char)sub.m1()) { do { if (sub.m2()) fn475(sub.m3()); } while ((unsigned char)sub.m1()); } sub.m1(); f4b = 0; f45 = 0; f47 = 0; m4(); }
+struct S476CFB { char pad[0x45]; unsigned short f45; unsigned short f47; char gap[2]; unsigned short f4b; Sub475B sub; void m4(); void f(); };
+void S476CFB::f() { if ((unsigned char)sub.m1()) { do { if (sub.m2()) fn475(sub.m3()); } while ((unsigned char)sub.m1()); } sub.m1(); f4b = 0; f45 = 0; f47 = 0; m4(); }
 
 
 

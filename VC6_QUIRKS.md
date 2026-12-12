@@ -116,6 +116,20 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   `call abs; cdq; idiv`. (RecalculateTerrainCellShading.)
 - **`x*stride + base`** with a bounds check: `cmp; jae/jb fail; imul; add`. (IDX_MUL_ADD family.)
 - **`return (g() & M) == K`**: `call; and eax,M; xor ecx; cmp eax,K; sete cl; mov eax,ecx`.
+- **Masked bool checks + unmasked final return** (was thought blocked, now matched): a subobject
+  method checked as `(unsigned char)sub.m()` emits `call; and eax,0xff; test eax,eax`, while a final
+  `return sub.m()` is a fresh **unmasked** call. Declare `m()` returning int/ushort and cast EACH
+  condition to `(unsigned char)`; do NOT make `m()` itself return uchar. `return 0xffff` on a ushort
+  return when eax==0 emits `or ax,0xffff` (not `mov ax`). Loop forms: `while(a1>0){a1--;...}` with a
+  ushort arg decrements the param word in place (`mov cx,[ebp+8]; sub cx,1; mov [ebp+8],cx`) and
+  tests via `mov eax,[ebp+8]; and eax,0xffff; test; jle`. (0x47551F/0x476263, 0x49653A/0x496705/0x496767.)
+- **`if(c){do{...}while(c);}`** guard+do-while: top check `je end`, body, bottom check `jne body`,
+  then a trailing standalone call. Field-zeroing order follows source assignment order, not offset.
+  (0x475BC0/0x476CFB.)
+- **`field |= K` register-OR form (UNMATCHED)**: target `mov ecx,K; mov edx,this; xor eax,eax;
+  mov ax,[edx+off]; or eax,ecx` loads the constant into a register first. Every literal/const/enum/
+  register/cast/operand-order variant tried yields immediate-OR (`or edx,K`) with the field in EDX.
+  The constant-first register allocation is not reproducible yet. (0x49455F/0x49461C.)
 
 ## 7. Matching workflow tips
 
@@ -130,7 +144,7 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
 - Iterate: edit -> `cl /c /Od /GX /Zp1` -> `_manual_map.py` -> `match.py`; read the
   `first diff @+offset` to localize the quirk.
 
-## Status of hard functions (as of 907 matched)
+## Status of hard functions (as of 984 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|
@@ -144,6 +158,10 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
 | InitializeMapFromFile | 0x4074D0 | 304 | unmatched | multi-state SEH (§2) |
 | LoadVideo | 0x486A50 | 196 | unmatched | SEH + chkstk + local obj (§2) |
 | CleanupFileHandle | 0x48B6F5 | 102 | unmatched | bool normalize (§6) |
+| (SEH ctor pair) | 0x472400/0x472C50 | 96 | unmatched | decreasing state 1→0, field0=0 before base/member ctor (§2) |
+| (buf-pack wrapper pair) | 0x49FBD9/0x49FC34 | 45 | unmatched | deferred cleanup `add esp,0x24`+`leave`, direct mem push, `xor eax;push eax`×4 (§6) |
+| (vtable obj-as-arg pair) | 0x49687C/0x49698A | 133 | unmatched | `call [vt+0x68]` with object pushed as arg, ecx clobbered (§3) |
+| (field OR pair) | 0x49455F/0x49461C | 68 | unmatched | constant-first register-OR (§6) |
 | GameLoop | 0x46509F | 1727 | structure recovered | switch state-machine, see below |
 | LoadMission | 0x41ACAF | 6974 | not started | very large |
 
