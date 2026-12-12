@@ -226,6 +226,15 @@ int f413C91() { if (!gPtr413A->m1()) return 0; if (gPtr413B->m2(gByte413)) retur
 int f413CC7() { if (!gPtr413A->m1()) return 0; if (gPtr413B->m2(gByte413)) return 0; return 1; }
 int f413CFD() { if (!gPtr413A->m1()) return 0; if (gPtr413B->m2(gByte413)) return 0; return 1; }
 
+struct S4120A0 { unsigned char b0; int f(); };
+int S4120A0::f() { return (b0 >= 14 && b0 <= 29) ? 1 : 0; }
+struct S415E80 { unsigned char b0; int f(); };
+int S415E80::f() { return (b0 >= 0x3e && b0 <= 0x3f) ? 1 : 0; }
+struct G483 { unsigned char g(); };
+int f48343D(G483* arg) { unsigned char c = arg->g(); if (c < 0x90) return 0; if (c >= 0x94) return 0; return 1; }
+int f48347D(G483* arg) { unsigned char c = arg->g(); if (c < 0x94) return 0; if (c >= 0x98) return 0; return 1; }
+int f4834BD(G483* arg) { unsigned char c = arg->g(); if (c < 0x98) return 0; if (c >= 0x9c) return 0; return 1; }
+
 
 
 
