@@ -235,6 +235,16 @@ int f48343D(G483* arg) { unsigned char c = arg->g(); if (c < 0x90) return 0; if 
 int f48347D(G483* arg) { unsigned char c = arg->g(); if (c < 0x94) return 0; if (c >= 0x98) return 0; return 1; }
 int f4834BD(G483* arg) { unsigned char c = arg->g(); if (c < 0x98) return 0; if (c >= 0x9c) return 0; return 1; }
 
+struct G4832 { int m1(void*, int); };
+struct S48326D { char b; int f(G4832* arg); };
+int S48326D::f(G4832* arg) { return (arg->m1(this, 1) && arg->m1(this + 1, 1)) ? 1 : 0; }
+struct S4832B6 { char b; int f(G4832* arg); };
+int S4832B6::f(G4832* arg) { return (arg->m1(this, 1) && arg->m1(this + 1, 1)) ? 1 : 0; }
+struct S416030 { unsigned char b0; unsigned char m2(); int f(); };
+int S416030::f() { return (b0 >= 0xab && b0 < 0xb0 && !m2()) ? 1 : 0; }
+struct S4160C0 { unsigned char b0; unsigned char m2(); int f(); };
+int S4160C0::f() { return (b0 >= 0xa6 && b0 < 0xab && !m2()) ? 1 : 0; }
+
 
 
 
