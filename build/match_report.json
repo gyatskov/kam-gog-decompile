@@ -948,6 +948,24 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x413c91",
+  "sym": "?f413C91@@YAHXZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x413cc7",
+  "sym": "?f413CC7@@YAHXZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x413cfd",
+  "sym": "?f413CFD@@YAHXZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x415e20",
   "sym": "?f@S119@@QAEHXZ",
   "match": 100.0,

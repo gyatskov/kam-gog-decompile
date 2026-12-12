@@ -218,6 +218,14 @@ static G46E* gPtr46E;
 void f46E25F(int a, int b) { gPtr46E->m(a, b); }
 void f46E277(int a, int b) { gPtr46E->m(a, b); }
 
+struct G413 { int m1(); int m2(unsigned char); };
+static G413* gPtr413A;
+static G413* gPtr413B;
+static unsigned char gByte413;
+int f413C91() { if (!gPtr413A->m1()) return 0; if (gPtr413B->m2(gByte413)) return 0; return 1; }
+int f413CC7() { if (!gPtr413A->m1()) return 0; if (gPtr413B->m2(gByte413)) return 0; return 1; }
+int f413CFD() { if (!gPtr413A->m1()) return 0; if (gPtr413B->m2(gByte413)) return 0; return 1; }
+
 
 
 
