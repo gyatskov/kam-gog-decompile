@@ -109,6 +109,11 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   bottom, scalars at the top: CreateWindow 0x4847C6 (WNDCLASS at -0x34, atom/width/height at
   -0xc/-8/-4) and SaveTheGame 0x458113. Declaration order, `char[]` vs struct, and size do NOT
   flip it. These are the same `<other-front-end>` group — skip.
+- **Nested-loop counter slots (same group)**: for nested `for(i..){for(j..){..}}`, our C1XX puts
+  the INNER counter in the lower slot and the outer above (j=-0xc, i=-8); targets like
+  RecalculateTerrainShading 0x4124DC have the reverse (i=-0xc, j=-8). Declaration order, unsigned,
+  and inner-block scope do NOT flip it. 92% near-miss (only the two counter disp8s differ).
+  Passing an `int` local to a `char` param gives the target's `mov al,[x]; push eax` (no cast needed).
 - **Nested blocks** move a local object's dtor to block end (adds code) — usually wrong.
 
 ## 5. Branch / control-flow codegen
@@ -230,6 +235,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
 | CreateDirectPlayInterface | 0x495BC0 | 137 | **matched** | COM-style virtual `__stdcall` (§3); helpers 0x495D74/0x495DD8 matched too |
 | CloseSpeechFileHandles | 0x4529FD | 290 | 88% | frame placement (§4) |
 | RecalculateTerrainCellShading | 0x4123C8 | 276 | 5% | esi register allocation |
+| RecalculateTerrainShading | 0x4124DC | 271 | 92% near-miss | nested-counter slot order, other front-end (§4) |
 | LoadStructuredData | 0x49377E | 342 | unmatched | new-in-loop frame (§2) |
 | InitializeMapFromFile | 0x4074D0 | 304 | unmatched | multi-state SEH (§2) |
 | LoadVideo | 0x486A50 | 196 | unmatched | SEH + chkstk + local obj (§2) |
