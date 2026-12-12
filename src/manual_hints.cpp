@@ -199,6 +199,25 @@ extern "C" __declspec(dllimport) void __cdecl imp48B(int);
 void f48BBCD(int a) { imp48B(a); }
 void f48BBDF(int a) { imp48B(a); }
 
+struct G43D { void m(int); };
+static G43D* gPtr43D;
+void f43D197(unsigned char a) { gPtr43D->m(a + 0x28); }
+void f43D1B3(unsigned char a) { gPtr43D->m(a + 0x46); }
+void f43D0D0(unsigned char a) { gPtr43D->m(a + 0x15e); }
+void f43D0EE(unsigned char a) { gPtr43D->m(a + 0x8c); }
+void f43D10C(unsigned char a) { gPtr43D->m(a + 0x208); }
+void f43D12A(unsigned char a) { gPtr43D->m(a + 0x12c); }
+void f43D148(unsigned char a) { gPtr43D->m(a + 0xfa); }
+extern "C" void __stdcall g40E(void*, int, int, void*);
+static int gA40E, gB40E;
+void f40ECAA() { g40E(&gA40E, 0x698, 0x1d, &gB40E); }
+void f4223BA() { g40E(&gA40E, 0x1eda, 0x29, &gB40E); }
+void f45041A() { g40E(&gA40E, 0x63, 0xfe, &gB40E); }
+struct G46E { void m(int, int); };
+static G46E* gPtr46E;
+void f46E25F(int a, int b) { gPtr46E->m(a, b); }
+void f46E277(int a, int b) { gPtr46E->m(a, b); }
+
 
 
 
