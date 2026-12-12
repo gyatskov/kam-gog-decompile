@@ -154,6 +154,11 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
 
 - Matched: `f49FBD9`/`f49FC34` (0x49FBD9/0x49FC34) — `char buf[12]; fn1(buf,&a2,a2,0,0,0,0); fn2(buf,a1);`
   compiled **`/O1 /Gd /Zp1 /GX`** is byte-exact; `/Od` is not.
+- Also `/O1`: the **frameless (FPO) wrappers** — no `push ebp`, args read via `[esp+N]`, e.g.
+  `void f(int a1){ fn(a1,0x107,1); }` → `push 1; push 0x107; push [esp+0xc]; call; add esp,0xc; ret`;
+  `int f(){ return fn()+0xc; }` → `call; add eax,0xc; ret`; `void f(){ fn(0xd); }` → `push 0xd; call; pop ecx; ret`;
+  global fn-ptr stores `gRes=gFn(&gArg);` / `gFn(gVal);`. ~24 of these matched (0x49Cxxx/0x49Exxx/0x49Fxxx/0x4A0xxx).
+  A 5-byte `push 0` (`68 00000000`) in these is `push offset global` (a pointer arg), not literal 0.
 - These live in **`src/manual_hints_o1.cpp`**, built with `/O1` (separate from the `/Od`
   `manual_hints.cpp`). Map/match the same way (`_manual_map.py` + `match.py`).
 - `/O1` emits each function as its own COMDAT section; `match.py obj_func` was fixed to compute
@@ -167,7 +172,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1010 matched)
+## Status of hard functions (as of 1034 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|
