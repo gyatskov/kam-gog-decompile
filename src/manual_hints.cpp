@@ -372,6 +372,41 @@ struct S475BC0 { char pad[0x45]; unsigned short f45; unsigned short f47; char ga
 void S475BC0::f() { if ((unsigned char)sub.m1()) { do { if (sub.m2()) fn475(sub.m3()); } while ((unsigned char)sub.m1()); } sub.m1(); f4b = 0; f45 = 0; f47 = 0; m4(); }
 struct S476CFB { char pad[0x45]; unsigned short f45; unsigned short f47; char gap[2]; unsigned short f4b; Sub475B sub; void m4(); void f(); };
 void S476CFB::f() { if ((unsigned char)sub.m1()) { do { if (sub.m2()) fn475(sub.m3()); } while ((unsigned char)sub.m1()); } sub.m1(); f4b = 0; f45 = 0; f47 = 0; m4(); }
+void fnA(); void fnB();
+void f407614() { fnA(); fnB(); }
+struct G47C3 { void m(int); };
+void f47C3D8(G47C3* a1) { a1->m(2); }
+static int g407600; void fnC();
+void f407600() { g407600 = 0; fnC(); }
+struct G43Da { void m(unsigned char); }; static G43Da* gPtr43Da;
+void f43D219(unsigned char a1) { gPtr43Da->m(a1); }
+struct G43Dw { void m(unsigned short); }; static G43Dw* gPtr43Dw;
+void f43D166(unsigned short a1) { gPtr43Dw->m(a1); }
+static int g450435; struct G4504 { void m(int*, int); };
+void f450435(G4504* a1) { a1->m(&g450435, 0x623a); }
+struct G4076 { void m1(int); void m2(int); void m3(int); void m4(int); void m5(int); void m6(int); void m7(int); void m8(int); void m9(int); void m10(int); void m11(int); void m12(int); };
+static G4076* gPtr4076;
+void f407623(int a1) { gPtr4076->m1(a1); gPtr4076->m2(a1); gPtr4076->m3(a1); gPtr4076->m4(a1); gPtr4076->m5(a1); gPtr4076->m6(a1); gPtr4076->m7(a1); gPtr4076->m8(a1); gPtr4076->m9(a1); gPtr4076->m10(a1); gPtr4076->m11(a1); gPtr4076->m12(a1); }
+struct G43Dm { void m(int); }; static G43Dm* gPtr43Dm;
+void f43D1CF(int a1) { gPtr43Dm->m(a1 & 0xffff); }
+struct G43Dn { void m(int); }; static G43Dn* gPtr43Dn;
+void f43D17B(int a1) { gPtr43Dn->m((unsigned char)a1 + 1); }
+struct Ret47C { void m2(); };
+struct G47C3b { Ret47C* m1(int, int); }; static G47C3b* gPtr47C3b;
+void f47C3BB(int a1) { gPtr47C3b->m1(a1, 0)->m2(); }
+void f47C3E7(int a1) { gPtr47C3b->m1(a1, 1)->m2(); }
+struct G4139 { int m1(); int m2(); }; static G4139* gPtr4139;
+int f4139D0() { if (!gPtr4139->m1()) return 0; return gPtr4139->m2(); }
+void fn479(int, int, int);
+void f479B10(int a1, int a2, int a3) { fn479(a1, a2, a3); }
+struct G4972 { void m(int, int); };
+int __stdcall f497210(int a1, int a2, int a3, int a4, G4972* a5) { a5->m(a1, a2); return 1; }
+static int (__stdcall *gFn48B)(int, int);
+struct S48B75B { int field0; int f(); };
+int S48B75B::f() { int t = gFn48B(field0, 0); if (t == -1) return 0; return t; }
+struct A4956 { int field0; int field4; };
+struct S495606 { int field0; char pad[0x14]; unsigned short field18; void f(unsigned short a1, A4956* a2); };
+void S495606::f(unsigned short a1, A4956* a2) { int t = a2->field4; field0 = t; field18 = a1; }
 
 
 
