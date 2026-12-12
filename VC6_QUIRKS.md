@@ -159,7 +159,12 @@ var = `c+0x3c`, range 0..0xb8): maps 0x7c->0xfc, 0xf6->0xf6, 0xf8->0xfc, 0xc4->0
 0xdc->0xd6, 0xd6->0xe4, 0xdf->0xdf; uses `esi` for the loop counter.
 Post-switch: `if (state>=0x17 && f441) { ... if (f49a) ... }`.
 Object fields: f373 state, f377 nextstate, f388, f3bc(byte), f3bd, f3c1/f441/f446/f47a/f49a/f49e/f4f6 (sub-object ptrs), f4b6/f4ba/f4be/f4c2 (timing).
-Reconstructing byte-exact requires identifying each member call's owner/args/return — a large per-call effort.
+Local map (ebp-relative): dt1=-4, p=-8, dt2=-0xc, i=-0xe, buf=-0x3f8 (1000 bytes), tick=-0x3fc,
+this=-0x408; case temps at -0x400,-0x404,-0x40c,-0x410,-0x414,-0x418,-0x41c. Frame `sub esp,0x41c; push esi`.
+NOTE: local declaration order is dt1,p,dt2,i (p sits between dt1 and dt2) — VC6 allocates by
+declaration order, so `char* p` must be declared at function scope between dt1 and dt2.
+Reconstructing byte-exact requires identifying each member call's owner/args/return AND matching
+this exact local order — a large per-call effort. Draft reached ~14% (frame/local-order mismatch).
 
 Very large, not yet attempted: LoadMission 0x41ACAF (6974), MultiplayerCommands 0x460788 (6261),
 InitialLoad 0x45665B (3816), ReadAssetsAndSetupStuff 0x45F660 (2831),
