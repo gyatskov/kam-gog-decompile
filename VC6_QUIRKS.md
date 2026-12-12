@@ -84,7 +84,8 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   Target may place the counter at the TOP slot (declared-first position). Try function-scope
   declaration, but see the array-before-scalar quirk above.
 - **Unused reserved temp**: some targets reserve an extra dword (a dead temp) that shifts the
-  frame. ResetChannelVolumes (0x486464) and CleanupSamples (0x451868) have this; unmatched.
+  frame. CleanupSamples (0x451868) matches with a dead `int dummy;` local (this=-0xc, i=-6);
+  ResetChannelVolumes (0x486464) has the same extra slot but still unmatched (slot order swaps).
 - **Nested blocks** move a local object's dtor to block end (adds code) — usually wrong.
 
 ## 5. Branch / control-flow codegen
@@ -103,6 +104,11 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   (SeekTextParserCharacter 0x45DF44.)
 - **`&&` chain bounds checks**: `if(x!=0 && x<n-1 && y<m-1 && y!=0)` emits a sequence of
   `je/jae end` then `jne cont`. (RecalculateTerrainCellShading 0x4123C8 — also needs esi regalloc.)
+- **Extra continue trampoline**: a redundant `continue;` as the last statement of an inner
+  `if` block in a `for` body (`if(!cond){ ...; continue; }`) makes VC6 emit a separate
+  out-of-line continue label (`jmp LOOP`) instead of merging it with the loop back-edge, so the
+  target has two adjacent `jmp LOOP`s. Without the trailing `continue` the back-edge is merged
+  (3 bytes shorter). (CleanupSamples 0x451868.)
 
 ## 6. Expression codegen
 
@@ -111,7 +117,9 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
 - **`x & ~mask`** on a field: 32-bit `and ecx,0xFFFFFF..` even for byte fields.
 - **`(a + K) % M`** and **`(a % M) != 0`** (`neg; sbb; neg` bool normalize) are distinct forms.
 - **`!= 0` bool normalize**: `xor ecx; cmp ecx,eax; sbb edx,edx; neg edx` materializes a 0/1.
-  A plain `if(g())` is just `test eax; je`. (CleanupFileHandle 0x48B6F5 — unmatched.)
+  A plain `if(g())` is just `test eax; je`. It appears when the condition is itself a comparison
+  coerced back to bool: `if ((g() > 0) != 0)` with `g()` returning unsigned reproduces it.
+  (CleanupFileHandle 0x48B6F5 — matched.)
 - **averaging `(a+b)/2`**: `add; cdq; sub eax,edx; sar eax,1`. **`abs(x)/x*20`** clamp uses
   `call abs; cdq; idiv`. (RecalculateTerrainCellShading.)
 - **`x*stride + base`** with a bounds check: `cmp; jae/jb fail; imul; add`. (IDX_MUL_ADD family.)
@@ -178,20 +186,20 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1042 matched)
+## Status of hard functions (as of 1045 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|
 | SaveTheGame | 0x458113 | 393 | 98.5% near-miss | loop-var slot (array-before-scalar, §4) |
 | LoadSetupCfg | 0x485B5F | 1009 | 18% | object/buf frame off by dword (§4) |
 | ResetChannelVolumes | 0x486464 | 86 | unmatched | unused reserved temp (§4) |
-| CleanupSamples | 0x451868 | 164 | unmatched | unused reserved temp (§4) |
+| CleanupSamples | 0x451868 | 164 | **matched** | dead `int dummy;` + trailing `continue;` (§4/§5) |
 | CloseSpeechFileHandles | 0x4529FD | 290 | 88% | frame placement (§4) |
 | RecalculateTerrainCellShading | 0x4123C8 | 276 | 5% | esi register allocation |
 | LoadStructuredData | 0x49377E | 342 | unmatched | new-in-loop frame (§2) |
 | InitializeMapFromFile | 0x4074D0 | 304 | unmatched | multi-state SEH (§2) |
 | LoadVideo | 0x486A50 | 196 | unmatched | SEH + chkstk + local obj (§2) |
-| CleanupFileHandle | 0x48B6F5 | 102 | unmatched | bool normalize (§6) |
+| CleanupFileHandle | 0x48B6F5 | 102 | **matched** | bool normalize via `(g() > 0) != 0` (§6) |
 | (SEH ctor pair) | 0x472400/0x472C50 | 96 | unmatched | decreasing state 1→0, field0=0 before base/member ctor (§2) |
 | (vtable obj-as-arg pair) | 0x49687C/0x49698A | 133 | unmatched | `call [vt+0x68]` with object pushed as arg, ecx clobbered (§3) |
 | (field OR pair) | 0x49455F/0x49461C | 68 | unmatched | constant-first register-OR (§6) |

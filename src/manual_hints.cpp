@@ -428,10 +428,57 @@ static Rec4188 gArr4188[4];
 struct S4188D9 { unsigned char m1(); int f(); };
 int S4188D9::f() { unsigned char t = m1(); if (t == 0xff) return 0; return gArr4188[t].field0; }
 
+static int g407F49_1, g407F49_2, g407F49_3, g407F49_4, g407F49_5, g407F49_6, g407F49_7, g407F49_8, g407F49_9, g407F49_10, g407F49_11, g407F49_12, g407F49_13, g407F49_14, g407F49_15;
+void f407F49()
+{
+    g407F49_1 = 0;
+    g407F49_2 = 0;
+    g407F49_3 = 0;
+    g407F49_4 = 0;
+    g407F49_5 = 0;
+    g407F49_6 = 0;
+    g407F49_7 = 0;
+    g407F49_8 = 0;
+    g407F49_9 = 0;
+    g407F49_10 = 0;
+    g407F49_11 = 0;
+    g407F49_12 = 0;
+    g407F49_13 = 0;
+    g407F49_14 = 0;
+    g407F49_15 = 0;
+}
 
+struct S48B670 { int field0; int field4; void f(); };
+void S48B670::f() { field0 = 0; field4 = 0; }
 
+extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char*);
+extern "C" void __cdecl rtlFree(void*);
+struct S48B6F5 { void* field0; void* field4; unsigned m75b(); void m670(); void f(); };
+void S48B6F5::f()
+{
+    if ((m75b() > 0) != 0) {
+        CloseHandle(field0);
+    } else {
+        CloseHandle(field0);
+        DeleteFileA((const char*)field4);
+    }
+    if (field4) rtlFree(field4);
+    m670();
+}
 
-
-
-
-
+extern "C" char __stdcall fnIsPlaying451868(int);
+extern "C" void __stdcall fnFree451868(void*);
+struct S451868 { char g0[0x34]; void* arr[12]; char g1[0x30]; unsigned short count; void f(); };
+void S451868::f()
+{
+    int dummy;
+    for (unsigned short i = 0; i < 12; i++) {
+        if (!arr[i]) continue;
+        if (!(char)fnIsPlaying451868(i)) {
+            fnFree451868(arr[i]);
+            arr[i] = 0;
+            count--;
+            continue;
+        }
+    }
+}
