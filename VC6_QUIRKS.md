@@ -53,6 +53,11 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   the frame** — see quirk 4.
 - **`new Obj(args)`** gives: `push size; call operator new; add esp,4; mov [ebp-4],0;
   test ptr; je null; <ctor>; ...; mov [ebp-4],-1`. (LoadStructuredData 0x49377E — not yet matched.)
+  Our `new T(args)` emits ONE ctor call (member ctors live inside it). Some targets instead emit
+  the member ctors INLINE in the new-frame (`lea ecx,[p+off]; call memberCtor`) followed by a
+  separate ctor-body call — not reproducible with a plain `new T(args)` / implicit ctor / base-ctor
+  model. (DirectInputCreate 0x48B9B0.) Also note a `push 0` that is 5-byte `68 00000000` is a
+  relocatable global (e.g. a REFIID), not literal 0.
 - `__try/__except` and `__try/__finally` add callee-saved regs (`push ebx/esi/edi`),
   `add esp,-N`, and a handler block — they do NOT produce the minimal constructor frame.
 - The SEH handler offset and funcinfo are reloc-normalized, so any handler matches.
@@ -98,6 +103,12 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   0x421880, 0x43D618, 0x4466D0, 0x488604, 0x492614, 0x495631 (fild temp @-0xc), 0x497D06.
   Likely a different C1XX build; **C:\tools\vc6 is NOT usable** (it is a clang-cl shim with a
   cl.exe wrapper, not a real VC6). Treat as `<other-front-end>` and skip.
+- **Aggregate-slot order (same front-end marker)**: our C1XX 8964 always places aggregate locals
+  (char arrays / structs) at the TOP of the frame and scalars at the BOTTOM, regardless of
+  declaration order (verified with probes). A few targets have the reverse — aggregate at the
+  bottom, scalars at the top: CreateWindow 0x4847C6 (WNDCLASS at -0x34, atom/width/height at
+  -0xc/-8/-4) and SaveTheGame 0x458113. Declaration order, `char[]` vs struct, and size do NOT
+  flip it. These are the same `<other-front-end>` group — skip.
 - **Nested blocks** move a local object's dtor to block end (adds code) — usually wrong.
 
 ## 5. Branch / control-flow codegen
@@ -210,7 +221,8 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|
-| SaveTheGame | 0x458113 | 393 | 98.5% near-miss | loop-var slot (array-before-scalar, §4) |
+| SaveTheGame | 0x458113 | 393 | 98.5% near-miss | aggregate-slot order, other front-end (§4) |
+| CreateWindow | 0x4847C6 | 252 | blocked | aggregate-slot order, other front-end (§4) |
 | LoadSetupCfg | 0x485B5F | 1009 | 18% | object/buf frame off by dword (§4) |
 | ResetChannelVolumes | 0x486464 | 86 | blocked | front-end slot-order group, this=-8 (§4) |
 | CleanupSamples | 0x451868 | 164 | **matched** | dead `int dummy;` + trailing `continue;` (§4/§5) |
@@ -221,6 +233,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
 | LoadStructuredData | 0x49377E | 342 | unmatched | new-in-loop frame (§2) |
 | InitializeMapFromFile | 0x4074D0 | 304 | unmatched | multi-state SEH (§2) |
 | LoadVideo | 0x486A50 | 196 | unmatched | SEH + chkstk + local obj (§2) |
+| DirectInputCreate | 0x48B9B0 | 295 | ~85% | `new` emits inline member ctors + separate ctor call; our `new T(args)` emits a single ctor call (§2) |
 | CleanupFileHandle | 0x48B6F5 | 102 | **matched** | bool normalize via `(g() > 0) != 0` (§6) |
 | (SEH ctor pair) | 0x472400/0x472C50 | 96 | unmatched | decreasing state 1→0, field0=0 before base/member ctor (§2) |
 | (vtable obj-as-arg pair) | 0x49687C/0x49698A | 133 | unmatched | `call [vt+0x68]` with object pushed as arg, ecx clobbered (§3) |
