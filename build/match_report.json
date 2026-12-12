@@ -6030,6 +6030,12 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x49608e",
+  "sym": "?f@S49608E@@QAEHPAXH@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x4961dc",
   "sym": "?f@S4961DC@@QAEHXZ",
   "match": 100.0,

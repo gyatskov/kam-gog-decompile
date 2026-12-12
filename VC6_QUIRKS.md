@@ -70,7 +70,7 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   `virtual` thiscall where it rides in ecx). `p->Initialize(&g, out)` emits
   `push out; push &g; <load vtbl to edx>; push p; call [edx]`. The same object's helper
   methods can be recast (`((SHELPER*)this)->m()`) so one class per EA stays matchable.
-  (CreateDirectPlayInterface family all matched: 0x495BC0, 0x495D74, 0x495DD8, 0x495EBC, 0x495FD2, 0x4961DC.)
+  (CreateDirectPlayInterface family all matched: 0x495BC0, 0x495D74, 0x495DD8, 0x495EBC, 0x495FD2, 0x4961DC, 0x49608E.)
 - **Global arrays indexed by a global byte**: `mov cl,[gIdx]; shl ecx,5; mov dx,[ecx+base]`
   = `gArr[gIdx].field` with `sizeof(entry)=32`. (LoadMissionMap.)
 
@@ -198,7 +198,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1051 matched)
+## Status of hard functions (as of 1052 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|

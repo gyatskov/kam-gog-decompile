@@ -498,7 +498,7 @@ struct IDP {
     virtual long __stdcall CreatePlayer(void* id, void* name, int a2, int a3, int a4, int flag) = 0;
     virtual long __stdcall v7() = 0;
     virtual long __stdcall v8() = 0;
-    virtual long __stdcall v9() = 0;
+    virtual long __stdcall DeletePlayer(int id) = 0;
     virtual long __stdcall v10() = 0;
     virtual long __stdcall v11() = 0;
     virtual long __stdcall v12() = 0;
@@ -568,6 +568,7 @@ void S495D74::m()
 extern "C" void __cdecl free495(void*);
 extern "C" unsigned __cdecl strlen495(const char*);
 extern "C" void* __cdecl malloc495(unsigned);
+extern "C" void* __cdecl memcpy495(void*, const void*, unsigned);
 extern "C" void __cdecl strcpy495(void*, const char*);
 extern "C" void* __cdecl memset495(void*, int, unsigned);
 extern "C" char* __cdecl strdup495(const char*);
@@ -699,4 +700,50 @@ int S495FD2::f(int a1, int a2, int a3, int a4)
     ((S4961DC*)this)->f();
     f2c = 1;
     return ((S495EBC*)this)->f(a2, 0, 0, 0, 1);
+}
+
+struct F495 { int x; int flags; };
+
+struct S49608E {
+    void* field0;
+    IDP* field4;
+    void* field8;
+    int fieldc;
+    char g10[0x1c];
+    int f2c;
+    char g30[8];
+    long hr;
+    long f3c;
+    int f(void* a1, int a2);
+};
+
+int S49608E::f(void* a1, int a2)
+{
+    void* p = malloc495(0x10);
+    memcpy495(p, a1, 0x10);
+    DPSESSION495 desc;
+    memset495(&desc, 0, 0x50);
+    desc.dwSize = 0x50;
+    desc.password = (char*)a2;
+    if (p != 0) {
+        *(G16*)desc.guidInstance = *(G16*)p;
+    }
+    if (field0 != 0) {
+        *(G16*)desc.guidApplication = *(G16*)field0;
+    }
+    hr = field4->Open(&desc, 1);
+    if (hr != 0) {
+        ((S495D74*)this)->m();
+        return 0;
+    }
+    if (((S4961DC*)this)->f() == 0) {
+        field4->DeletePlayer(fieldc);
+        return 0;
+    }
+    if ((((F495*)field8)->flags & 0x400) == 0) {
+        field4->DeletePlayer(fieldc);
+        return 0;
+    }
+    f2c = 0;
+    return 1;
 }
