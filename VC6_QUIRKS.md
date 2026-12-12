@@ -111,6 +111,10 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   Separate `if(!A)return 0; if(!B)return 0;` emit separate inline returns. (ReadStructuredFile2.)
 - **`do{...}while(cond)`**: the back-edge is the loop condition (`cmp; jne LOOP`), fall-through
   exits. Use do-while when the target's back-edge is a condition compare. (ErrorMessage 0x48EF79.)
+- **`while(1)` is NOT folded at /Od**: emits `mov edx,1; test edx,edx; je EXIT` for the condition,
+  and the back-edge jumps to that re-test (not straight to the body). A `break` inside jumps to
+  EXIT. Don't replace with `for(;;)` (unconditional) — the constant-test bytes are required.
+  (RNG01 0x46E138.)
 - **`while(*p!=c){ if(*p++==0 || p>lim) return 0; }`**: the `||` merges the two fail paths into
   one block; a named `char ch=*p;` local adds a stack slot — use `*p++` to keep it in a register.
   (SeekTextParserCharacter 0x45DF44.)
@@ -127,6 +131,10 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
 - **`%` by power of 2** (signed): `and reg,0x8000000(k-1); jns L; dec reg; or reg,~(k-1); inc reg`.
   The sign-fixup is the giveaway. `%2`->mask 0x80000001, `%4`->0x80000003, `%8`->0x80000007.
 - **`x & ~mask`** on a field: 32-bit `and ecx,0xFFFFFF..` even for byte fields.
+- **unsigned char vs signed char compare**: `ucharBuf[i] != 0xff` zero-extends
+  (`xor eax,eax; mov al,[...]; cmp eax,0xff` — 5-byte imm), while `charBuf[i] != 0xff`
+  sign-extends (`movsx eax,byte [...]; cmp eax,-1` — 3-byte imm8). Declare the buffer
+  `unsigned char` to get the zero-extend form. (RNG01 0x46E138.)
 - **`(a + K) % M`** and **`(a % M) != 0`** (`neg; sbb; neg` bool normalize) are distinct forms.
 - **`!= 0` bool normalize**: `xor ecx; cmp ecx,eax; sbb edx,edx; neg edx` materializes a 0/1.
   A plain `if(g())` is just `test eax; je`. It appears when the condition is itself a comparison
@@ -198,7 +206,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1052 matched)
+## Status of hard functions (as of 1053 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|
@@ -206,6 +214,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
 | LoadSetupCfg | 0x485B5F | 1009 | 18% | object/buf frame off by dword (§4) |
 | ResetChannelVolumes | 0x486464 | 86 | blocked | front-end slot-order group, this=-8 (§4) |
 | CleanupSamples | 0x451868 | 164 | **matched** | dead `int dummy;` + trailing `continue;` (§4/§5) |
+| RNG01 | 0x46E138 | 295 | **matched** | `while(1)` const-test + unsigned-char compare (§5/§6) |
 | CreateDirectPlayInterface | 0x495BC0 | 137 | **matched** | COM-style virtual `__stdcall` (§3); helpers 0x495D74/0x495DD8 matched too |
 | CloseSpeechFileHandles | 0x4529FD | 290 | 88% | frame placement (§4) |
 | RecalculateTerrainCellShading | 0x4123C8 | 276 | 5% | esi register allocation |

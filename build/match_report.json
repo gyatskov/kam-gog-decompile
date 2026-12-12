@@ -3966,6 +3966,12 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x46e138",
+  "sym": "?f@S46E138@@QAEXXZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x46e25f",
   "sym": "?f46E25F@@YAXHH@Z",
   "match": 100.0,

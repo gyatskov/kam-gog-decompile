@@ -747,3 +747,32 @@ int S49608E::f(void* a1, int a2)
     f2c = 0;
     return 1;
 }
+
+struct Rec46E { int f0; char pad[0x3e]; };
+static Rec46E gArr46E[6];
+static unsigned char gCount46E;
+extern "C" __declspec(dllimport) unsigned __stdcall GetTickCount();
+extern "C" void __cdecl srand46E(unsigned);
+extern "C" int __cdecl rand46E();
+struct S46E138 { void f(); };
+void S46E138::f()
+{
+    unsigned char buf[6];
+    unsigned short i;
+    unsigned short r;
+    srand46E(GetTickCount());
+    for (i = 0; i < 6; i++) buf[i] = 0xff;
+    for (i = 0; i < gCount46E; i++) buf[i] = (unsigned char)i;
+    for (i = 0; i < 6; i++) {
+        if (gArr46E[i].f0 != 0) {
+            while (1) {
+                r = rand46E() % gCount46E;
+                if (buf[r] != 0xff) {
+                    *(char*)&gArr46E[i].f0 = buf[r];
+                    buf[r] = 0xff;
+                    break;
+                }
+            }
+        }
+    }
+}
