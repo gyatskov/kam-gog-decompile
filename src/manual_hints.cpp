@@ -255,6 +255,25 @@ int S41F63F::f(G4196* arg) { return (arg->m1(this, 2) && arg->m1((char*)this + 2
 struct S41F69D { char b[8]; int f(G4196* arg); };
 int S41F69D::f(G4196* arg) { return (arg->m1(this, 2) && arg->m1((char*)this + 2, 2) && arg->m1((char*)this + 4, 8)) ? 1 : 0; }
 
+extern "C" __declspec(dllimport) void __cdecl fn48A3(void*, void*, int);
+extern "C" __declspec(dllimport) void __cdecl fn48A4(void*, void*, int, int);
+struct S48A2E0 { char pad[0x56400]; void m1(int); void m2(void*); void f(int arg); };
+void S48A2E0::f(int arg) { m1(1); fn48A3((char*)this + 0x4976a, (char*)this + 0x55f6a, arg); m2((char*)this + 0x4976a); m1(1); }
+struct S48A333 { char pad[0x56400]; void m1(int); void m2(void*); void f(int arg); };
+void S48A333::f(int arg) { m1(1); fn48A3((char*)this + 0x4976a, (char*)this + 0x56096, arg); m2((char*)this + 0x4976a); m1(1); }
+struct S48A386 { char pad[0x56400]; void m1(int); void m2(void*); void f(int arg); };
+void S48A386::f(int arg) { m1(1); fn48A3((char*)this + 0x4976a, (char*)this + 0x561c2, arg); m2((char*)this + 0x4976a); m1(1); }
+struct S48A3D9 { char pad[0x56400]; void m1(int); void m2(void*); void f(int arg); };
+void S48A3D9::f(int arg) { m1(1); fn48A3((char*)this + 0x4976a, (char*)this + 0x562ee, arg); m2((char*)this + 0x4976a); m1(1); }
+struct S48A184 { char pad[0x56400]; void m1(int); void m2(void*); void f(int a1, int a2); };
+void S48A184::f(int a1, int a2) { m1(1); fn48A4((char*)this + 0x4976a, (char*)this + 0x55aba, a1, a2); m2((char*)this + 0x4976a); m1(1); }
+struct S48A1DB { char pad[0x56400]; void m1(int); void m2(void*); void f(int a1, int a2); };
+void S48A1DB::f(int a1, int a2) { m1(1); fn48A4((char*)this + 0x4976a, (char*)this + 0x55e3e, a1, a2); m2((char*)this + 0x4976a); m1(1); }
+struct S48A232 { char pad[0x56400]; void m1(int); void m2(void*); void f(int a1, int a2); };
+void S48A232::f(int a1, int a2) { m1(1); fn48A4((char*)this + 0x4976a, (char*)this + 0x55d12, a1, a2); m2((char*)this + 0x4976a); m1(1); }
+struct S48A289 { char pad[0x56400]; void m1(int); void m2(void*); void f(int a1, int a2); };
+void S48A289::f(int a1, int a2) { m1(1); fn48A4((char*)this + 0x4976a, (char*)this + 0x55be6, a1, a2); m2((char*)this + 0x4976a); m1(1); }
+
 
 
 
