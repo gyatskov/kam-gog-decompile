@@ -144,7 +144,30 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
 - Iterate: edit -> `cl /c /Od /GX /Zp1` -> `_manual_map.py` -> `match.py`; read the
   `first diff @+offset` to localize the quirk.
 
-## Status of hard functions (as of 1008 matched)
+## 8. Per-file optimization flags — some functions are /O1, not /Od
+
+Not every game function was compiled `/Od`. A function whose shape is **deferred stack cleanup**
+(one `add esp,N` after several cdecl calls instead of per-call cleanup), a **`leave`** epilogue,
+**direct memory pushes** (`push dword [ebp+8]` instead of `mov reg,[ebp+8]; push reg`), and
+**`xor eax,eax; push eax` repeated for several zero args** is `/O1` codegen. Compiling the same
+source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` immediates instead.
+
+- Matched: `f49FBD9`/`f49FC34` (0x49FBD9/0x49FC34) — `char buf[12]; fn1(buf,&a2,a2,0,0,0,0); fn2(buf,a1);`
+  compiled **`/O1 /Gd /Zp1 /GX`** is byte-exact; `/Od` is not.
+- These live in **`src/manual_hints_o1.cpp`**, built with `/O1` (separate from the `/Od`
+  `manual_hints.cpp`). Map/match the same way (`_manual_map.py` + `match.py`).
+- `/O1` emits each function as its own COMDAT section; `match.py obj_func` was fixed to compute
+  the extent **per section** (it previously assumed a single `.text`, giving the first COMDAT
+  function size 0). `/Od` matching is unaffected.
+- Do NOT try to match `/Od`-shaped functions (full if/else temp frames, masked-bool loops) with
+  `/O1` — it over-optimizes them to branchless `setcc` (much shorter). The flag is per-function:
+  decide from the target's shape, then compile that source with the matching flag.
+- Source: GTA2 `docs/matching_quirks.md` ("Per-file compiler flags are real"). That doc is mostly
+  `/O2` C2-optimizer behavior (slot sorting by ref-count, commutative operand sort, tail merging,
+  constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
+  facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
+
+## Status of hard functions (as of 1010 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|
@@ -159,7 +182,6 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
 | LoadVideo | 0x486A50 | 196 | unmatched | SEH + chkstk + local obj (§2) |
 | CleanupFileHandle | 0x48B6F5 | 102 | unmatched | bool normalize (§6) |
 | (SEH ctor pair) | 0x472400/0x472C50 | 96 | unmatched | decreasing state 1→0, field0=0 before base/member ctor (§2) |
-| (buf-pack wrapper pair) | 0x49FBD9/0x49FC34 | 45 | unmatched | deferred cleanup `add esp,0x24`+`leave`, direct mem push, `xor eax;push eax`×4 (§6) |
 | (vtable obj-as-arg pair) | 0x49687C/0x49698A | 133 | unmatched | `call [vt+0x68]` with object pushed as arg, ecx clobbered (§3) |
 | (field OR pair) | 0x49455F/0x49461C | 68 | unmatched | constant-first register-OR (§6) |
 | (bool-temp trio) | 0x41EF60/0x415F00/0x415DD0 | 57-61 | unmatched | result-temp slot swap: target this=-4/temp=-8, source gives this=-8/temp=-4 (§4); 0x41EF60 also needs inverted `&&` |

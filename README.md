@@ -18,11 +18,11 @@ global-pointer/virtual-call forms, etc.).
 PP toolchain installed at C:\tools\vc6_9044 (from nolffan/toolchains msvc-6.00-9044).
 Build/match with: check.bat <src.cpp> <out.obj> <ann.json>  (uses vc6pp_env.bat)
 
-Progress: **1008 / 2306 game functions** matched byte-exact (see build/match_report.json).
+Progress: **1010 / 2306 game functions** matched byte-exact (see build/match_report.json).
 
 Of the 4387 total identified functions:
-  - 1008 matched byte-exact
-  - 1298 game functions still to match
+  - 1010 matched byte-exact
+  - 1296 game functions still to match
   - 132 CRT (byte-identical to libcmt, library code)
   - 1742 jmp-thunks + 191 import-jumps + 16 tiny stubs (linker artifacts, not hand-matchable)
 
@@ -40,5 +40,7 @@ Manual hints: named functions from manual-hints.txt hand-reconstructed in
   src/manual_hints.cpp (EA-tagged symbols S<ea>/f<ea>), mapped by tools/_manual_map.py
   and matched via tools/match.py. Targets the small/medium real functions the bulk
   sweep can't template (callbacks, Win32 wrappers, game-logic one-offs).
+  Some functions were compiled /O1 (not /Od): those live in src/manual_hints_o1.cpp,
+  built with /O1 /Gd /Zp1 /GX (see VC6_QUIRKS.md §8).
 
 Note: Hex-Rays return types are unreliable; many "return this" funcs are void.

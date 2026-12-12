@@ -6046,5 +6046,17 @@
   "sym": "?f@S640@@QAEXXZ",
   "match": 100.0,
   "status": "MATCH"
+ },
+ {
+  "orig": "0x49fbd9",
+  "sym": "?f49FBD9@@YAXHH@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x49fc34",
+  "sym": "?f49FC34@@YAXHH@Z",
+  "match": 100.0,
+  "status": "MATCH"
  }
 ]

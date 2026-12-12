@@ -45,17 +45,17 @@ def parse_obj(path):
     return secs, syms
 
 def obj_func(secs, syms, symname):
-    text = next(s for s in secs if s["name"] == ".text")
-    funcs = sorted([s for s in syms if s["sec"] > 0 and s["sc"] == 2
-                    and secs[s["sec"]-1]["name"] == ".text"], key=lambda x: x["value"])
-    target = next((s for s in funcs if s["name"] == symname), None)
+    target = next((s for s in syms if s["name"] == symname and s["sec"] > 0 and s["sc"] == 2), None)
     if target is None:
         return None
+    sec = secs[target["sec"]-1]
+    funcs = sorted([s for s in syms if s["sec"] == target["sec"] and s["sc"] == 2],
+                   key=lambda x: x["value"])
     start = target["value"]
     idx = funcs.index(target)
-    end = funcs[idx+1]["value"] if idx+1 < len(funcs) else len(text["data"])
-    data = text["data"][start:end]
-    reloc_offs = [rva - start for (rva, si, rt) in text["relocs"]
+    end = funcs[idx+1]["value"] if idx+1 < len(funcs) else len(sec["data"])
+    data = sec["data"][start:end]
+    reloc_offs = [rva - start for (rva, si, rt) in sec["relocs"]
                   if start <= rva < end and rt in ZERO_TYPES]
     return data, reloc_offs, start
 
