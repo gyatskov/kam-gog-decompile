@@ -274,6 +274,18 @@ void S48A232::f(int a1, int a2) { m1(1); fn48A4((char*)this + 0x4976a, (char*)th
 struct S48A289 { char pad[0x56400]; void m1(int); void m2(void*); void f(int a1, int a2); };
 void S48A289::f(int a1, int a2) { m1(1); fn48A4((char*)this + 0x4976a, (char*)this + 0x55be6, a1, a2); m2((char*)this + 0x4976a); m1(1); }
 
+struct G4215 { int m1(unsigned short); int m3(unsigned short, unsigned char); };
+static G4215* gPtr4215;
+struct S4215B1 { unsigned char b0; char pad[0x13]; unsigned short w14; int m2(int); void m4(int, int); int f(); };
+int S4215B1::f() { if (w14 == 0xffff) return 0; if (!m2(gPtr4215->m1(w14))) { gPtr4215->m3(w14, b0); w14 = 0xffff; return 0; } m4(1, 0xc8); return 1; }
+struct S42162B { unsigned char b0; char pad[0x13]; unsigned short w14; int m2(int); void m4(int, int); int f(); };
+int S42162B::f() { if (w14 == 0xffff) return 0; if (!m2(gPtr4215->m1(w14))) { gPtr4215->m3(w14, b0); w14 = 0xffff; return 0; } m4(1, 0xc8); return 1; }
+static int gX4196, gY4196;
+struct S419660 { char pad[0x44]; int m2(void*); void m3(void*); int f(G4196* arg); };
+int S419660::f(G4196* arg) { if (!arg->m1((char*)this + 0x20, 0x20)) return 0; if (!arg->m1((char*)this + 0x40, 0x20)) return 0; if (!m2(arg)) return 0; m3(&gX4196); m3(&gY4196); return 1; }
+struct S426602 { char pad[0x34]; int m2(void*); void m3(void*); int f(G4196* arg); };
+int S426602::f(G4196* arg) { if (!arg->m1((char*)this + 0x20, 0x10)) return 0; if (!arg->m1((char*)this + 0x30, 0x10)) return 0; if (!m2(arg)) return 0; m3(&gX4196); m3(&gY4196); return 1; }
+
 
 
 
