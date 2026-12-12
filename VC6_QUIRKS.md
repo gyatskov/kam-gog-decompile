@@ -144,7 +144,7 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
 - Iterate: edit -> `cl /c /Od /GX /Zp1` -> `_manual_map.py` -> `match.py`; read the
   `first diff @+offset` to localize the quirk.
 
-## Status of hard functions (as of 984 matched)
+## Status of hard functions (as of 1008 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|
@@ -162,6 +162,8 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
 | (buf-pack wrapper pair) | 0x49FBD9/0x49FC34 | 45 | unmatched | deferred cleanup `add esp,0x24`+`leave`, direct mem push, `xor eax;push eax`×4 (§6) |
 | (vtable obj-as-arg pair) | 0x49687C/0x49698A | 133 | unmatched | `call [vt+0x68]` with object pushed as arg, ecx clobbered (§3) |
 | (field OR pair) | 0x49455F/0x49461C | 68 | unmatched | constant-first register-OR (§6) |
+| (bool-temp trio) | 0x41EF60/0x415F00/0x415DD0 | 57-61 | unmatched | result-temp slot swap: target this=-4/temp=-8, source gives this=-8/temp=-4 (§4); 0x41EF60 also needs inverted `&&` |
+| (word-array RMW) | 0x47E9E4 | 60 | unmatched | `[this+eax*2-9]` negative disp member-array index (§4) |
 | GameLoop | 0x46509F | 1727 | structure recovered | switch state-machine, see below |
 | LoadMission | 0x41ACAF | 6974 | not started | very large |
 

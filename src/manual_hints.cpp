@@ -407,6 +407,26 @@ int S48B75B::f() { int t = gFn48B(field0, 0); if (t == -1) return 0; return t; }
 struct A4956 { int field0; int field4; };
 struct S495606 { int field0; char pad[0x14]; unsigned short field18; void f(unsigned short a1, A4956* a2); };
 void S495606::f(unsigned short a1, A4956* a2) { int t = a2->field4; field0 = t; field18 = a1; }
+struct S4894E4 { char pad[0x3f4]; int field3f4; void m1(int); int f(); };
+int S4894E4::f() { m1(0); int t = field3f4; m1(0); return t; }
+static int g40ECa, g40ECb;
+struct G40EC { int m1(int*, int); int m2(int*, int); };
+int f40ECDE(G40EC* a1) { if (!a1->m1(&g40ECa, 0x834)) return 0; return a1->m2(&g40ECb, 0xbf38); }
+struct S489392 { char pad[0x3d416]; int field3d416; void m1(int); int f(); };
+int S489392::f() { int t = 0; m1(5); t = field3d416; m1(5); return t; }
+struct S489691 { char pad[0x56866]; int field56866; void m1(int); int f(); };
+int S489691::f() { int t = -1; m1(6); t = field56866; m1(6); return t; }
+struct A420 { void m1(char*, char*); };
+struct S420B86 { void m2(char, char, int, int); void f(A420* a1); };
+void S420B86::f(A420* a1) { char b1, b2; a1->m1(&b2, &b1); m2(b2, b1, 1, 1); }
+struct S420BB9 { void m2(char, char, int, int); void f(A420* a1); };
+void S420BB9::f(A420* a1) { char b1, b2; a1->m1(&b2, &b1); m2(b2, b1, 1, 0); }
+struct S48D1A1 { char pad[4]; unsigned short field4; char* field6; void f(int a1, int a2, unsigned char a3); };
+void S48D1A1::f(int a1, int a2, unsigned char a3) { field6[(a1 & 0xffff) + (a2 & 0xffff)*field4] = a3; }
+struct Rec4188 { int field0; char pad[0x5f]; };
+static Rec4188 gArr4188[4];
+struct S4188D9 { unsigned char m1(); int f(); };
+int S4188D9::f() { unsigned char t = m1(); if (t == 0xff) return 0; return gArr4188[t].field0; }
 
 
 
