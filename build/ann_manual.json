@@ -1,5 +1,13 @@
 [
 {
+"orig": "0x405b88",
+"sym": "?f@S405B88@@QAEHPAUA405B88@@@Z"
+},
+{
+"orig": "0x405bbf",
+"sym": "?f@S405BBF@@QAEHPAUA405BBF@@@Z"
+},
+{
 "orig": "0x4070fc",
 "sym": "?f@S4070FC@@QAEXE@Z"
 },
@@ -60,6 +68,14 @@
 "sym": "?f@S4124DC@@QAEXXZ"
 },
 {
+"orig": "0x4125eb",
+"sym": "?f@S4125EB@@QAEHEE@Z"
+},
+{
+"orig": "0x412c1e",
+"sym": "?f@S412C1E@@QAEXXZ"
+},
+{
 "orig": "0x413820",
 "sym": "?f@S413820@@QAEPAU1@G@Z"
 },
@@ -78,6 +94,10 @@
 {
 "orig": "0x4139d0",
 "sym": "?f4139D0@@YAHXZ"
+},
+{
+"orig": "0x413c51",
+"sym": "?f413C51@@YAHXZ"
 },
 {
 "orig": "0x413c91",
@@ -130,6 +150,10 @@
 {
 "orig": "0x4188d9",
 "sym": "?f@S4188D9@@QAEHXZ"
+},
+{
+"orig": "0x418a63",
+"sym": "?f@S418A63@@QAEHE@Z"
 },
 {
 "orig": "0x419660",
@@ -188,8 +212,16 @@
 "sym": "?f@S420BB9@@QAEXPAUA420@@@Z"
 },
 {
+"orig": "0x420c96",
+"sym": "?f@S420C96@@QAEXXZ"
+},
+{
 "orig": "0x420cfa",
 "sym": "?f@S420CFA@@QAEHE@Z"
+},
+{
+"orig": "0x4210bf",
+"sym": "?f@S4210BF@@QAEHXZ"
 },
 {
 "orig": "0x42113e",
@@ -310,6 +342,14 @@
 {
 "orig": "0x436c39",
 "sym": "?f@S436C39@@QAEXG@Z"
+},
+{
+"orig": "0x4394c5",
+"sym": "?f@S4394C5@@QAEHHH@Z"
+},
+{
+"orig": "0x43981b",
+"sym": "?f@S43981B@@QAEXHG@Z"
 },
 {
 "orig": "0x43a9f0",
@@ -498,6 +538,10 @@
 {
 "orig": "0x4544ba",
 "sym": "?f@S4544BA@@QAEXXZ"
+},
+{
+"orig": "0x454594",
+"sym": "?f@S454594@@QAEXPAX@Z"
 },
 {
 "orig": "0x4545d0",
@@ -700,6 +744,18 @@
 "sym": "?f@S47747E@@QAEXXZ"
 },
 {
+"orig": "0x47751a",
+"sym": "?f@S47751A@@QAEXXZ"
+},
+{
+"orig": "0x477708",
+"sym": "?f@S477708@@QAEXXZ"
+},
+{
+"orig": "0x4779a9",
+"sym": "?f@S4779A9@@QAEXXZ"
+},
+{
 "orig": "0x477c6a",
 "sym": "?f@S477C6A@@QAEXHH@Z"
 },
@@ -734,6 +790,10 @@
 {
 "orig": "0x479f9f",
 "sym": "?f@S479F9F@@QAEXXZ"
+},
+{
+"orig": "0x479fc1",
+"sym": "?f@S479FC1@@QAEXHHHH@Z"
 },
 {
 "orig": "0x47abb9",
@@ -980,6 +1040,10 @@
 "sym": "?f@S48A46F@@QAEXH@Z"
 },
 {
+"orig": "0x48a920",
+"sym": "?f@S48A920@@QAE_NHH@Z"
+},
+{
 "orig": "0x48b670",
 "sym": "?f@S48B670@@QAEXXZ"
 },
@@ -1082,6 +1146,10 @@
 {
 "orig": "0x4929cc",
 "sym": "?f@S4929CC@@QAEHXZ"
+},
+{
+"orig": "0x492e38",
+"sym": "?f@S492E38@@QAE_NXZ"
 },
 {
 "orig": "0x4932da",

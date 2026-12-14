@@ -1728,3 +1728,79 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char*, unsigned, unsigned, void*, unsigned, unsigned, void*);
 struct S48B786 { void* f0; const char* f4; void f(); };
 void S48B786::f() { CloseHandle(f0); f0 = CreateFileA(f4, 0xc0000000, 0, 0, 2, 0x80, 0); }
+
+struct A405B88 { int m(void*, int); int m2(void*, int); };
+struct S405B88 { char pad[2]; int f2; int f(A405B88* a1); };
+int S405B88::f(A405B88* a1) { if (!a1->m(this, 2)) return 0; return a1->m2(&f2, 0x2328); }
+
+struct S4210BF { char pad[0x36]; unsigned char f36; int m1(); int m2(); int f(); };
+int S4210BF::f() { if (m1()) return 0; if (f36) return 0; return m2() == 0; }
+
+struct V48A920 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual int fn(int, int); };
+extern V48A920* g48A920;
+struct S48A920 { bool f(int a1, int a2); };
+bool S48A920::f(int a1, int a2) { if (!g48A920) return 0; return g48A920->fn(a1, a2) == 0; }
+
+struct R454594 { void m2(); };
+struct G454594 { R454594* m(void*); };
+extern G454594* g454594;
+struct S454594 { char pad[0x16]; void* f16; void f(void* a1); };
+void S454594::f(void* a1) { if (a1 == f16) return; f16 = a1; g454594->m(f16)->m2(); }
+
+extern "C" unsigned short __cdecl fn477708(void*);
+struct O477708 { void m(unsigned short); };
+struct S477708 { char pad[0x43]; void* f43; char pad47[2]; unsigned short f49; O477708* f4b; void m2(); void f(); };
+void S477708::f() { f49 = fn477708(f43); f4b->m(f49); m2(); }
+
+extern "C" char* __cdecl strncpy4779(char*, const char*, unsigned);
+struct S4779A9 { char pad[0x43]; char* f43; char pad47[0xb]; char f52[0x7d0]; void f(); };
+void S4779A9::f() { if (f43 && *f43) strncpy4779(f52, f43, 0x7d0); }
+
+struct O47751A { void m(unsigned short); };
+struct S47751A { char pad[0x49]; unsigned short f49; O47751A* f4b; void f(); };
+void S47751A::f() { if (f49 > 0) { f49--; f4b->m(f49); } }
+
+struct N492E38 { N492E38* next; };
+struct S492E38 { char pad[4]; N492E38* f4; int m1(); bool f(); };
+bool S492E38::f() { if (!(unsigned char)m1()) return 0; while (f4->next) f4 = f4->next; return 1; }
+
+struct Rect412C { int a, b, c, d; Rect412C(int, int, int, int); };
+struct S412C1E { char pad[8]; int f8; int fc; void m(Rect412C*, int); void f(); };
+void S412C1E::f() { Rect412C r(1, 1, f8 - 2, fc - 2); m(&r, 0xff); }
+
+extern int gTable418A63[];
+struct S418A63 { char pad[0x11]; int f11; int f(unsigned char a1); };
+int S418A63::f(unsigned char a1) { unsigned int t = f11 & gTable418A63[a1]; t >>= a1 << 2; return t; }
+
+struct S420C96 { unsigned char f0; char pad[0x2c]; unsigned char f2d; union { unsigned short f2e; struct { unsigned char pad2; unsigned short f2f; } ov; }; void f(); };
+void S420C96::f() { switch (f0) { case 0: f2d = 0xff; f2e = 0xffff; break; case 9: ov.f2f = 0xffff; break; } }
+
+struct A405BBF { int m(void*, int); int m2(void*, int); };
+struct S405BBF { char pad[2]; int f2; void m0(); int f(A405BBF* a1); };
+int S405BBF::f(A405BBF* a1) { m0(); if (!a1->m(this, 2)) return 0; return a1->m2(&f2, 0x2328); }
+
+struct S4394C5 { char pad[0x2c]; int f2c; int m1(int); void m2(); int f(int a1, int a2); };
+int S4394C5::f(int a1, int a2) { int t = m1(a1); if (t != f2c) { f2c = t; m2(); } return 1; }
+
+struct S43981B { char pad[0x24]; unsigned short f24; void m0(); void m1(int, int, int, int); void m2(int); void f(int a1, unsigned short a2); };
+void S43981B::f(int a1, unsigned short a2) { m0(); f24 = a2; m1(a1, 0, 2, 0xffff); m2(0x40); }
+
+struct Sub479FC1 { void m2(unsigned char, unsigned char, unsigned char, unsigned char); };
+struct S479FC1 { unsigned char f0; char pad1[4]; unsigned char f5; char pad6[0x1a]; unsigned char f20; unsigned char f21; int m1(); void f(int, int, int, int); };
+void S479FC1::f(int, int, int, int) { if (m1()) ((Sub479FC1*)((char*)this + 4))->m2(f0, f5, f20, f21); }
+
+struct S4125EB { char pad[8]; unsigned int f8; unsigned int fc; int f(unsigned char a1, unsigned char a2); };
+int S4125EB::f(unsigned char a1, unsigned char a2) { if (a1 > f8 - 2 || a2 > fc - 2) return 0; return 1; }
+
+struct R413C51 { int m3(); };
+struct G4413C51 { R413C51* m2(void*); };
+struct G1413C51 { int m1(); };
+extern G1413C51* g413C51_1;
+extern unsigned char g413C51_2;
+extern void* g413C51_3;
+extern G4413C51* g413C51_4;
+int f413C51() {
+    if (!g413C51_1->m1()) return 0;
+    if (!g413C51_2) return 0;
+    return g413C51_4->m2(g413C51_3)->m3();
+}

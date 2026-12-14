@@ -255,6 +255,10 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
 - **Merged fail block**: multiple `return 0` paths sharing one `xor eax,eax; jmp end` need
   `if(!(A && B)) return 0;` or `if(A==0 || B==0) return 0;` — the `||`/`&&` merges them.
   Separate `if(!A)return 0; if(!B)return 0;` emit separate inline returns. (ReadStructuredFile2.)
+  **Polarity matters**: `if (A && B) return 1; return 0;` emits `ja Lfail` for BOTH conditions,
+  while `if (!A || !B) return 0; return 1;` (i.e. `if (a1 > lim || a2 > lim) return 0; return 1;`)
+  emits `ja Lfail` for the first and `jbe Lret1` for the second with the fail block shared —
+  matching 0x4125EB. If the second branch is `jbe` instead of `ja`, flip `&&`→`||` (or vice versa).
 - **`do{...}while(cond)`**: the back-edge is the loop condition (`cmp; jne LOOP`), fall-through
   exits. Use do-while when the target's back-edge is a condition compare. (ErrorMessage 0x48EF79.)
 - **`while(1)` is NOT folded at /Od**: emits `mov edx,1; test edx,edx; je EXIT` for the condition,
@@ -381,7 +385,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1202 matched)
+## Status of hard functions (as of 1219 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|
