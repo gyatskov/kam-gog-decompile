@@ -2,13 +2,14 @@
 
 **DISCLAIMER**: BYOA: To run the executable you need a legally obtained copy of the game (only tested with the US GOG Release `1.58 SR2`). This repo does not and will never ship game assets.
 
-This is the second attempt, following a manual take with IDA which yielded ~200 function guesses.
+This is the second attempt, following a manual take analyzing strings and imports with IDA which yielded ~200 function guesses.
+The present repo has been published at around ~50% game functions reconstructed byte-exactly.
 
 ## Goals
 
  * Somewhat readable and IDE-navigatable C/C++ source code
- * Matching Build: Binary compatibility (VC6 build)
- * Documentation of interesting techniques
+ * Matching Build: Binary compatibility with the original .exe 
+ * Documentation of interesting techniques/compiler quirks for projects to come
 
 ## Non-Goals
 
@@ -25,12 +26,6 @@ This is the second attempt, following a manual take with IDA which yielded ~200 
     - Android
  * UTF8
  * i18n
-
-## Progress
-
-**Phase 1 (ongoing)**: Byte-exact (modulo resource icons) recompilation
-**Phase 2**: Toolchain cleanup & Navigatable source code generation
-**Phase 3**: Readable C/C++ code
 
 # Identified Toolchain 
 
@@ -49,7 +44,15 @@ Shoutout to [CriminalRETeam/gta2_re](https://github.com/CriminalRETeam/gta2_re/b
 PP toolchain expected at C:\tools\vc6_9044 (from gh nolffan/toolchains msvc-6.00-9044).
 Build/match with: check.bat <src.cpp> <out.obj> <ann.json>  (uses vc6pp_env.bat)
 
-Progress: **1064 / 2311 game functions** matched byte-exact (see build/match_report.json).
+## Progress
+
+**Phase 1 (ongoing)**: Byte-exact (modulo resource icons) recompilation
+
+**Phase 2**: Toolchain cleanup & Navigatable source code generation
+
+**Phase 3**: Readable C/C++ code
+
+Current Progress: **1064 / 2311 game functions** matched byte-exact (see build/match_report.json).
 
 Of the 4387 total identified functions:
   - 1064 matched byte-exact
@@ -75,6 +78,7 @@ Manual hints: named functions from manual-hints.txt hand-reconstructed in
   Some functions were compiled /O1 (not /Od): those live in src/manual_hints_o1.cpp,
   built with /O1 /Gd /Zp1 /GX (see VC6_QUIRKS.md §8).
 
-# IDA Notes
+
+## IDA Notes
 
 Hex-Rays return types are unreliable; many "return this" funcs are void.
