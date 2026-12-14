@@ -1,5 +1,37 @@
 # Knights and Merchants (GOG Release) Matching Recompilation
 
+**DISCLAIMER**: BYOA: To run the executable you need a legally obtained copy of the game (only tested with the US GOG Release `1.58 SR2`). This repo does not and will never ship game assets.
+
+This is the second attempt, following a manual take with IDA which yielded ~200 function guesses.
+
+## Goals
+
+ * Somewhat readable and IDE-navigatable C/C++ source code
+ * Matching Build: Binary compatibility (VC6 build)
+ * Documentation of interesting techniques
+
+## Non-Goals
+
+ * Rust rewrite
+ * Competing with KAM Remake (their source code was not used as for this project)
+
+## Maybe goals (separate branch)
+
+ * QoL improvements (Widescreen, etc.)
+ * modern toolchain support
+ * multi-platform support
+    - wasm
+    - Linux
+    - Android
+ * UTF8
+ * i18n
+
+## Progress
+
+**Phase 1 (ongoing)**: Byte-exact (modulo resource icons) recompilation
+**Phase 2**: Toolchain cleanup & Navigatable source code generation
+**Phase 3**: Readable C/C++ code
+
 # Identified Toolchain 
 
  * VC6 with Processor Pack build 9044
@@ -12,6 +44,7 @@ Compiler flags: `/Od /Gd /Zp1 /MT /GX` (static `/MT` CRT, C++ EH on), no RTTI (`
 **Codegen quirks reference: [VC6_QUIRKS.md](VC6_QUIRKS.md)** — consult when a hand-written
 function won't byte-match (SEH/constructor frames, stack-slot allocation, branch layout,
 global-pointer/virtual-call forms, etc.).
+Shoutout to [CriminalRETeam/gta2_re](https://github.com/CriminalRETeam/gta2_re/blob/690da97ac22986f1801ea2e1628fc34744118e90/docs/matching_quirks.md?plain=1#L4).
 
 PP toolchain expected at C:\tools\vc6_9044 (from gh nolffan/toolchains msvc-6.00-9044).
 Build/match with: check.bat <src.cpp> <out.obj> <ann.json>  (uses vc6pp_env.bat)
