@@ -52,16 +52,18 @@ Build/match with: check.bat <src.cpp> <out.obj> <ann.json>  (uses vc6pp_env.bat)
 
 **Phase 3**: Readable C/C++ code
 
-Current Progress: **1150 / 2311 game functions** matched byte-exact (see build/match_report.json).
+Current Progress: **1150 / 2110 game functions** matched byte-exact (see build/match_report.json).
 
 Of the 4387 total identified functions:
   - 1150 matched byte-exact
-  - 1161 game functions still to match
-  - 127 CRT (byte-identical to libcmt, library code)
+  - 960 game functions still to match
+  - 328 CRT (byte-identical to libcmt, library code)
   - 1742 jmp-thunks + 191 import-jumps + 16 tiny stubs (linker artifacts, not hand-matchable)
 
-"Game functions" = matched + remaining real code = 2311 (excludes thunks/import-jumps/stubs/CRT).
+"Game functions" = matched + remaining real code = 2110 (excludes thunks/import-jumps/stubs/CRT).
 Recompute the breakdown with: `py tools/_census_full.py`
+(CRT count was 127 until `crt_tag.py` was fixed to index every `.text` COMDAT section in a libcmt
+member, not just the first — that recovered ~201 library functions incl. `_ValidateRead/Write/Execute`.)
 
 Recovered type: Obj (src/types.h). Pattern families in src/patterns*.cpp.
 

@@ -1,18 +1,63 @@
 [
 {
-"orig": "0x499385",
-"sym": "_abs",
-"size": 11
-},
-{
 "orig": "0x499390",
-"sym": "??3@YAXPAX@Z",
+"sym": "_atoi",
 "size": 11
 },
 {
-"orig": "0x49939b",
-"sym": "??2@YAPAXI@Z",
-"size": 14
+"orig": "0x4993dd",
+"sym": "?_CallMemberFunction0@@YGXPAX0@Z",
+"size": 7
+},
+{
+"orig": "0x4993e4",
+"sym": "?_CallMemberFunction0@@YGXPAX0@Z",
+"size": 7
+},
+{
+"orig": "0x4993eb",
+"sym": "?_CallMemberFunction0@@YGXPAX0@Z",
+"size": 7
+},
+{
+"orig": "0x4993f2",
+"sym": "?_UnwindNestedFrames@@YGXPAUEHRegistrationNode@@PAUEHExceptionRecord@@@Z",
+"size": 79
+},
+{
+"orig": "0x499441",
+"sym": "___CxxFrameHandler",
+"size": 54
+},
+{
+"orig": "0x499477",
+"sym": "___CxxLongjmpUnwind@4",
+"size": 26
+},
+{
+"orig": "0x499491",
+"sym": "?_CallCatchBlock2@@YAPAXPAUEHRegistrationNode@@PBU_s_FuncInfo@@PAXHK@Z",
+"size": 84
+},
+{
+"orig": "0x4994e5",
+"sym": "?CatchGuardHandler@@YA?AW4_EXCEPTION_DISPOSITION@@PAUEHExceptionRecord@@PAUCatchGuardRN@@PAX2@Z",
+"size": 37
+},
+{
+"orig": "0x49950a",
+"sym": "?_CallSETranslator@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAX2PBU_s_FuncInfo@@H1@Z",
+"size": 182
+},
+{
+"orig": "0x4995c0",
+"sym": "?TranslatorGuardHandler@@YA?AW4_EXCEPTION_DISPOSITION@@PAUEHExceptionRecord@@PAUTranslatorGuardRN@@PAX2@Z",
+"size": 117
+},
+{
+"orig": "0x499635",
+"sym": "?_GetRangeOfTrysToCheck@@YAPBU_s_TryBlockMapEntry@@PBU_s_FuncInfo@@HHPAI1@Z",
+"size": 123
 },
 {
 "orig": "0x4996d0",
@@ -35,6 +80,11 @@
 "size": 23
 },
 {
+"orig": "0x4997b6",
+"sym": "__cfltcvt_init",
+"size": 56
+},
+{
 "orig": "0x499800",
 "sym": "__ftol",
 "size": 39
@@ -43,6 +93,11 @@
 "orig": "0x499827",
 "sym": "_srand",
 "size": 13
+},
+{
+"orig": "0x499834",
+"sym": "_rand",
+"size": 34
 },
 {
 "orig": "0x499860",
@@ -95,6 +150,21 @@
 "size": 205
 },
 {
+"orig": "0x499e0b",
+"sym": "__findnext",
+"size": 200
+},
+{
+"orig": "0x499ed3",
+"sym": "__findclose",
+"size": 32
+},
+{
+"orig": "0x499ef3",
+"sym": "___timet_from_ft",
+"size": 100
+},
+{
 "orig": "0x499f60",
 "sym": "_memset",
 "size": 88
@@ -120,14 +190,24 @@
 "size": 264
 },
 {
+"orig": "0x49a2ab",
+"sym": "__amsg_exit",
+"size": 37
+},
+{
 "orig": "0x49a2f4",
 "sym": "_free",
 "size": 233
 },
 {
-"orig": "0x49a3dd",
-"sym": "_malloc",
-"size": 18
+"orig": "0x49a3ef",
+"sym": "__nh_malloc",
+"size": 44
+},
+{
+"orig": "0x49a41b",
+"sym": "__heap_alloc",
+"size": 252
 },
 {
 "orig": "0x49a517",
@@ -135,9 +215,69 @@
 "size": 155
 },
 {
+"orig": "0x49a5b2",
+"sym": "?FindHandler@@YAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAXPBU_s_FuncInfo@@EH1@Z",
+"size": 435
+},
+{
+"orig": "0x49a765",
+"sym": "?FindHandlerForForeignException@@YAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAXPBU_s_FuncInfo@@HH1@Z",
+"size": 170
+},
+{
+"orig": "0x49a80f",
+"sym": "?TypeMatch@@YAHPBU_s_HandlerType@@PBU_s_CatchableType@@PBU_s_ThrowInfo@@@Z",
+"size": 93
+},
+{
+"orig": "0x49a86c",
+"sym": "___FrameUnwindToState",
+"size": 158
+},
+{
+"orig": "0x49a90a",
+"sym": "?FrameUnwindFilter@@YAHPAU_EXCEPTION_POINTERS@@@Z",
+"size": 22
+},
+{
+"orig": "0x49a920",
+"sym": "?CatchIt@@YAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAXPBU_s_FuncInfo@@PBU_s_HandlerType@@PBU_s_CatchableType@@PBU_s_TryBlockMapEntry@@H1E@Z",
+"size": 123
+},
+{
+"orig": "0x49a99b",
+"sym": "?CallCatchBlock@@YAPAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PBU_s_FuncInfo@@PAXHK@Z",
+"size": 283
+},
+{
+"orig": "0x49aab6",
+"sym": "?ExFilterRethrow@@YAHPAU_EXCEPTION_POINTERS@@@Z",
+"size": 42
+},
+{
+"orig": "0x49aae0",
+"sym": "?BuildCatchObject@@YAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PBU_s_HandlerType@@PBU_s_CatchableType@@@Z",
+"size": 452
+},
+{
+"orig": "0x49aca4",
+"sym": "?_DestructExceptionObject@@YAXPAUEHExceptionRecord@@E@Z",
+"size": 103
+},
+{
+"orig": "0x49ad0b",
+"sym": "?AdjustPointer@@YAPAXPAXABUPMD@@@Z",
+"size": 35
+},
+{
 "orig": "0x49ad7c",
 "sym": "__mtinit",
 "size": 84
+},
+{
+"orig": "0x49ae01",
+"sym": "__getptd",
+"size": 103
 },
 {
 "orig": "0x49af14",
@@ -145,9 +285,14 @@
 "size": 97
 },
 {
-"orig": "0x49afe3",
-"sym": "__setdefaultprecision",
-"size": 18
+"orig": "0x49af75",
+"sym": "?unexpected@@YAXXZ",
+"size": 24
+},
+{
+"orig": "0x49af8d",
+"sym": "?_inconsistency@@YAXXZ",
+"size": 86
 },
 {
 "orig": "0x49aff5",
@@ -155,9 +300,64 @@
 "size": 62
 },
 {
+"orig": "0x49b033",
+"sym": "__ms_p5_mp_test_fdiv",
+"size": 41
+},
+{
 "orig": "0x49b05c",
 "sym": "__forcdecpt",
 "size": 90
+},
+{
+"orig": "0x49b0b6",
+"sym": "__cropzeros",
+"size": 78
+},
+{
+"orig": "0x49b104",
+"sym": "__positive",
+"size": 24
+},
+{
+"orig": "0x49b11c",
+"sym": "__fassign",
+"size": 62
+},
+{
+"orig": "0x49b15a",
+"sym": "__cftoe",
+"size": 97
+},
+{
+"orig": "0x49b1bb",
+"sym": "__cftoe2",
+"size": 194
+},
+{
+"orig": "0x49b27d",
+"sym": "__cftof",
+"size": 85
+},
+{
+"orig": "0x49b2d2",
+"sym": "__cftof2",
+"size": 167
+},
+{
+"orig": "0x49b379",
+"sym": "__cftog",
+"size": 147
+},
+{
+"orig": "0x49b40c",
+"sym": "__cfltcvt",
+"size": 81
+},
+{
+"orig": "0x49b45d",
+"sym": "__shift",
+"size": 37
 },
 {
 "orig": "0x49b4fc",
@@ -250,6 +450,36 @@
 "size": 280
 },
 {
+"orig": "0x49c3c5",
+"sym": "_write_char",
+"size": 53
+},
+{
+"orig": "0x49c3fa",
+"sym": "_write_multi_char",
+"size": 49
+},
+{
+"orig": "0x49c42b",
+"sym": "_write_string",
+"size": 56
+},
+{
+"orig": "0x49c463",
+"sym": "_get_int_arg",
+"size": 13
+},
+{
+"orig": "0x49c470",
+"sym": "_get_int64_arg",
+"size": 16
+},
+{
+"orig": "0x49c480",
+"sym": "_get_short_arg",
+"size": 14
+},
+{
 "orig": "0x49c48e",
 "sym": "__dosmaperr",
 "size": 115
@@ -265,9 +495,19 @@
 "size": 45
 },
 {
+"orig": "0x49c7d0",
+"sym": "__initterm",
+"size": 26
+},
+{
 "orig": "0x49c7ea",
 "sym": "__XcptFilter",
 "size": 318
+},
+{
+"orig": "0x49c928",
+"sym": "_xcptlookup",
+"size": 58
 },
 {
 "orig": "0x49c962",
@@ -285,6 +525,11 @@
 "size": 153
 },
 {
+"orig": "0x49cb0c",
+"sym": "_parse_cmdline",
+"size": 436
+},
+{
 "orig": "0x49ccc0",
 "sym": "___crtGetEnvironmentStringsA",
 "size": 306
@@ -295,9 +540,24 @@
 "size": 444
 },
 {
+"orig": "0x49cfae",
+"sym": "__ioterm",
+"size": 84
+},
+{
 "orig": "0x49d002",
 "sym": "__GetLinkerVersion",
 "size": 45
+},
+{
+"orig": "0x49d02f",
+"sym": "___heap_select",
+"size": 328
+},
+{
+"orig": "0x49d177",
+"sym": "__heap_init",
+"size": 93
 },
 {
 "orig": "0x49d284",
@@ -315,14 +575,119 @@
 "size": 57
 },
 {
+"orig": "0x49d395",
+"sym": "__NMSG_WRITE",
+"size": 339
+},
+{
+"orig": "0x49d5eb",
+"sym": "___sbh_heap_init",
+"size": 72
+},
+{
+"orig": "0x49d633",
+"sym": "___sbh_find_block",
+"size": 43
+},
+{
+"orig": "0x49d65e",
+"sym": "___sbh_free_block",
+"size": 809
+},
+{
+"orig": "0x49d987",
+"sym": "___sbh_alloc_block",
+"size": 777
+},
+{
+"orig": "0x49dc90",
+"sym": "___sbh_alloc_new_region",
+"size": 177
+},
+{
+"orig": "0x49dd41",
+"sym": "___sbh_alloc_new_group",
+"size": 251
+},
+{
+"orig": "0x49de3c",
+"sym": "___sbh_resize_block",
+"size": 758
+},
+{
+"orig": "0x49e203",
+"sym": "___sbh_heap_check",
+"size": 815
+},
+{
+"orig": "0x49e554",
+"sym": "___old_sbh_new_region",
+"size": 324
+},
+{
+"orig": "0x49e698",
+"sym": "___old_sbh_release_region",
+"size": 86
+},
+{
+"orig": "0x49e6ee",
+"sym": "___old_sbh_decommit_pages",
+"size": 194
+},
+{
+"orig": "0x49e7b0",
+"sym": "___old_sbh_find_block",
+"size": 87
+},
+{
+"orig": "0x49e807",
+"sym": "___old_sbh_free_block",
+"size": 69
+},
+{
+"orig": "0x49e84c",
+"sym": "___old_sbh_alloc_block",
+"size": 520
+},
+{
+"orig": "0x49ea54",
+"sym": "___old_sbh_alloc_block_from_page",
+"size": 292
+},
+{
+"orig": "0x49eb78",
+"sym": "___old_sbh_resize_block",
+"size": 169
+},
+{
 "orig": "0x49ed7f",
 "sym": "__mtinitlocks",
 "size": 41
 },
 {
+"orig": "0x49eda8",
+"sym": "__mtdeletelocks",
+"size": 108
+},
+{
+"orig": "0x49ee14",
+"sym": "__lock",
+"size": 97
+},
+{
+"orig": "0x49ee75",
+"sym": "__unlock",
+"size": 21
+},
+{
 "orig": "0x49eea2",
 "sym": "?_set_new_handler@@YAP6AHI@ZP6AHI@Z@Z",
 "size": 36
+},
+{
+"orig": "0x49eecc",
+"sym": "__callnewh",
+"size": 27
 },
 {
 "orig": "0x49eee7",
@@ -340,6 +705,11 @@
 "size": 28
 },
 {
+"orig": "0x49ef83",
+"sym": "?_ValidateExecute@@YAHP6GHXZ@Z",
+"size": 24
+},
+{
 "orig": "0x49f2d5",
 "sym": "_calloc",
 "size": 317
@@ -355,6 +725,36 @@
 "size": 19
 },
 {
+"orig": "0x49f43c",
+"sym": "__clearfp",
+"size": 20
+},
+{
+"orig": "0x49f450",
+"sym": "__control87",
+"size": 53
+},
+{
+"orig": "0x49f49b",
+"sym": "__fpreset",
+"size": 43
+},
+{
+"orig": "0x49f4c6",
+"sym": "__abstract_cw",
+"size": 146
+},
+{
+"orig": "0x49f558",
+"sym": "__hw_cw",
+"size": 137
+},
+{
+"orig": "0x49f5e1",
+"sym": "__abstract_sw",
+"size": 53
+},
+{
 "orig": "0x49f616",
 "sym": "__isctype",
 "size": 117
@@ -365,9 +765,64 @@
 "size": 8
 },
 {
+"orig": "0x49f693",
+"sym": "_tolower",
+"size": 111
+},
+{
+"orig": "0x49f702",
+"sym": "__tolower_lk",
+"size": 203
+},
+{
 "orig": "0x49f7cd",
 "sym": "__ZeroTail",
 "size": 73
+},
+{
+"orig": "0x49f816",
+"sym": "__IncMan",
+"size": 86
+},
+{
+"orig": "0x49f86c",
+"sym": "__RoundMan",
+"size": 140
+},
+{
+"orig": "0x49f8f8",
+"sym": "__CopyMan",
+"size": 27
+},
+{
+"orig": "0x49f913",
+"sym": "__FillZeroMan",
+"size": 12
+},
+{
+"orig": "0x49f91f",
+"sym": "__IsZeroMan",
+"size": 27
+},
+{
+"orig": "0x49f93a",
+"sym": "__ShrMan",
+"size": 141
+},
+{
+"orig": "0x49f9c7",
+"sym": "__ld12cvt",
+"size": 364
+},
+{
+"orig": "0x49fb5f",
+"sym": "__ld12told",
+"size": 122
+},
+{
+"orig": "0x49fc06",
+"sym": "__atoldbl",
+"size": 46
 },
 {
 "orig": "0x49fc61",
@@ -380,6 +835,11 @@
 "size": 92
 },
 {
+"orig": "0x49fd34",
+"sym": "___dtold",
+"size": 182
+},
+{
 "orig": "0x49fdf3",
 "sym": "__87except",
 "size": 208
@@ -390,9 +850,19 @@
 "size": 101
 },
 {
+"orig": "0x49ff28",
+"sym": "__lseek_lk",
+"size": 115
+},
+{
 "orig": "0x49ff9b",
 "sym": "__lseek",
 "size": 101
+},
+{
+"orig": "0x4a0000",
+"sym": "__write_lk",
+"size": 395
 },
 {
 "orig": "0x4a018b",
@@ -410,9 +880,39 @@
 "size": 168
 },
 {
+"orig": "0x4a02a0",
+"sym": "___endstdio",
+"size": 20
+},
+{
+"orig": "0x4a02b4",
+"sym": "__lock_file",
+"size": 47
+},
+{
+"orig": "0x4a02e3",
+"sym": "__lock_file2",
+"size": 35
+},
+{
+"orig": "0x4a0306",
+"sym": "__lock_file",
+"size": 47
+},
+{
+"orig": "0x4a0335",
+"sym": "__lock_file2",
+"size": 35
+},
+{
 "orig": "0x4a0358",
 "sym": "_wctomb",
 "size": 89
+},
+{
+"orig": "0x4a03b1",
+"sym": "__wctomb_lk",
+"size": 105
 },
 {
 "orig": "0x4a0420",
@@ -430,14 +930,74 @@
 "size": 46
 },
 {
+"orig": "0x4a0533",
+"sym": "__tzset",
+"size": 22
+},
+{
+"orig": "0x4a0549",
+"sym": "__tzset_lk",
+"size": 647
+},
+{
+"orig": "0x4a07d0",
+"sym": "__isindst",
+"size": 33
+},
+{
+"orig": "0x4a07f1",
+"sym": "__isindst_lk",
+"size": 428
+},
+{
+"orig": "0x4a099d",
+"sym": "_cvtdate",
+"size": 320
+},
+{
+"orig": "0x4a0b93",
+"sym": "__ismbbkana",
+"size": 39
+},
+{
+"orig": "0x4a0bba",
+"sym": "_x_ismbbtype",
+"size": 49
+},
+{
 "orig": "0x4a0beb",
 "sym": "__setmbcp",
 "size": 429
 },
 {
-"orig": "0x4a0fef",
-"sym": "_strtol",
-"size": 23
+"orig": "0x4a0d98",
+"sym": "_getSystemCP",
+"size": 74
+},
+{
+"orig": "0x4a0de2",
+"sym": "_CPtoLCID",
+"size": 51
+},
+{
+"orig": "0x4a0e15",
+"sym": "_setSBCS",
+"size": 41
+},
+{
+"orig": "0x4a0e3e",
+"sym": "_setSBUpLow",
+"size": 389
+},
+{
+"orig": "0x4a0fd3",
+"sym": "___initmbctable",
+"size": 28
+},
+{
+"orig": "0x4a1006",
+"sym": "_strtoxl",
+"size": 517
 },
 {
 "orig": "0x4a1230",
@@ -455,6 +1015,21 @@
 "size": 386
 },
 {
+"orig": "0x4a1473",
+"sym": "_ctrlevent_capture@4",
+"size": 98
+},
+{
+"orig": "0x4a14d5",
+"sym": "_raise",
+"size": 386
+},
+{
+"orig": "0x4a1657",
+"sym": "_siglookup",
+"size": 61
+},
+{
 "orig": "0x4a16a6",
 "sym": "___crtGetStringTypeA",
 "size": 329
@@ -465,14 +1040,74 @@
 "size": 582
 },
 {
+"orig": "0x4a1a35",
+"sym": "__setlocale_set_cat",
+"size": 283
+},
+{
+"orig": "0x4a1b50",
+"sym": "__setlocale_get_all",
+"size": 185
+},
+{
+"orig": "0x4a1c09",
+"sym": "__expandlocale",
+"size": 280
+},
+{
+"orig": "0x4a1d24",
+"sym": "__strcats",
+"size": 37
+},
+{
+"orig": "0x4a1d49",
+"sym": "___lc_strtolc",
+"size": 204
+},
+{
+"orig": "0x4a1e15",
+"sym": "___lc_lctostr",
+"size": 83
+},
+{
 "orig": "0x4a1e68",
 "sym": "___crtLCMapStringA",
 "size": 548
 },
 {
+"orig": "0x4a208c",
+"sym": "_strncnt",
+"size": 43
+},
+{
 "orig": "0x4a20b7",
 "sym": "___addl",
 "size": 33
+},
+{
+"orig": "0x4a20d8",
+"sym": "___add_12",
+"size": 94
+},
+{
+"orig": "0x4a2136",
+"sym": "___shl_12",
+"size": 46
+},
+{
+"orig": "0x4a2164",
+"sym": "___shr_12",
+"size": 45
+},
+{
+"orig": "0x4a2191",
+"sym": "___mtold12",
+"size": 199
+},
+{
+"orig": "0x4a2729",
+"sym": "___STRINGTOLD",
+"size": 60
 },
 {
 "orig": "0x4a2765",
@@ -485,14 +1120,104 @@
 "size": 84
 },
 {
+"orig": "0x4a2a4c",
+"sym": "__handle_qnan2",
+"size": 96
+},
+{
+"orig": "0x4a2aac",
+"sym": "__except1",
+"size": 152
+},
+{
+"orig": "0x4a2b44",
+"sym": "__except2",
+"size": 165
+},
+{
+"orig": "0x4a2be9",
+"sym": "__raise_exc",
+"size": 691
+},
+{
+"orig": "0x4a2e9c",
+"sym": "__handle_exc",
+"size": 535
+},
+{
+"orig": "0x4a30b3",
+"sym": "__umatherr",
+"size": 136
+},
+{
+"orig": "0x4a313b",
+"sym": "__set_errno",
+"size": 40
+},
+{
+"orig": "0x4a3163",
+"sym": "__get_fname",
+"size": 37
+},
+{
+"orig": "0x4a3188",
+"sym": "__errcode",
+"size": 45
+},
+{
 "orig": "0x4a31b8",
 "sym": "__statfp",
 "size": 14
 },
 {
+"orig": "0x4a31c6",
+"sym": "__clrfp",
+"size": 15
+},
+{
+"orig": "0x4a31d5",
+"sym": "__ctrlfp",
+"size": 35
+},
+{
+"orig": "0x4a31f8",
+"sym": "__set_statfp",
+"size": 86
+},
+{
 "orig": "0x4a324e",
 "sym": "__alloc_osfhnd",
 "size": 291
+},
+{
+"orig": "0x4a3371",
+"sym": "__set_osfhnd",
+"size": 124
+},
+{
+"orig": "0x4a33ed",
+"sym": "__free_osfhnd",
+"size": 127
+},
+{
+"orig": "0x4a346c",
+"sym": "__get_osfhandle",
+"size": 66
+},
+{
+"orig": "0x4a34ae",
+"sym": "__open_osfhandle",
+"size": 167
+},
+{
+"orig": "0x4a3555",
+"sym": "__lock_fhandle",
+"size": 95
+},
+{
+"orig": "0x4a35b4",
+"sym": "__unlock_fhandle",
+"size": 34
 },
 {
 "orig": "0x4a35d6",
@@ -505,9 +1230,34 @@
 "size": 47
 },
 {
+"orig": "0x4a3686",
+"sym": "__fflush_lk",
+"size": 46
+},
+{
+"orig": "0x4a36b4",
+"sym": "__flush",
+"size": 92
+},
+{
+"orig": "0x4a3719",
+"sym": "_flsall",
+"size": 164
+},
+{
 "orig": "0x4a37bd",
 "sym": "_atol",
 "size": 139
+},
+{
+"orig": "0x4a3853",
+"sym": "__atoi64",
+"size": 186
+},
+{
+"orig": "0x4a392e",
+"sym": "__getenv_lk",
+"size": 125
 },
 {
 "orig": "0x4a39ab",
@@ -515,9 +1265,29 @@
 "size": 8
 },
 {
+"orig": "0x4a39b3",
+"sym": "_toupper",
+"size": 111
+},
+{
+"orig": "0x4a3a22",
+"sym": "__toupper_lk",
+"size": 204
+},
+{
 "orig": "0x4a3aee",
 "sym": "___init_time",
 "size": 145
+},
+{
+"orig": "0x4a3b7f",
+"sym": "__get_lc_time",
+"size": 846
+},
+{
+"orig": "0x4a3ecd",
+"sym": "__free_lc_time",
+"size": 400
 },
 {
 "orig": "0x4a405d",
@@ -525,9 +1295,29 @@
 "size": 469
 },
 {
+"orig": "0x4a4232",
+"sym": "_fix_grouping",
+"size": 55
+},
+{
 "orig": "0x4a4269",
 "sym": "___init_monetary",
 "size": 203
+},
+{
+"orig": "0x4a4334",
+"sym": "__get_lc_lconv",
+"size": 290
+},
+{
+"orig": "0x4a4456",
+"sym": "_fix_grouping",
+"size": 55
+},
+{
+"orig": "0x4a448d",
+"sym": "__free_lc_lconv",
+"size": 78
 },
 {
 "orig": "0x4a44db",
@@ -550,9 +1340,89 @@
 "size": 381
 },
 {
+"orig": "0x4a4927",
+"sym": "_TranslateName",
+"size": 88
+},
+{
+"orig": "0x4a497f",
+"sym": "_GetLcidFromLangCountry",
+"size": 135
+},
+{
+"orig": "0x4a4a06",
+"sym": "_LangCountryEnumProc@4",
+"size": 516
+},
+{
+"orig": "0x4a4c0a",
+"sym": "_GetLcidFromLanguage",
+"size": 86
+},
+{
+"orig": "0x4a4c60",
+"sym": "_LanguageEnumProc@4",
+"size": 189
+},
+{
+"orig": "0x4a4d1d",
+"sym": "_GetLcidFromCountry",
+"size": 55
+},
+{
+"orig": "0x4a4d54",
+"sym": "_CountryEnumProc@4",
+"size": 134
+},
+{
+"orig": "0x4a4dda",
+"sym": "_GetLcidFromDefault",
+"size": 26
+},
+{
+"orig": "0x4a4df4",
+"sym": "_ProcessCodePage",
+"size": 102
+},
+{
+"orig": "0x4a4e5a",
+"sym": "_TestDefaultCountry",
+"size": 31
+},
+{
+"orig": "0x4a4e79",
+"sym": "_TestDefaultLanguage",
+"size": 98
+},
+{
+"orig": "0x4a4edb",
+"sym": "_IsThisWindowsNT",
+"size": 54
+},
+{
+"orig": "0x4a4f11",
+"sym": "_crtGetLocaleInfoA@16",
+"size": 230
+},
+{
+"orig": "0x4a4ff7",
+"sym": "_LcidFromHexString",
+"size": 57
+},
+{
+"orig": "0x4a5030",
+"sym": "_GetPrimaryLen",
+"size": 33
+},
+{
 "orig": "0x4a5051",
 "sym": "___ld12mul",
 "size": 544
+},
+{
+"orig": "0x4a5271",
+"sym": "___multtenpow12",
+"size": 124
 },
 {
 "orig": "0x4a52ed",
@@ -560,9 +1430,29 @@
 "size": 41
 },
 {
+"orig": "0x4a5356",
+"sym": "__set_bexp",
+"size": 36
+},
+{
+"orig": "0x4a537a",
+"sym": "__sptype",
+"size": 90
+},
+{
+"orig": "0x4a53d4",
+"sym": "__decomp",
+"size": 193
+},
+{
 "orig": "0x4a5495",
 "sym": "_fclose",
 "size": 49
+},
+{
+"orig": "0x4a54c6",
+"sym": "__fclose_lk",
+"size": 76
 },
 {
 "orig": "0x4a5512",
@@ -590,6 +1480,46 @@
 "size": 143
 },
 {
+"orig": "0x4a5720",
+"sym": "__Getmonths",
+"size": 149
+},
+{
+"orig": "0x4a57b5",
+"sym": "__Gettnames",
+"size": 562
+},
+{
+"orig": "0x4a5a02",
+"sym": "__Strftime",
+"size": 250
+},
+{
+"orig": "0x4a5afc",
+"sym": "__expandtime",
+"size": 1007
+},
+{
+"orig": "0x4a5eeb",
+"sym": "__store_str",
+"size": 39
+},
+{
+"orig": "0x4a5f12",
+"sym": "__store_num",
+"size": 111
+},
+{
+"orig": "0x4a5f81",
+"sym": "__store_number",
+"size": 73
+},
+{
+"orig": "0x4a5fca",
+"sym": "__store_winword",
+"size": 719
+},
+{
 "orig": "0x4a6299",
 "sym": "___getlocaleinfo",
 "size": 312
@@ -603,6 +1533,36 @@
 "orig": "0x4a659c",
 "sym": "__itoa",
 "size": 45
+},
+{
+"orig": "0x4a65c9",
+"sym": "_xtoa",
+"size": 92
+},
+{
+"orig": "0x4a6625",
+"sym": "__ltoa",
+"size": 42
+},
+{
+"orig": "0x4a664f",
+"sym": "__ultoa",
+"size": 27
+},
+{
+"orig": "0x4a666a",
+"sym": "__i64toa",
+"size": 49
+},
+{
+"orig": "0x4a669b",
+"sym": "_x64toa@20",
+"size": 134
+},
+{
+"orig": "0x4a6721",
+"sym": "__ui64toa",
+"size": 27
 },
 {
 "orig": "0x4a6740",
@@ -620,6 +1580,11 @@
 "size": 93
 },
 {
+"orig": "0x4a696e",
+"sym": "__close_lk",
+"size": 131
+},
+{
 "orig": "0x4a69f1",
 "sym": "__freebuf",
 "size": 43
@@ -630,9 +1595,24 @@
 "size": 637
 },
 {
+"orig": "0x4a6c99",
+"sym": "_strncnt",
+"size": 43
+},
+{
 "orig": "0x4a6cc4",
 "sym": "___crtsetenv",
 "size": 391
+},
+{
+"orig": "0x4a6e4b",
+"sym": "_findenv",
+"size": 88
+},
+{
+"orig": "0x4a6ea3",
+"sym": "_copy_environ",
+"size": 103
 },
 {
 "orig": "0x4a6f0a",

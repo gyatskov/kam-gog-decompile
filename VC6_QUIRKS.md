@@ -347,12 +347,17 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   `push [esp+4]; call fn; pop ecx; ret`, it is NOT a tail call — still unresolved (`f499390`).
 - Branchless masks: `return g1 ? g2 : 0;` → `mov eax,[g1]; neg eax; sbb eax,eax; and eax,[g2]` (`f4A0FC3`).
   `abs`: `if(a<0)a=-a; return a;` → `mov eax,[esp+4]; test; jge; neg eax; ret` (`f499385`).
-- **/O1 small-const materialization (UNMATCHED)**: to load 1 into a callee-saved reg before a call,
-  the target uses `push 1; pop esi` (`6a015e`, flags-preserving, 3B contiguous); our C2 emits
-  `xor esi,esi` (`33f6`) + `inc esi` (`46`) split around the first arg push (same 3B total, different
-  placement). `int r=1; if(g(a,b))r=0; return r;` gives the right logic/branch but the wrong const-load
-  scheduling; ternary/`!`/`==0` forms collapse to branchless `neg;sbb;inc`. Not source-flippable yet
-  (0x49EF4B/0x49EF67, 75%). Same C2-scheduling class as the field-OR blocker (§6).
+- **/O1 small-const materialization — CRT, NOT a game function (resolved)**: the "push 1; pop esi
+  vs xor esi,esi+inc esi" near-miss at 0x49EF4B/0x49EF67 is `_ValidateRead`/`_ValidateWrite` from
+  the VC6 CRT (`validate.cpp`), and 0x49EF83 is `_ValidateExecute` — all **byte-identical to
+  libcmt.lib**, i.e. CRT library code, not hand-matchable game code. (The game's CRT was built by
+  an older C2 that materializes const 1 as `push 1; pop reg`; our 9044 C2 uses `xor r,r; inc r` —
+  the game exe has 0 `xor+inc` and 64 `push 1; pop reg` occurrences. Same @comp.id 0x312354, so it's
+  a CRT-build difference, not source-flippable, and irrelevant since it's library code.)
+  These were missed because `crt_tag.py`'s `coff_funcs` only indexed the FIRST `.text` section of a
+  libcmt COFF member; VC6 COMDAT members have several `.text` sections each holding one function at
+  value 0. Fixed to iterate every `.text` section per member → CRT count 127 → 328. Don't hand-match
+  `_Validate*`; re-run `crt_tag.py` if the census looks off. (The field-OR blocker §6 is unrelated.)
 - These live in **`src/manual_hints_o1.cpp`**, built with `/O1` (separate from the `/Od`
   `manual_hints.cpp`). Map/match the same way (`_manual_map.py` + `match.py`).
 - `/O1` emits each function as its own COMDAT section; `match.py obj_func` was fixed to compute
@@ -390,7 +395,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
 | CleanupFileHandle | 0x48B6F5 | 102 | **matched** | bool normalize via `(g() > 0) != 0` (§6) |
 | (SEH dtor pair) | 0x472400/0x472C50 | 96 | **matched** | virtual dtor: vfptr store first, state 1→0(**byte**)→-1, cleanup(this) + member dtor@0x4d + base dtor(this); `S:B{pad;m;cleanup();~S();}` (§2). Base dtor 0x491840 + cleanups 0x4761FD/0x436080 matched too |
 | (vararg forwarder pair) | 0x455896/0x455BD7 | 110 | **matched** | `__stdcall` 14-arg free fn copies args 2..14 into `int buf[13]` (scattered source order), calls `inner(a1, 0x403e/0x403c, buf, 0x34)`; ret 0x38 (§1) |
-| (/O1 const-materialization) | 0x49EF4B/0x49EF67 | 28 | 75% near-miss | target `push 1; pop esi` (flags-preserving const load) before call; our /O1 emits `xor esi,esi`+`inc esi` split around arg push. `int r=1; if(g())r=0; return r;` logic correct, C2 const-load scheduling differs (§8) |
+| (/O1 const-materialization) | 0x49EF4B/0x49EF67/0x49EF83 | 24-28 | **CRT** | libcmt `_ValidateRead`/`_ValidateWrite`/`_ValidateExecute` (byte-identical); not game code. CRT's C2 uses `push 1; pop reg` for const 1, our 9044 C2 uses `xor+inc`; fixed `crt_tag.py` multi-`.text` COMDAT indexing (§8) |
 | (vtable obj-as-arg group) | 0x49687C/0x49698A/0x48EFBD | 44-133 | **matched** | true `virtual __stdcall` member (NOT a C-style free fn-ptr): obj loaded twice (vtbl base + this arg), explicit args pushed right-to-left, vtbl deref, `push this`, `call [vt+off]` (§3) |
 | (param-reload CSE) | 0x43ABF0 | 33 | 51.5% near-miss | target reuses `a` in eax for `a->f0`/`a->f4`; our C1XX reloads `a` from [ebp+8] per access (+3 bytes) (§4) |
 | (field OR pair) | 0x49455F/0x49461C | 68 | unmatched | constant-first register-OR `mov ecx,K; or eax,ecx`; literal/const/enum/register/volatile/bitfield variants all give immediate-OR (§6) |

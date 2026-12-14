@@ -6792,18 +6792,6 @@
   "status": "MATCH"
  },
  {
-  "orig": "0x49ef4b",
-  "sym": "?f49EF4B@@YAHHH@Z",
-  "match": 75.0,
-  "status": "DIFF"
- },
- {
-  "orig": "0x49ef67",
-  "sym": "?f49EF67@@YAHHH@Z",
-  "match": 75.0,
-  "status": "DIFF"
- },
- {
   "orig": "0x49f485",
   "sym": "?f49F485@@YAXHH@Z",
   "match": 100.0,

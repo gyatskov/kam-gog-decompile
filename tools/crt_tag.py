@@ -42,24 +42,23 @@ def coff_funcs(d):
         syms.append({"name": name, "value": value, "sec": sec, "sc": sc})
         p += 18 * (1 + naux)
         i += 1 + naux
-    text = next((s for s in secs if s["name"] == ".text"), None)
-    if text is None:
-        return []
     badnames = {".text", ".data", ".bss", ".rdata", ".idata", ".debug$S", ""}
-    cand = [s for s in syms if s["sec"] > 0 and s["sec"] - 1 < len(secs)
-            and secs[s["sec"]-1]["name"] == ".text" and s["sc"] in (2, 3)
-            and s["name"] not in badnames and not s["name"].startswith("$")]
-    # prefer external (sc==2) name per value
-    byval = {}
-    for s in sorted(cand, key=lambda x: 0 if x["sc"] == 2 else 1):
-        byval.setdefault(s["value"], s["name"])
-    vals = sorted(byval)
     res = []
-    for idx, start in enumerate(vals):
-        end = vals[idx+1] if idx+1 < len(vals) else len(text["data"])
-        data = text["data"][start:end]
-        reloc_offs = [rva - start for (rva, si, rt) in text["relocs"] if start <= rva < end and rt in ZERO]
-        res.append((byval[start], data, reloc_offs))
+    for secno, text in enumerate(secs, start=1):
+        if text["name"] != ".text":
+            continue
+        cand = [s for s in syms if s["sec"] == secno and s["sc"] in (2, 3)
+                and s["name"] not in badnames and not s["name"].startswith("$")]
+        # prefer external (sc==2) name per value
+        byval = {}
+        for s in sorted(cand, key=lambda x: 0 if x["sc"] == 2 else 1):
+            byval.setdefault(s["value"], s["name"])
+        vals = sorted(byval)
+        for idx, start in enumerate(vals):
+            end = vals[idx+1] if idx+1 < len(vals) else len(text["data"])
+            data = text["data"][start:end]
+            reloc_offs = [rva - start for (rva, si, rt) in text["relocs"] if start <= rva < end and rt in ZERO]
+            res.append((byval[start], data, reloc_offs))
     return res
 
 def members(path):
