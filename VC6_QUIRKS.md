@@ -114,8 +114,18 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   call sub.m(this+0x2c); field0=0; state -1` — 2 destructible members + a non-destructible
   subobject whose method is called in the body: `struct S{int field0; char p0[8]; SubA a;
   char p1[0xb]; SubB b; char p2[0x13]; SubC c; S();}; S::S(){c.m();field0=0;}` (0x435FD0).
-  Remaining complex SEH ctor/dtor shapes (nested cdecl-call cleanup 0x43CCC0, struct-by-value
-  base forwarding 0x472300/0x472B50, 7-call 0x48827A) still pending.
+  Remaining complex SEH ctor/dtor shapes (nested cdecl-call cleanup 0x43CCC0, 7-call 0x48827A)
+  still pending.
+- **Struct-by-value + destructible-member ctor forwarding (SOLVED)**: base ctor + a destructible
+  member at offset 0x4d + `field0=0` + `h(St16, ushort, uchar, int[, int, int])` where the 16-byte
+  struct is passed by value. Shape: `call Base(this); state 0(dword); call memberCtor(this+0x4d);
+  state 1(BYTE); field0=0; push trailing args right-to-left; sub esp,0x10; mov reg,esp; 4× struct
+  copy; call h(this,...); state -1; return this`. The destructible member (ctor+dtor) gives the
+  state-1 byte store; a ctor-only member would NOT (see 0x487D30). Reproduce:
+  `struct Base{Base();~Base();}; struct Sub{Sub();~Sub();}; struct S:Base{int field0; char pad[0x49]; Sub m; void h(St16,ushort,uchar,int); S(St16,ushort,uchar,int);}; S::S(St16 a,ushort b,uchar c,int d):Base(){field0=0;h(a,b,c,d);}`
+  (0x472300 `h(St16,ushort,uchar,int)` ret 0x1c; 0x472B50 `h(St16,ushort,uchar,int,int,int)` ret 0x24).
+  The struct-copy dest/src registers (ecx vs eax, edx/eax vs ecx/edx) follow C2 regalloc from the
+  trailing-arg count — matching the arg list reproduces them exactly.
 - The SEH handler offset and funcinfo are reloc-normalized, so any handler matches.
 
 ## 3. Global objects & virtual calls
@@ -326,7 +336,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1145 matched)
+## Status of hard functions (as of 1147 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|

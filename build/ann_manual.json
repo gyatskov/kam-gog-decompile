@@ -508,6 +508,10 @@
 "sym": "??0S4721C0@@QAE@HHEHE@Z"
 },
 {
+"orig": "0x472300",
+"sym": "??0S472300@@QAE@USt16@@GEH@Z"
+},
+{
 "orig": "0x472400",
 "sym": "??1S472400@@UAE@XZ"
 },
@@ -530,6 +534,10 @@
 {
 "orig": "0x472a10",
 "sym": "??0S472A10@@QAE@HEGHG@Z"
+},
+{
+"orig": "0x472b50",
+"sym": "??0S472B50@@QAE@USt16@@GEHHH@Z"
 },
 {
 "orig": "0x472c50",

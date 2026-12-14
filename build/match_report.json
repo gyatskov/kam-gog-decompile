@@ -4422,6 +4422,12 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x472300",
+  "sym": "??0S472300@@QAE@USt16@@GEH@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x4723c0",
   "sym": "?sdd@A@@QAEPAXH@Z",
   "match": 100.0,
@@ -4568,6 +4574,12 @@
  {
   "orig": "0x472ae0",
   "sym": "??1Derived@@UAE@XZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x472b50",
+  "sym": "??0S472B50@@QAE@USt16@@GEHHH@Z",
   "match": 100.0,
   "status": "MATCH"
  },

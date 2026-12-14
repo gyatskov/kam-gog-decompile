@@ -1460,3 +1460,12 @@ struct SubB435 { SubB435(); ~SubB435(); };
 struct SubC435 { void m(); };
 struct S435FD0 { int field0; char pad0[8]; SubA435 a; char pad1[0xb]; SubB435 b; char pad2[0x13]; SubC435 c; S435FD0(); };
 S435FD0::S435FD0() { c.m(); field0 = 0; }
+
+struct Base472300 { Base472300(); ~Base472300(); };
+struct Sub472300 { Sub472300(); ~Sub472300(); };
+struct S472300 : Base472300 { int field0; char pad[0x49]; Sub472300 m; void h(St16, unsigned short, unsigned char, int); S472300(St16, unsigned short, unsigned char, int); };
+S472300::S472300(St16 a, unsigned short b, unsigned char c, int d) : Base472300() { field0 = 0; h(a, b, c, d); }
+struct Base472B50 { Base472B50(); ~Base472B50(); };
+struct Sub472B50 { Sub472B50(); ~Sub472B50(); };
+struct S472B50 : Base472B50 { int field0; char pad[0x49]; Sub472B50 m; void h(St16, unsigned short, unsigned char, int, int, int); S472B50(St16, unsigned short, unsigned char, int, int, int); };
+S472B50::S472B50(St16 a, unsigned short b, unsigned char c, int d, int e, int f) : Base472B50() { field0 = 0; h(a, b, c, d, e, f); }
