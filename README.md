@@ -44,13 +44,13 @@ Shoutout to [CriminalRETeam/gta2_re](https://github.com/CriminalRETeam/gta2_re/b
 PP toolchain expected at C:\tools\vc6_9044 (from gh nolffan/toolchains msvc-6.00-9044).
 Build/match with: check.bat <src.cpp> <out.obj> <ann.json>  (uses vc6pp_env.bat)
 
-## Progress
+## Targets & Progress
 
 **Phase 1 (ongoing)**: Byte-exact (modulo resource icons) recompilation
 
-**Phase 2**: Toolchain cleanup & Navigatable source code generation
+**Phase 2**: Toolchain cleanup, generation of navigatable source code, CMake wrapper
 
-**Phase 3**: Readable C/C++ code
+**Phase 3**: Readable C/C++ code, still byte-exact output
 
 Current Progress: **1202 / 2110 game functions** matched byte-exact (see build/match_report.json).
 
