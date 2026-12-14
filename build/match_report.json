@@ -5551,9 +5551,9 @@
  },
  {
   "orig": "0x486464",
-  "sym": "?f@D@@QAEXXZ",
-  "match": 88.37209302325581,
-  "status": "DIFF"
+  "sym": "?f@S486464@@QAEXXZ",
+  "match": 100.0,
+  "status": "MATCH"
  },
  {
   "orig": "0x486a50",

@@ -1516,3 +1516,7 @@ extern "C" int __cdecl g43CCC0(unsigned short);
 struct Base43CCC0 { Base43CCC0(); ~Base43CCC0(); };
 struct S43CCC0 : Base43CCC0 { int field0; void h(int, unsigned short, int, unsigned char, unsigned short, unsigned char); S43CCC0(int, unsigned short, unsigned short, unsigned char, unsigned short, unsigned char); };
 S43CCC0::S43CCC0(int a1, unsigned short a2, unsigned short a3, unsigned char a4, unsigned short a5, unsigned char a6) : Base43CCC0() { field0 = 0; h(a1, a2, g43CCC0(a3), a4, a5, a6); }
+
+extern "C" int __stdcall FSOUND_SetVolumeAbsolute(int, int);
+struct S486464 { char a; unsigned char f1; unsigned int f2; unsigned int f6; unsigned int fa; void f(); };
+void S486464::f() { switch (f1) {} FSOUND_SetVolumeAbsolute(12, fa >> 8); for (int i = 0; i < 12; i++) FSOUND_SetVolumeAbsolute(i, f2 >> 8); }

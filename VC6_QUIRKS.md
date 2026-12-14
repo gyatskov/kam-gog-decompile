@@ -200,18 +200,24 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   declaration, but see the array-before-scalar quirk above.
 - **Unused reserved temp**: some targets reserve an extra dword (a dead temp) that shifts the
   frame. CleanupSamples (0x451868) matches with a dead `int dummy;` local (this=-0xc, i=-6).
-- **Front-end slot-order group (blocked)**: 13 targets have `this` in the *middle* of the frame
-  with a temp/byte local *below* it — e.g. ResetChannelVolumes 0x486464: c=-0xc, this=-8, i=-4.
-  Our C1XX 12.00.8964 always puts `this` in the lowest slot (this=-0xc, locals above), across
-  every declaration order / storage class / call convention / optimization-flag combo tested.
-  Renaming the int locals (12+ single/multi-char names) flips their relative order but NEVER
-  moves `this` off the bottom; nested-block scope, comma-arg `(f1,12)`, dead `(void)f1`, and
-  uchar/ushort-return-value temps all fail to place a named local below `this`. The target's
-  c=-0xc is a named int local the game front-end allocates BELOW the this spill — not reproducible.
-  Same pattern at 0x406EF9 (switch-selector temp @-0xc), 0x410A4B, 0x41DF33 (byte temp @-0xc),
-  0x421880, 0x43D618, 0x4466D0, 0x488604, 0x492614, 0x495631 (fild temp @-0xc), 0x497D06.
-  Likely a different C1XX build; **C:\tools\vc6 is NOT usable** (it is a clang-cl shim with a
-  cl.exe wrapper, not a real VC6). Treat as `<other-front-end>` and skip.
+- **Slot-layout rule + "this-in-middle" group (ResetChannelVolumes SOLVED)**: the /Od frame is
+  `[named locals (name-driven order, top->)] [this spill] [compiler temps (bottom)]`. `this` is
+  NOT always the bottom slot — it is below all *named* locals but ABOVE compiler *temps*. A probe
+  with 69 named locals put `this` at the very bottom (-0x118) after all of them, and 152 renames
+  of a named int local never moved it below `this`. So a target with `this` in the *middle* and a
+  dword/byte at a lower slot has a **compiler temp** there, not a named local.
+  **ResetChannelVolumes 0x486464** (c=-0xc, this=-8, i=-4): the -0xc dword is a **switch-selector
+  temp** — an empty `switch (f1) {}` evaluates the selector into a zero-extended int temp
+  (`xor ecx,ecx; mov cl,[eax+1]; mov [ebp-0xc],ecx`) and emits NO dispatch, leaving a dead temp
+  below `this`; `for(int i...)` gives i=-4. Matched with `switch (f1) {}` before the body.
+  (Same layout as 0x406EF9, whose -0xc temp is a real switch selector; 0x41DF33's -0xc byte temp
+  is an `if (p->f6)` condition temp; volatile reads also make a temp below `this`, e.g. `f1;` on
+  a `volatile unsigned char f1` → byte temp at -9.) So for the other 11 targets in this group,
+  identify what *expression* creates the temp (switch selector, volatile read, condition, fild,
+  return value) instead of blaming the front-end.
+  The toolchain C1XX **is** 12.00.8964 (cl.exe's own version string says 8804, but c1xx.dll is
+  12.00.8964 — matches the game), so no `<other-front-end>` excuse.
+  **C:\tools\vc6 is NOT usable** (it is a clang-cl shim with a cl.exe wrapper, not a real VC6).
 - **Aggregate-slot order is ALSO name-driven (CreateWindow SOLVED)**: aggregate-vs-scalar slot order
   is not fixed "aggregates top / scalars bottom" — it follows the same name-driven identifier order as
   scalars. Probe: `Agg x; int a,b,c;` puts the 40-byte aggregate at the BOTTOM (-0x34) and a/b/c at
@@ -360,14 +366,14 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1149 matched)
+## Status of hard functions (as of 1150 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|
 | SaveTheGame | 0x458113 | 393 | 98.5% near-miss | aggregate-slot order — retry with renamed aggregate (§4); SEH + scoped obj + buf |
 | CreateWindow | 0x4847C6 | 252 | **matched** | name-driven aggregate slot (WNDCLASS `x` bottom, ints a/b/c top) + string-literal class/window names (§4) |
 | LoadSetupCfg | 0x485B5F | 1009 | 18% | object/buf frame off by dword (§4) |
-| ResetChannelVolumes | 0x486464 | 86 | blocked | this=-8 middle slot, byte-temp c=-0xc BELOW this; renaming c/i (12+ names), nested-block scope, comma-arg, dead `(void)f1`, uchar/ushort-return temp probes ALL keep this at the bottom slot — c is a named local the target front-end places below this (§4) |
+| ResetChannelVolumes | 0x486464 | 86 | **matched** | c=-0xc is a compiler **switch-selector temp** below `this`=-8, not a named local: empty `switch (f1) {}` emits the zero-extended selector temp with no dispatch; `for(int i...)`→i=-4 (§4) |
 | CleanupSamples | 0x451868 | 164 | **matched** | dead `int dummy;` + trailing `continue;` (§4/§5) |
 | RNG01 | 0x46E138 | 295 | **matched** | `while(1)` const-test + unsigned-char compare (§5/§6) |
 | CreateDirectPlayInterface | 0x495BC0 | 137 | **matched** | COM-style virtual `__stdcall` (§3); helpers 0x495D74/0x495DD8 matched too |
