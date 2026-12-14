@@ -130,12 +130,13 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   RecalculateTerrainShading 0x4124DC have the reverse (i=-0xc, j=-8). Declaration order, unsigned,
   and inner-block scope do NOT flip it. 92% near-miss (only the two counter disp8s differ).
   Passing an `int` local to a `char` param gives the target's `mov al,[x]; push eax` (no cast needed).
-- **Nested cdecl cleanup merge (same group)**: `strncpy(dst, F(0x3e8), 0x3e8)` in a few targets
-  pushes `0x3e8` ONCE (as F's arg), calls F, then `push eax; push dst; call strncpy; add esp,0xc`
-  — F's leftover arg doubles as strncpy's count. Our C1XX pushes the count separately and cleans
-  F's arg with its own `add esp,4` (8 bytes more), at /Od, /O1 AND /O2. ConnectFsgs 0x4880A0 is a
-  ~98% near-miss blocked only by this (SEH ctor, big memset block, fsgs dllimports, thiscall vtable
-  tail all match).
+- **Outer arg pushed before an inner call is NOT a cleanup merge**: `strncpy(dst, F(), 0x3e8)` pushes
+  the cdecl count `0x3e8` FIRST (right-to-left arg order), then calls the zero-arg stdcall `F()`,
+  then pushes eax/dst and calls strncpy with the original push still on the stack (`add esp,0xc` at
+  the end). If F is mistakenly prototyped with a size arg, our C1XX pushes a second `0x3e8` and
+  cleans F's arg with `add esp,4` (8 bytes more). Always cross-check the import prototype in IDA:
+  `Fsgs_QueryInterfaceName` is `int()` — no args. ConnectFsgs 0x4880A0 (the ~98% "near-miss") then
+  matched immediately (SEH ctor, big memset, fsgs dllimports, thiscall vtable tail all matched).
 - **Nested blocks** move a local object's dtor to block end (adds code) — usually wrong.
 
 ## 5. Branch / control-flow codegen
@@ -244,7 +245,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1056 matched)
+## Status of hard functions (as of 1057 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|
@@ -262,7 +263,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
 | InitializeMapFromFile | 0x4074D0 | 304 | **matched** | nothrow inference: scoped-object helper must be C++, not extern "C" (§2) |
 | LoadVideo | 0x486A50 | 196 | **matched** | chkstk = buf+obj sizes; scoped obj + C++ helper (§2/§4) |
 | DirectInputCreate | 0x48B9B0 | 295 | ~85% | `new` emits inline member ctors + separate ctor call; our `new T(args)` emits a single ctor call (§2) |
-| ConnectFsgs | 0x4880A0 | 448 | ~98% near-miss | nested cdecl cleanup merge, other front-end (§4) |
+| ConnectFsgs | 0x4880A0 | 448 | **matched** | zero-arg Fsgs import; outer strncpy count pushed first (§4) |
 | CleanupDirectStuff | 0x484BF6 | 282 | ~95% near-miss | double-temp release `if(p){T*t=p;T*t2=t; r=t2?t2->rel(1):0;}` reproduced; tmp/result slot order differs (§4) |
 | LoadAssets | 0x449E40 | 372 | **matched** | 3x `new Obj(&g)` single-ctor-call + SEH states 0/1/2 (§2) |
 | CleanupFileHandle | 0x48B6F5 | 102 | **matched** | bool normalize via `(g() > 0) != 0` (§6) |

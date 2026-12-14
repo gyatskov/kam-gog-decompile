@@ -867,3 +867,105 @@ int f486A50(int a1)
     Sleep(100);
     return 1;
 }
+
+struct B4880A0
+{
+    B4880A0();
+    ~B4880A0();
+    void method(int);
+    virtual void bv();
+};
+
+struct I4880A0
+{
+    virtual void v0();
+    virtual void v1(int, int, char*, int, int);
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual void v46(void*);
+};
+
+static I4880A0* gConn4880A0;
+extern "C" __declspec(dllimport) int __stdcall Fsgs_Startup();
+extern "C" __declspec(dllimport) char* __stdcall Fsgs_QueryInterfaceName();
+extern "C" __declspec(dllimport) int __stdcall Fsgs_QueryInterfaceVersion();
+extern "C" __declspec(dllimport) int __cdecl Fsgs_QueryInterface(I4880A0**, int, int);
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
+extern "C" void* __cdecl memset(void*, int, unsigned);
+extern "C" char* __cdecl strncpy(char*, const char*, unsigned);
+extern "C" char* __cdecl strcpy(char*, const char*);
+
+struct S4880A0 : B4880A0
+{
+    S4880A0(int);
+};
+
+S4880A0::S4880A0(int a2)
+{
+    memset((char*)this + 4, 0, 0x56872);
+    *(int*)((char*)this + 0x56866) = -1;
+    for (int i = 0; i < 7; i++)
+        InitializeCriticalSection((char*)this + 0xddc + i * 0x18);
+    *(int*)((char*)this + 0x15a75) = 0;
+    ((int*)this)[252] = 0;
+    ((int*)this)[754] = 7;
+    ((int*)this)[755] = 7;
+    ((int*)this)[756] = 7;
+    ((int*)this)[757] = 7;
+    ((int*)this)[253] = 0;
+    strcpy((char*)this + 0x3f8, "Doing nothing");
+    ((int*)this)[758] = a2;
+    Fsgs_Startup();
+    Sleep(0x7d0);
+    strncpy((char*)this + 4, Fsgs_QueryInterfaceName(), 0x3e8);
+    ((int*)this)[251] = Fsgs_QueryInterfaceVersion();
+    if (Fsgs_QueryInterface(&gConn4880A0, 0, 0))
+        method(1);
+    else
+    {
+        gConn4880A0->v1(0x4a4d4b4d, ((int*)this)[758], "NOCDKEY", 0, 4);
+        gConn4880A0->v46(this);
+    }
+}

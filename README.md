@@ -1,13 +1,11 @@
-Identified toolchain:
+# Knights and Merchants (GOG Release) Matching Recompilation
 
-# Toolchain 
+# Identified Toolchain 
 
-VC6 with Processor Pack build 9044
-
-C1XX 12.00.8964
-C2 13.00.9044
-
-`@comp.id 0x312354` (build 9044)
+ * VC6 with Processor Pack build 9044
+ * C1XX 12.00.8964
+ * C2 13.00.9044
+ * `@comp.id 0x312354` (build 9044)
 
 Compiler flags: `/Od /Gd /Zp1 /MT /GX` (static `/MT` CRT, C++ EH on), no RTTI (`/GR-`)
 
@@ -15,14 +13,14 @@ Compiler flags: `/Od /Gd /Zp1 /MT /GX` (static `/MT` CRT, C++ EH on), no RTTI (`
 function won't byte-match (SEH/constructor frames, stack-slot allocation, branch layout,
 global-pointer/virtual-call forms, etc.).
 
-PP toolchain installed at C:\tools\vc6_9044 (from nolffan/toolchains msvc-6.00-9044).
+PP toolchain expected at C:\tools\vc6_9044 (from gh nolffan/toolchains msvc-6.00-9044).
 Build/match with: check.bat <src.cpp> <out.obj> <ann.json>  (uses vc6pp_env.bat)
 
-Progress: **1056 / 2311 game functions** matched byte-exact (see build/match_report.json).
+Progress: **1057 / 2311 game functions** matched byte-exact (see build/match_report.json).
 
 Of the 4387 total identified functions:
-  - 1056 matched byte-exact
-  - 1255 game functions still to match
+  - 1057 matched byte-exact
+  - 1254 game functions still to match
   - 127 CRT (byte-identical to libcmt, library code)
   - 1742 jmp-thunks + 191 import-jumps + 16 tiny stubs (linker artifacts, not hand-matchable)
 
@@ -44,4 +42,6 @@ Manual hints: named functions from manual-hints.txt hand-reconstructed in
   Some functions were compiled /O1 (not /Od): those live in src/manual_hints_o1.cpp,
   built with /O1 /Gd /Zp1 /GX (see VC6_QUIRKS.md §8).
 
-Note: Hex-Rays return types are unreliable; many "return this" funcs are void.
+# IDA Notes
+
+Hex-Rays return types are unreliable; many "return this" funcs are void.
