@@ -114,7 +114,15 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   call sub.m(this+0x2c); field0=0; state -1` — 2 destructible members + a non-destructible
   subobject whose method is called in the body: `struct S{int field0; char p0[8]; SubA a;
   char p1[0xb]; SubB b; char p2[0x13]; SubC c; S();}; S::S(){c.m();field0=0;}` (0x435FD0).
-  Remaining complex SEH ctor/dtor shape: nested cdecl-call cleanup 0x43CCC0 still pending.
+  The `_dtor_scan2.py` SEH ctor/dtor block is now FULLY cleared (0 candidates).
+- **Nested cdecl-call cleanup ctor (SOLVED)**: `field0=0; h(a1, a2, g(a3), a4, a5, a6)` where
+  `g` is a free `__cdecl` function (1 arg) whose result is an inner argument of `h`. VC6 pushes
+  h's rightmost args (a6,a5,a4) first, then evaluates `g(a3)` (`push a3; call g; add esp,4; push
+  eax`), then pushes a2,a1 and calls h — the §4 "outer arg pushed before inner call" pattern.
+  `struct S:Base{int field0; void h(int,ushort,int,uchar,ushort,uchar); S(int,ushort,ushort,uchar,ushort,uchar);};
+  S::S(int a1,ushort a2,ushort a3,uchar a4,ushort a5,uchar a6):Base(){field0=0;h(a1,a2,g(a3),a4,a5,a6);}`
+  with `extern "C" int __cdecl g(ushort);`. The `add esp,4` after g (NOT after h) is the giveaway
+  that g is cdecl and its arg a3 is consumed mid-push-sequence. (0x43CCC0 matched, 122B, ret 0x18.)
 - **Large-class manual-cleanup DESTRUCTOR (7-call, SOLVED)**: a virtual dtor of a big class
   (fields to 0x56872) with a destructible base but NO destructible members (cleanup is manual in
   the body) → SEH state just `0` (body) → `-1` (base dtor), `this`@`[ebp-0x14]` with a loop
@@ -352,7 +360,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1148 matched)
+## Status of hard functions (as of 1149 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|

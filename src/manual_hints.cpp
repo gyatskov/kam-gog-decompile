@@ -1511,3 +1511,8 @@ S48827A::~S48827A() {
     if (f56872) free_488(f56872);
     memset_488((char*)this + 4, 0, 0x56872);
 }
+
+extern "C" int __cdecl g43CCC0(unsigned short);
+struct Base43CCC0 { Base43CCC0(); ~Base43CCC0(); };
+struct S43CCC0 : Base43CCC0 { int field0; void h(int, unsigned short, int, unsigned char, unsigned short, unsigned char); S43CCC0(int, unsigned short, unsigned short, unsigned char, unsigned short, unsigned char); };
+S43CCC0::S43CCC0(int a1, unsigned short a2, unsigned short a3, unsigned char a4, unsigned short a5, unsigned char a6) : Base43CCC0() { field0 = 0; h(a1, a2, g43CCC0(a3), a4, a5, a6); }
