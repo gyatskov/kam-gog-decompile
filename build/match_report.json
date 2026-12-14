@@ -3774,6 +3774,18 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x455896",
+  "sym": "?f455896@@YGXHHHHHHHHHHHHHH@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x455bd7",
+  "sym": "?f455BD7@@YGXHHHHHHHHHHHHHH@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x45871d",
   "sym": "?f@S45871D@@QAEHH@Z",
   "match": 100.0,
@@ -4332,6 +4344,12 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x472400",
+  "sym": "??1S472400@@UAE@XZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x472480",
   "sym": "?f@S456@@QAEXXZ",
   "match": 100.0,
@@ -4448,6 +4466,12 @@
  {
   "orig": "0x472c10",
   "sym": "?sdd@A@@QAEPAXH@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x472c50",
+  "sym": "??1S472C50@@UAE@XZ",
   "match": 100.0,
   "status": "MATCH"
  },
@@ -5388,6 +5412,12 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x486464",
+  "sym": "?f@D@@QAEXXZ",
+  "match": 88.37209302325581,
+  "status": "DIFF"
+ },
+ {
   "orig": "0x486a50",
   "sym": "?f486A50@@YAHH@Z",
   "match": 100.0,
@@ -5809,7 +5839,7 @@
  },
  {
   "orig": "0x48b670",
-  "sym": "?f@S48B670@@QAEXXZ",
+  "sym": "?f@S573@@QAEXXZ",
   "match": 100.0,
   "status": "MATCH"
  },
@@ -5936,6 +5966,12 @@
  {
   "orig": "0x48ef79",
   "sym": "?f@S48EF79@@QAEPAURec48EF79@@H@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x48efbd",
+  "sym": "?f@S48EFBD@@QAEXXZ",
   "match": 100.0,
   "status": "MATCH"
  },
@@ -6110,6 +6146,12 @@
  {
   "orig": "0x49181c",
   "sym": "?f@S606@@QAEXXZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x491840",
+  "sym": "??1S491840@@UAE@XZ",
   "match": 100.0,
   "status": "MATCH"
  },
@@ -6450,6 +6492,18 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x49687c",
+  "sym": "?f@S49687C@@QAEHHHH@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x49698a",
+  "sym": "?f@S49698A@@QAEHHHH@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x497040",
   "sym": "?f@S497040@@QAEHXZ",
   "match": 100.0,
@@ -6580,6 +6634,18 @@
   "sym": "?f49EF3E@@YAXXZ",
   "match": 100.0,
   "status": "MATCH"
+ },
+ {
+  "orig": "0x49ef4b",
+  "sym": "?f49EF4B@@YAHHH@Z",
+  "match": 75.0,
+  "status": "DIFF"
+ },
+ {
+  "orig": "0x49ef67",
+  "sym": "?f49EF67@@YAHHH@Z",
+  "match": 75.0,
+  "status": "DIFF"
  },
  {
   "orig": "0x49f485",

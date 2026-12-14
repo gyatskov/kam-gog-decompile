@@ -14,6 +14,8 @@ def main():
                 m = re.search(r"\?f([0-9A-Fa-f]+)@@", s["name"])
             if not m:
                 m = re.search(r"\?\?0S([0-9A-Fa-f]+)@@", s["name"])
+            if not m:
+                m = re.search(r"\?\?1S([0-9A-Fa-f]+)@@", s["name"])
             if m:
                 ea = int(m.group(1), 16)
                 if ea in seen:

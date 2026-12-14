@@ -71,6 +71,25 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   (LoadAssets 0x449E40 — matched, 3 news.)
 - `__try/__except` and `__try/__finally` add callee-saved regs (`push ebx/esi/edi`),
   `add esp,-N`, and a handler block — they do NOT produce the minimal constructor frame.
+- **SEH DESTRUCTOR (cleanup + member + base form — SOLVED)**: a virtual dtor whose body calls
+  a cleanup method, with one destructible member and a destructible base, emits:
+  SEH prologue; `this`@`[ebp-0x10]`; `mov eax,this; mov [eax],0` (vfptr=vtable, reloc);
+  `mov dword [ebp-4],1` (state 1); `mov ecx,this; call cleanup`; `mov BYTE [ebp-4],0` (state 0,
+  **byte** store — high bytes already 0); `mov ecx,this; add ecx,off; call memberDtor`;
+  `mov dword [ebp-4],-1`; `mov ecx,this; call baseDtor`; SEH epilogue. Reproduce with
+  `struct B{virtual ~B();}; struct M{~M();}; struct S:B{char pad[off-4]; M m; void cleanup(); virtual ~S();}; S::~S(){cleanup();}`
+  (pad sized so `m` lands at `off`; base vfptr occupies 0..4). The state-0 store is a BYTE
+  (`c645fc00`), states 1/-1 are DWORD — our C1XX reproduces this exactly.
+  (0x472400/0x472C50 matched: cleanup+member@0x4d+base; 0x491840 matched: cleanup+2 members
+  @0x18/@0xc, no base — `struct S{char pad0[8]; Ma a; char pad1[0xb]; Mb b; void cleanup(); virtual ~S();};`
+  members destroyed reverse-declaration b@0x18 then a@0xc.) Cleanup helpers themselves match as
+  plain thiscall `void f(){h1();h2();h3();}` (0x4761FD) / `void f(){h();}` (0x436080).
+  Dtor symbols are `??1S<ea>@@UAE@XZ` (virtual); `_manual_map.py` now maps `??1S<ea>@@`.
+  NOTE: declare `cleanup()` only (no body) in the dtor's struct so it isn't auto-mapped to the
+  dtor's EA; match the cleanup body separately under its own `S<cleanupEA>` struct.
+  Other dtor shapes (vfptr store LAST, state order 0/1/-1, deleting-flag args `ret 4/8`,
+  struct-by-value base forwarding) are different hierarchies — still pending (26 SEH-dtor
+  candidates via `tools/_dtor_scan2.py`).
 - The SEH handler offset and funcinfo are reloc-normalized, so any handler matches.
 
 ## 3. Global objects & virtual calls
@@ -87,6 +106,16 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   `push out; push &g; <load vtbl to edx>; push p; call [edx]`. The same object's helper
   methods can be recast (`((SHELPER*)this)->m()`) so one class per EA stays matchable.
   (CreateDirectPlayInterface family all matched: 0x495BC0, 0x495D74, 0x495DD8, 0x495EBC, 0x495FD2, 0x4961DC, 0x49608E.)
+- **`virtual __stdcall` obj-as-arg (the "vtable obj-as-arg group" — SOLVED)**: a call
+  `p->fn(p, ...)` where `fn` is a true virtual `__stdcall` member emits the object pointer
+  TWICE — once as the vtbl base, once as the pushed `this` arg — with the vtbl deref BETWEEN
+  the two loads and the `push this` AFTER it: `mov edx,p; mov eax,[edx+off]` (base) /
+  `mov ecx,p; mov edx,[ecx+off]` (arg) / `mov edx,[edx]` (vtbl) / `push ecx` / `call [edx+N]`.
+  With zero explicit args (0x48EFBD): `if(!(f0&4)) f1e->fn();` where `fn` is the (0x6c/4)=27th
+  virtual `__stdcall`. With args (0x49687C/0x49698A): explicit args pushed right-to-left first,
+  then the base/arg/vtbl/push-this sequence; `fn` is the (0x68/4)=26th virtual. This is NOT a
+  C-style free fn-ptr `vt[N](self)` — that form pushes self BEFORE the vtbl deref and never
+  matches. Pad the interface with dummy `virtual __stdcall` decls (no bodies needed; /c only).
 - **Global arrays indexed by a global byte**: `mov cl,[gIdx]; shl ecx,5; mov dx,[ecx+base]`
   = `gArr[gIdx].field` with `sizeof(entry)=32`. (LoadMissionMap.)
 
@@ -115,6 +144,10 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   with a temp/byte local *below* it — e.g. ResetChannelVolumes 0x486464: c=-0xc, this=-8, i=-4.
   Our C1XX 12.00.8964 always puts `this` in the lowest slot (this=-0xc, locals above), across
   every declaration order / storage class / call convention / optimization-flag combo tested.
+  Renaming the int locals (12+ single/multi-char names) flips their relative order but NEVER
+  moves `this` off the bottom; nested-block scope, comma-arg `(f1,12)`, dead `(void)f1`, and
+  uchar/ushort-return-value temps all fail to place a named local below `this`. The target's
+  c=-0xc is a named int local the game front-end allocates BELOW the this spill — not reproducible.
   Same pattern at 0x406EF9 (switch-selector temp @-0xc), 0x410A4B, 0x41DF33 (byte temp @-0xc),
   0x421880, 0x43D618, 0x4466D0, 0x488604, 0x492614, 0x495631 (fild temp @-0xc), 0x497D06.
   Likely a different C1XX build; **C:\tools\vc6 is NOT usable** (it is a clang-cl shim with a
@@ -248,6 +281,12 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   `push [esp+4]; call fn; pop ecx; ret`, it is NOT a tail call — still unresolved (`f499390`).
 - Branchless masks: `return g1 ? g2 : 0;` → `mov eax,[g1]; neg eax; sbb eax,eax; and eax,[g2]` (`f4A0FC3`).
   `abs`: `if(a<0)a=-a; return a;` → `mov eax,[esp+4]; test; jge; neg eax; ret` (`f499385`).
+- **/O1 small-const materialization (UNMATCHED)**: to load 1 into a callee-saved reg before a call,
+  the target uses `push 1; pop esi` (`6a015e`, flags-preserving, 3B contiguous); our C2 emits
+  `xor esi,esi` (`33f6`) + `inc esi` (`46`) split around the first arg push (same 3B total, different
+  placement). `int r=1; if(g(a,b))r=0; return r;` gives the right logic/branch but the wrong const-load
+  scheduling; ternary/`!`/`==0` forms collapse to branchless `neg;sbb;inc`. Not source-flippable yet
+  (0x49EF4B/0x49EF67, 75%). Same C2-scheduling class as the field-OR blocker (§6).
 - These live in **`src/manual_hints_o1.cpp`**, built with `/O1` (separate from the `/Od`
   `manual_hints.cpp`). Map/match the same way (`_manual_map.py` + `match.py`).
 - `/O1` emits each function as its own COMDAT section; `match.py obj_func` was fixed to compute
@@ -261,14 +300,14 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1115 matched)
+## Status of hard functions (as of 1123 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|
 | SaveTheGame | 0x458113 | 393 | 98.5% near-miss | aggregate-slot order — retry with renamed aggregate (§4); SEH + scoped obj + buf |
 | CreateWindow | 0x4847C6 | 252 | **matched** | name-driven aggregate slot (WNDCLASS `x` bottom, ints a/b/c top) + string-literal class/window names (§4) |
 | LoadSetupCfg | 0x485B5F | 1009 | 18% | object/buf frame off by dword (§4) |
-| ResetChannelVolumes | 0x486464 | 86 | blocked | this=-8 middle slot; this/byte-temp order not name-flippable yet (§4) |
+| ResetChannelVolumes | 0x486464 | 86 | blocked | this=-8 middle slot, byte-temp c=-0xc BELOW this; renaming c/i (12+ names), nested-block scope, comma-arg, dead `(void)f1`, uchar/ushort-return temp probes ALL keep this at the bottom slot — c is a named local the target front-end places below this (§4) |
 | CleanupSamples | 0x451868 | 164 | **matched** | dead `int dummy;` + trailing `continue;` (§4/§5) |
 | RNG01 | 0x46E138 | 295 | **matched** | `while(1)` const-test + unsigned-char compare (§5/§6) |
 | CreateDirectPlayInterface | 0x495BC0 | 137 | **matched** | COM-style virtual `__stdcall` (§3); helpers 0x495D74/0x495DD8 matched too |
@@ -283,8 +322,10 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
 | CleanupDirectStuff | 0x484BF6 | 282 | **matched** | nested-block double-temp release `if(p){T*t2;{T*t=(T*)p;t2=t;} t2?t2->rel(1):0;}`; store order g1,g2,block4,g4,g3 (§4) |
 | LoadAssets | 0x449E40 | 372 | **matched** | 3x `new Obj(&g)` single-ctor-call + SEH states 0/1/2 (§2) |
 | CleanupFileHandle | 0x48B6F5 | 102 | **matched** | bool normalize via `(g() > 0) != 0` (§6) |
-| (SEH dtor pair) | 0x472400/0x472C50 | 96 | unmatched | DESTRUCTOR (called by scalar-deleting dtor 0x4723C0/0x472C10); vfptr store first (reloc), states 1→0→-1, calls base dtor / member dtor @+0x4d / base dtor (§2) |
-| (vtable obj-as-arg group) | 0x49687C/0x49698A/0x48EFBD | 44-133 | 79-86% near-miss | C-style vtable call: free `__stdcall` fn-ptr `vt[N](self,...)` (self pushed as arg, NOT thiscall); remaining diff = callee-base loaded before arg push (eval scheduling) (§3) |
+| (SEH dtor pair) | 0x472400/0x472C50 | 96 | **matched** | virtual dtor: vfptr store first, state 1→0(**byte**)→-1, cleanup(this) + member dtor@0x4d + base dtor(this); `S:B{pad;m;cleanup();~S();}` (§2). Base dtor 0x491840 + cleanups 0x4761FD/0x436080 matched too |
+| (vararg forwarder pair) | 0x455896/0x455BD7 | 110 | **matched** | `__stdcall` 14-arg free fn copies args 2..14 into `int buf[13]` (scattered source order), calls `inner(a1, 0x403e/0x403c, buf, 0x34)`; ret 0x38 (§1) |
+| (/O1 const-materialization) | 0x49EF4B/0x49EF67 | 28 | 75% near-miss | target `push 1; pop esi` (flags-preserving const load) before call; our /O1 emits `xor esi,esi`+`inc esi` split around arg push. `int r=1; if(g())r=0; return r;` logic correct, C2 const-load scheduling differs (§8) |
+| (vtable obj-as-arg group) | 0x49687C/0x49698A/0x48EFBD | 44-133 | **matched** | true `virtual __stdcall` member (NOT a C-style free fn-ptr): obj loaded twice (vtbl base + this arg), explicit args pushed right-to-left, vtbl deref, `push this`, `call [vt+off]` (§3) |
 | (param-reload CSE) | 0x43ABF0 | 33 | 51.5% near-miss | target reuses `a` in eax for `a->f0`/`a->f4`; our C1XX reloads `a` from [ebp+8] per access (+3 bytes) (§4) |
 | (field OR pair) | 0x49455F/0x49461C | 68 | unmatched | constant-first register-OR `mov ecx,K; or eax,ecx`; literal/const/enum/register/volatile/bitfield variants all give immediate-OR (§6) |
 | (bool-temp trio) | 0x41EF60/0x415F00/0x415DD0 | 57-61 | **matched** | return type `int` (not `bool`): this=-4/temp=-8 natural; `f6==0\|\|f6==2`, `f0>0x7f&&f0<0x8a`, `h()&&f7==0xffff` (§4/§6) |

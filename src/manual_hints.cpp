@@ -1321,3 +1321,69 @@ void S478011::f(int a, int b, unsigned short c) { m(a, c, 0, 0xffff); f20 = b; }
 
 struct S4898F6 { char pad[0x3f0]; int f3f0; void m(int); void f(int, int); };
 void S4898F6::f(int, int) { m(0); f3f0 = 4; m(0); }
+
+struct V48EFBD {
+    virtual void __stdcall v0(); virtual void __stdcall v1(); virtual void __stdcall v2(); virtual void __stdcall v3();
+    virtual void __stdcall v4(); virtual void __stdcall v5(); virtual void __stdcall v6(); virtual void __stdcall v7();
+    virtual void __stdcall v8(); virtual void __stdcall v9(); virtual void __stdcall v10(); virtual void __stdcall v11();
+    virtual void __stdcall v12(); virtual void __stdcall v13(); virtual void __stdcall v14(); virtual void __stdcall v15();
+    virtual void __stdcall v16(); virtual void __stdcall v17(); virtual void __stdcall v18(); virtual void __stdcall v19();
+    virtual void __stdcall v20(); virtual void __stdcall v21(); virtual void __stdcall v22(); virtual void __stdcall v23();
+    virtual void __stdcall v24(); virtual void __stdcall v25(); virtual void __stdcall v26();
+    virtual void __stdcall fn();
+};
+struct S48EFBD { unsigned short f0; char pad[0x1c]; V48EFBD* f1e; void f(); };
+void S48EFBD::f() { if (!(f0 & 4)) f1e->fn(); }
+
+struct V4968 {
+    virtual long __stdcall v0(); virtual long __stdcall v1(); virtual long __stdcall v2(); virtual long __stdcall v3();
+    virtual long __stdcall v4(); virtual long __stdcall v5(); virtual long __stdcall v6(); virtual long __stdcall v7();
+    virtual long __stdcall v8(); virtual long __stdcall v9(); virtual long __stdcall v10(); virtual long __stdcall v11();
+    virtual long __stdcall v12(); virtual long __stdcall v13(); virtual long __stdcall v14(); virtual long __stdcall v15();
+    virtual long __stdcall v16(); virtual long __stdcall v17(); virtual long __stdcall v18(); virtual long __stdcall v19();
+    virtual long __stdcall v20(); virtual long __stdcall v21(); virtual long __stdcall v22(); virtual long __stdcall v23();
+    virtual long __stdcall v24(); virtual long __stdcall v25();
+    virtual long __stdcall fn(int a, int b, int c, int d, int e);
+};
+struct S49687C { char pad0[4]; V4968* f4; char pad8[4]; int fc; char pad10[0x28]; int f38; void g(); int f(int, int, int); };
+int S49687C::f(int a1, int a2, int a3) {
+    if (a3) f38 = f4->fn(fc, 0, 1, a1, a2);
+    else f38 = f4->fn(fc, 0, 0, a1, a2);
+    if (f38) { g(); return 0; }
+    return 1;
+}
+struct S49698A { char pad0[4]; V4968* f4; char pad8[4]; int fc; char pad10[0x28]; int f38; void g(); int f(int, int, int); };
+int S49698A::f(int a1, int a2, int a3) {
+    if (a3) f38 = f4->fn(fc, 0, 1, a1, a2);
+    else f38 = f4->fn(fc, 0, 0, a1, a2);
+    if (f38) { g(); return 0; }
+    return 1;
+}
+
+extern "C" void __stdcall inner455(int, int, void*, int);
+void __stdcall f455896(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14) {
+    int buf[13];
+    buf[0] = a2; buf[1] = a3; buf[2] = a4; buf[9] = a5; buf[10] = a6; buf[11] = a7; buf[12] = a8;
+    buf[3] = a9; buf[4] = a10; buf[5] = a11; buf[6] = a12; buf[7] = a13; buf[8] = a14;
+    inner455(a1, 0x403e, buf, 0x34);
+}
+void __stdcall f455BD7(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14) {
+    int buf[13];
+    buf[0] = a2; buf[1] = a3; buf[2] = a4; buf[9] = a5; buf[10] = a6; buf[11] = a7; buf[12] = a8;
+    buf[3] = a9; buf[4] = a10; buf[5] = a11; buf[6] = a12; buf[7] = a13; buf[8] = a14;
+    inner455(a1, 0x403c, buf, 0x34);
+}
+
+struct B472400 { virtual ~B472400(); };
+struct M472400 { ~M472400(); };
+struct S472400 : B472400 { char pad[0x49]; M472400 m; void cleanup(); virtual ~S472400(); };
+S472400::~S472400() { cleanup(); }
+struct B472C50 { virtual ~B472C50(); };
+struct M472C50 { ~M472C50(); };
+struct S472C50 : B472C50 { char pad[0x49]; M472C50 m; void cleanup(); virtual ~S472C50(); };
+S472C50::~S472C50() { cleanup(); }
+
+struct Ma491840 { ~Ma491840(); };
+struct Mb491840 { ~Mb491840(); };
+struct S491840 { char pad0[8]; Ma491840 a; char pad1[0xb]; Mb491840 b; void cleanup(); virtual ~S491840(); };
+S491840::~S491840() { cleanup(); }
