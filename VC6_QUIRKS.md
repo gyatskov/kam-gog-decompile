@@ -304,6 +304,16 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   mov ax,[edx+off]; or eax,ecx` loads the constant into a register first. Every literal/const/enum/
   register/cast/operand-order/volatile/bitfield variant tried yields immediate-OR (`or edx,K`) with the
   field in EDX. The constant-first register allocation is not reproducible yet. (0x49455F/0x49461C.)
+- **Compound `%=` evaluates the divisor first**: `f0 %= a1` emits `mov ecx,[ebp+8]; and ecx,0xffff`
+  (divisor) THEN `xor eax,eax; mov ax,[edx]` (dividend), while `f0 = f0 % a1` emits the dividend
+  first and the divisor second. If the `cdq; idiv ecx` setup order is reversed, use `%=`.
+  (0x41F604 matched with `f0 %= a1`.)
+- **byte `and cl,K` vs dword `and ecx,K` (UNMATCHED, 1B near-miss)**: `unsigned char f0; f0 &= 0x3f;`
+  emits `xor ecx,ecx; mov cl,[eax]; and ecx,0x3f; mov [edx],cl` in our C1XX, but target 0x418780
+  has `and cl,0x3f` (`80 e1 3f`, 8-bit AND). `&=`, `= f0 & K`, `(unsigned char)` cast, volatile,
+  signed-`char` field, and bitfield (`uchar v:8`) forms all give the 32-bit form or a different
+  bitfield mask/or sequence. Note the same function's `a1 <<= 6` on a byte param DOES emit 8-bit
+  `shl al,6` — the 8/32-bit choice isn't consistent within the function. (0x418780, 60B, 59/60.)
 
 ## 7. Matching workflow tips
 
@@ -371,7 +381,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1150 matched)
+## Status of hard functions (as of 1202 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|

@@ -9,6 +9,7 @@ md = Cs(CS_ARCH_X86, CS_MODE_32); md.detail = True
 funcs = json.load(open(r"build\functions.json"))
 rep = json.load(open(r"build\match_report.json"))
 matched = {int(r["orig"], 16) for r in rep if r.get("status") == "MATCH"}
+crt = {int(c["orig"], 16) for c in json.load(open(r"build\crt_tags.json"))}
 
 def kind(d):
     if len(d) == 5 and d[0:1] == b"\xe9": return "thunk5"
@@ -33,7 +34,7 @@ rows = []          # (ea, size, insns, shape)
 cats = defaultdict(int)
 for f in funcs:
     ea, size = f["ea"], f["size"]
-    if ea in matched:
+    if ea in matched or ea in crt:
         continue
     data, ro = orig_func(pe, ea, size)
     k = kind(data)

@@ -52,11 +52,11 @@ Build/match with: check.bat <src.cpp> <out.obj> <ann.json>  (uses vc6pp_env.bat)
 
 **Phase 3**: Readable C/C++ code
 
-Current Progress: **1150 / 2110 game functions** matched byte-exact (see build/match_report.json).
+Current Progress: **1202 / 2110 game functions** matched byte-exact (see build/match_report.json).
 
 Of the 4387 total identified functions:
-  - 1150 matched byte-exact
-  - 960 game functions still to match
+  - 1202 matched byte-exact
+  - 908 game functions still to match
   - 328 CRT (byte-identical to libcmt, library code)
   - 1742 jmp-thunks + 191 import-jumps + 16 tiny stubs (linker artifacts, not hand-matchable)
 
