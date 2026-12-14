@@ -208,12 +208,20 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
 
 ## 7. Matching workflow tips
 
-- Reproduce the **exact local declaration order and types**; they drive stack layout.
+- Local stack slots are **name-driven** (§4), not declaration-order — rename locals to flip slot order.
 - When a frame is off by 4, suspect the **local C++ object size**, not the char buffer.
 - When a branch layout differs, try **empty-then/else**, **`||`/`&&` merging**, or **do-while**.
 - When a temp adds a stack slot, use **`*p++` / inline expression** instead of a named local.
 - When the first call lacks a `this` reload, the callee is a **free function**.
 - When `mov ecx,[g]` vs `mov ecx,offset g` differs, the global is a **pointer**.
+- **`push 0` as `68 00000000` (imm32) = a relocatable POINTER arg** (string literal, global array,
+  or function pointer), NOT integer 0 (which is `6a00` imm8). Pass a string literal / `extern char g[]`
+  / function name to reproduce it. `_dump.py` zeroes the reloc so it *looks* like `push 0` — check raw
+  bytes. (CreateWindow 0x4847C6 class/window names; 0x45113E global buf; 0x4225B0 callback.)
+- **ushort arg read as a word**: to get `mov ax,[ebp+X]; push eax` (not `mov eax,[ebp+X]; and eax,0xffff`),
+  declare the CALLEE's corresponding param `unsigned short`. (0x478011.)
+- **bool-from-int normalize**: `return 0 < m()` with `unsigned m()` → `xor ecx,ecx; cmp ecx,eax; sbb eax,eax;
+  neg eax`; `return m() != 0` → `neg eax; sbb eax,eax; neg eax`; signed `m() > 0` → `test; setg`. (0x4495F0, 0x45F356.)
 - A fall-through `return` (no explicit return) needs **`#pragma warning(disable:4716)`**.
   (DirectPlayEnumerate 0x497040.)
 - Iterate: edit -> `cl /c /Od /GX /Zp1` -> `_manual_map.py` -> `match.py`; read the
@@ -253,7 +261,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1064 matched)
+## Status of hard functions (as of 1115 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|
@@ -276,7 +284,8 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
 | LoadAssets | 0x449E40 | 372 | **matched** | 3x `new Obj(&g)` single-ctor-call + SEH states 0/1/2 (§2) |
 | CleanupFileHandle | 0x48B6F5 | 102 | **matched** | bool normalize via `(g() > 0) != 0` (§6) |
 | (SEH dtor pair) | 0x472400/0x472C50 | 96 | unmatched | DESTRUCTOR (called by scalar-deleting dtor 0x4723C0/0x472C10); vfptr store first (reloc), states 1→0→-1, calls base dtor / member dtor @+0x4d / base dtor (§2) |
-| (vtable obj-as-arg pair) | 0x49687C/0x49698A | 133 | 86.5% near-miss | C-style vtable call: free `__stdcall` fn-ptr `vt[26](self,f0c,0,flag,a,b)` (self pushed as arg, NOT thiscall); remaining diff = arg/callee eval scheduling (§3) |
+| (vtable obj-as-arg group) | 0x49687C/0x49698A/0x48EFBD | 44-133 | 79-86% near-miss | C-style vtable call: free `__stdcall` fn-ptr `vt[N](self,...)` (self pushed as arg, NOT thiscall); remaining diff = callee-base loaded before arg push (eval scheduling) (§3) |
+| (param-reload CSE) | 0x43ABF0 | 33 | 51.5% near-miss | target reuses `a` in eax for `a->f0`/`a->f4`; our C1XX reloads `a` from [ebp+8] per access (+3 bytes) (§4) |
 | (field OR pair) | 0x49455F/0x49461C | 68 | unmatched | constant-first register-OR `mov ecx,K; or eax,ecx`; literal/const/enum/register/volatile/bitfield variants all give immediate-OR (§6) |
 | (bool-temp trio) | 0x41EF60/0x415F00/0x415DD0 | 57-61 | **matched** | return type `int` (not `bool`): this=-4/temp=-8 natural; `f6==0\|\|f6==2`, `f0>0x7f&&f0<0x8a`, `h()&&f7==0xffff` (§4/§6) |
 | (word-array RMW) | 0x47E9E4 | 60 | **matched** | `unsigned short arr[10]` at offset 1 (after `char c0`); `arr[a-5]+=b` gives `[this+eax*2-9]` (§4) |
