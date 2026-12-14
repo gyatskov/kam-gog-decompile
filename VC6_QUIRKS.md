@@ -87,9 +87,35 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   Dtor symbols are `??1S<ea>@@UAE@XZ` (virtual); `_manual_map.py` now maps `??1S<ea>@@`.
   NOTE: declare `cleanup()` only (no body) in the dtor's struct so it isn't auto-mapped to the
   dtor's EA; match the cleanup body separately under its own `S<cleanupEA>` struct.
-  Other dtor shapes (vfptr store LAST, state order 0/1/-1, deleting-flag args `ret 4/8`,
-  struct-by-value base forwarding) are different hierarchies — still pending (26 SEH-dtor
-  candidates via `tools/_dtor_scan2.py`).
+- **SEH CONSTRUCTOR family (`field0=0; h(args)` — SOLVED, 20+ matched)**: most of the
+  "SEH dtor candidates" from `_dtor_scan2.py` are actually CONSTRUCTORS — the `mov [eax],0`
+  (`c70000000000`) is `field0=0`, NOT a vfptr store, and call B is a member `h(args)`, not a
+  dtor. Shape: SEH; `this`@`[ebp-0x10]`; `call Base(this)`; `mov dword [ebp-4],0`;
+  `mov eax,this; mov [eax],0` (field0=0); push args right-to-left; `call h(this,args)`;
+  `mov dword [ebp-4],-1`; `mov eax,this` (return this); `ret N`. Reproduce with
+  `struct Base{Base();~Base();}; struct S:Base{int field0; void h(ts); S(ts);}; S::S(ts):Base(){field0=0;h(args);}`
+  (empty base → field0 at offset 0). The base needs ctor+dtor DECLARED (destructible → SEH).
+  Arg types from the push reads: `mov r8,[ebp+X]`=unsigned char, `mov r16`=unsigned short,
+  `mov r32`=int (capstone prints disp 8 as decimal `8`, not `0x8` — parse both).
+  **Generator: `tools/_ctor_gen.py`** emits these from the push sequence; build ann with
+  `tools/_obj_ann.py <obj> <ann>` (maps `??0S<ea>@@`). 16 auto-generated (0x487E60/0x4724A0/
+  0x4728E0/0x435BF0/0x4727B0/0x472CD0/0x43CB90/0x448FC0/0x479700/0x449750/0x4721C0/0x43CE10/
+  0x472A10/0x449230/0x4490A0/0x449370) + 4 hand-written specials:
+  - **struct-by-value arg** (`sub esp,0x10; mov reg,esp; 4× mov [reg+off],r32`): a 16-byte
+    struct param `struct St16{int a,b,c,d;};` passed by value (0x45BF10 `h(St16)`,
+    0x435F30 `h(St16,uchar)`, 0x43CF50 `h(St16,uchar,ushort,ushort,int,int)`).
+  - **uchar→int forwarding mask** (`mov edx,[ebp+X]; and edx,0xff; push edx`): the ctor param
+    is `unsigned char` but `h`'s corresponding param is `int` — the conversion zero-extends via
+    `and 0xff` (0x449930: ctor `(...,uchar a5,...)` vs `h(...,int,...)`).
+- **Member-ctor SEH variants (matched)**: `call Base; state 0; call memberCtor(this+off);
+  field0=0; h(arg); state -1` — the member has a ctor but NO dtor (non-destructible → no state
+  increment): `struct Sub{Sub();}; struct S:Base{int field0; char pad[off-4]; Sub m; void h(ushort); S(ushort);};`
+  (0x487D30, member@0x20). And `call m1(this+0xc); state 0; call m2(this+0x18); state 1(byte);
+  call sub.m(this+0x2c); field0=0; state -1` — 2 destructible members + a non-destructible
+  subobject whose method is called in the body: `struct S{int field0; char p0[8]; SubA a;
+  char p1[0xb]; SubB b; char p2[0x13]; SubC c; S();}; S::S(){c.m();field0=0;}` (0x435FD0).
+  Remaining complex SEH ctor/dtor shapes (nested cdecl-call cleanup 0x43CCC0, struct-by-value
+  base forwarding 0x472300/0x472B50, 7-call 0x48827A) still pending.
 - The SEH handler offset and funcinfo are reloc-normalized, so any handler matches.
 
 ## 3. Global objects & virtual calls
@@ -300,7 +326,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1123 matched)
+## Status of hard functions (as of 1145 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|

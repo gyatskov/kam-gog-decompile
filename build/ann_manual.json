@@ -224,6 +224,18 @@
 "sym": "?f@S435AD0@@QAEPAU1@XZ"
 },
 {
+"orig": "0x435bf0",
+"sym": "??0S435BF0@@QAE@HGE@Z"
+},
+{
+"orig": "0x435f30",
+"sym": "??0S435F30@@QAE@USt16@@E@Z"
+},
+{
+"orig": "0x435fd0",
+"sym": "??0S435FD0@@QAE@XZ"
+},
+{
 "orig": "0x4364d0",
 "sym": "?f@S4364D0@@QAEXXZ"
 },
@@ -246,6 +258,18 @@
 {
 "orig": "0x43c77d",
 "sym": "?f@S43C77D@@QAEHXZ"
+},
+{
+"orig": "0x43cb90",
+"sym": "??0S43CB90@@QAE@HHEE@Z"
+},
+{
+"orig": "0x43ce10",
+"sym": "??0S43CE10@@QAE@HGHEH@Z"
+},
+{
+"orig": "0x43cf50",
+"sym": "??0S43CF50@@QAE@USt16@@EGGHH@Z"
 },
 {
 "orig": "0x43d0d0",
@@ -304,12 +328,36 @@
 "sym": "??0S448F30@@QAE@HGHEGE@Z"
 },
 {
+"orig": "0x448fc0",
+"sym": "??0S448FC0@@QAE@HHHE@Z"
+},
+{
+"orig": "0x4490a0",
+"sym": "??0S4490A0@@QAE@HGHGHE@Z"
+},
+{
+"orig": "0x449230",
+"sym": "??0S449230@@QAE@HGHHHE@Z"
+},
+{
+"orig": "0x449370",
+"sym": "??0S449370@@QAE@HHHGEG@Z"
+},
+{
 "orig": "0x4495f0",
 "sym": "?f@S4495F0@@QAEHXZ"
 },
 {
 "orig": "0x449620",
 "sym": "??0S449620@@QAE@HG@Z"
+},
+{
+"orig": "0x449750",
+"sym": "??0S449750@@QAE@HHHEE@Z"
+},
+{
+"orig": "0x449930",
+"sym": "??0S449930@@QAE@HHGEEE@Z"
 },
 {
 "orig": "0x449e40",
@@ -378,6 +426,10 @@
 {
 "orig": "0x458e9f",
 "sym": "?f@S458E9F@@QAEXXZ"
+},
+{
+"orig": "0x45bf10",
+"sym": "??0S45BF10@@QAE@USt16@@@Z"
 },
 {
 "orig": "0x45bfa0",
@@ -452,16 +504,40 @@
 "sym": "??0S472080@@QAE@HGHEE@Z"
 },
 {
+"orig": "0x4721c0",
+"sym": "??0S4721C0@@QAE@HHEHE@Z"
+},
+{
 "orig": "0x472400",
 "sym": "??1S472400@@UAE@XZ"
+},
+{
+"orig": "0x4724a0",
+"sym": "??0S4724A0@@QAE@HH@Z"
 },
 {
 "orig": "0x472660",
 "sym": "??0S472660@@QAE@HG@Z"
 },
 {
+"orig": "0x4727b0",
+"sym": "??0S4727B0@@QAE@HEG@Z"
+},
+{
+"orig": "0x4728e0",
+"sym": "??0S4728E0@@QAE@HEH@Z"
+},
+{
+"orig": "0x472a10",
+"sym": "??0S472A10@@QAE@HEGHG@Z"
+},
+{
 "orig": "0x472c50",
 "sym": "??1S472C50@@UAE@XZ"
+},
+{
+"orig": "0x472cd0",
+"sym": "??0S472CD0@@QAE@HHG@Z"
 },
 {
 "orig": "0x472dd0",
@@ -506,6 +582,10 @@
 {
 "orig": "0x4795c0",
 "sym": "??0S4795C0@@QAE@HGHEE@Z"
+},
+{
+"orig": "0x479700",
+"sym": "??0S479700@@QAE@HEGH@Z"
 },
 {
 "orig": "0x479850",
@@ -642,6 +722,14 @@
 {
 "orig": "0x487c00",
 "sym": "??0S487C00@@QAE@HE@Z"
+},
+{
+"orig": "0x487d30",
+"sym": "??0S487D30@@QAE@G@Z"
+},
+{
+"orig": "0x487e60",
+"sym": "??0S487E60@@QAE@G@Z"
 },
 {
 "orig": "0x487f90",

@@ -1387,3 +1387,76 @@ struct Ma491840 { ~Ma491840(); };
 struct Mb491840 { ~Mb491840(); };
 struct S491840 { char pad0[8]; Ma491840 a; char pad1[0xb]; Mb491840 b; void cleanup(); virtual ~S491840(); };
 S491840::~S491840() { cleanup(); }
+
+struct Base487E60 { Base487E60(); ~Base487E60(); };
+struct S487E60 : Base487E60 { int field0; void h(unsigned short); S487E60(unsigned short a1); };
+S487E60::S487E60(unsigned short a1) : Base487E60() { field0 = 0; h(a1); }
+struct Base4724A0 { Base4724A0(); ~Base4724A0(); };
+struct S4724A0 : Base4724A0 { int field0; void h(int, int); S4724A0(int a1, int a2); };
+S4724A0::S4724A0(int a1, int a2) : Base4724A0() { field0 = 0; h(a1, a2); }
+struct Base4728E0 { Base4728E0(); ~Base4728E0(); };
+struct S4728E0 : Base4728E0 { int field0; void h(int, unsigned char, int); S4728E0(int a1, unsigned char a2, int a3); };
+S4728E0::S4728E0(int a1, unsigned char a2, int a3) : Base4728E0() { field0 = 0; h(a1, a2, a3); }
+struct Base435BF0 { Base435BF0(); ~Base435BF0(); };
+struct S435BF0 : Base435BF0 { int field0; void h(int, unsigned short, unsigned char); S435BF0(int a1, unsigned short a2, unsigned char a3); };
+S435BF0::S435BF0(int a1, unsigned short a2, unsigned char a3) : Base435BF0() { field0 = 0; h(a1, a2, a3); }
+struct Base4727B0 { Base4727B0(); ~Base4727B0(); };
+struct S4727B0 : Base4727B0 { int field0; void h(int, unsigned char, unsigned short); S4727B0(int a1, unsigned char a2, unsigned short a3); };
+S4727B0::S4727B0(int a1, unsigned char a2, unsigned short a3) : Base4727B0() { field0 = 0; h(a1, a2, a3); }
+struct Base472CD0 { Base472CD0(); ~Base472CD0(); };
+struct S472CD0 : Base472CD0 { int field0; void h(int, int, unsigned short); S472CD0(int a1, int a2, unsigned short a3); };
+S472CD0::S472CD0(int a1, int a2, unsigned short a3) : Base472CD0() { field0 = 0; h(a1, a2, a3); }
+struct Base43CB90 { Base43CB90(); ~Base43CB90(); };
+struct S43CB90 : Base43CB90 { int field0; void h(int, int, unsigned char, unsigned char); S43CB90(int a1, int a2, unsigned char a3, unsigned char a4); };
+S43CB90::S43CB90(int a1, int a2, unsigned char a3, unsigned char a4) : Base43CB90() { field0 = 0; h(a1, a2, a3, a4); }
+struct Base448FC0 { Base448FC0(); ~Base448FC0(); };
+struct S448FC0 : Base448FC0 { int field0; void h(int, int, int, unsigned char); S448FC0(int a1, int a2, int a3, unsigned char a4); };
+S448FC0::S448FC0(int a1, int a2, int a3, unsigned char a4) : Base448FC0() { field0 = 0; h(a1, a2, a3, a4); }
+struct Base479700 { Base479700(); ~Base479700(); };
+struct S479700 : Base479700 { int field0; void h(int, unsigned char, unsigned short, int); S479700(int a1, unsigned char a2, unsigned short a3, int a4); };
+S479700::S479700(int a1, unsigned char a2, unsigned short a3, int a4) : Base479700() { field0 = 0; h(a1, a2, a3, a4); }
+struct Base449750 { Base449750(); ~Base449750(); };
+struct S449750 : Base449750 { int field0; void h(int, int, int, unsigned char, unsigned char); S449750(int a1, int a2, int a3, unsigned char a4, unsigned char a5); };
+S449750::S449750(int a1, int a2, int a3, unsigned char a4, unsigned char a5) : Base449750() { field0 = 0; h(a1, a2, a3, a4, a5); }
+struct Base4721C0 { Base4721C0(); ~Base4721C0(); };
+struct S4721C0 : Base4721C0 { int field0; void h(int, int, unsigned char, int, unsigned char); S4721C0(int a1, int a2, unsigned char a3, int a4, unsigned char a5); };
+S4721C0::S4721C0(int a1, int a2, unsigned char a3, int a4, unsigned char a5) : Base4721C0() { field0 = 0; h(a1, a2, a3, a4, a5); }
+struct Base43CE10 { Base43CE10(); ~Base43CE10(); };
+struct S43CE10 : Base43CE10 { int field0; void h(int, unsigned short, int, unsigned char, int); S43CE10(int a1, unsigned short a2, int a3, unsigned char a4, int a5); };
+S43CE10::S43CE10(int a1, unsigned short a2, int a3, unsigned char a4, int a5) : Base43CE10() { field0 = 0; h(a1, a2, a3, a4, a5); }
+struct Base472A10 { Base472A10(); ~Base472A10(); };
+struct S472A10 : Base472A10 { int field0; void h(int, unsigned char, unsigned short, int, unsigned short); S472A10(int a1, unsigned char a2, unsigned short a3, int a4, unsigned short a5); };
+S472A10::S472A10(int a1, unsigned char a2, unsigned short a3, int a4, unsigned short a5) : Base472A10() { field0 = 0; h(a1, a2, a3, a4, a5); }
+struct Base449230 { Base449230(); ~Base449230(); };
+struct S449230 : Base449230 { int field0; void h(int, unsigned short, int, int, int, unsigned char); S449230(int a1, unsigned short a2, int a3, int a4, int a5, unsigned char a6); };
+S449230::S449230(int a1, unsigned short a2, int a3, int a4, int a5, unsigned char a6) : Base449230() { field0 = 0; h(a1, a2, a3, a4, a5, a6); }
+struct Base4490A0 { Base4490A0(); ~Base4490A0(); };
+struct S4490A0 : Base4490A0 { int field0; void h(int, unsigned short, int, unsigned short, int, unsigned char); S4490A0(int a1, unsigned short a2, int a3, unsigned short a4, int a5, unsigned char a6); };
+S4490A0::S4490A0(int a1, unsigned short a2, int a3, unsigned short a4, int a5, unsigned char a6) : Base4490A0() { field0 = 0; h(a1, a2, a3, a4, a5, a6); }
+struct Base449370 { Base449370(); ~Base449370(); };
+struct S449370 : Base449370 { int field0; void h(int, int, int, unsigned short, unsigned char, unsigned short); S449370(int a1, int a2, int a3, unsigned short a4, unsigned char a5, unsigned short a6); };
+S449370::S449370(int a1, int a2, int a3, unsigned short a4, unsigned char a5, unsigned short a6) : Base449370() { field0 = 0; h(a1, a2, a3, a4, a5, a6); }
+
+struct St16 { int a, b, c, d; };
+struct Base45BF10 { Base45BF10(); ~Base45BF10(); };
+struct S45BF10 : Base45BF10 { int field0; void h(St16); S45BF10(St16); };
+S45BF10::S45BF10(St16 a) : Base45BF10() { field0 = 0; h(a); }
+struct Base435F30 { Base435F30(); ~Base435F30(); };
+struct S435F30 : Base435F30 { int field0; void h(St16, unsigned char); S435F30(St16, unsigned char); };
+S435F30::S435F30(St16 a, unsigned char b) : Base435F30() { field0 = 0; h(a, b); }
+struct Base43CF50 { Base43CF50(); ~Base43CF50(); };
+struct S43CF50 : Base43CF50 { int field0; void h(St16, unsigned char, unsigned short, unsigned short, int, int); S43CF50(St16, unsigned char, unsigned short, unsigned short, int, int); };
+S43CF50::S43CF50(St16 a, unsigned char b, unsigned short c, unsigned short d, int e, int f) : Base43CF50() { field0 = 0; h(a, b, c, d, e, f); }
+struct Base449930 { Base449930(); ~Base449930(); };
+struct S449930 : Base449930 { int field0; void h(int, int, unsigned short, unsigned char, int, unsigned char); S449930(int, int, unsigned short, unsigned char, unsigned char, unsigned char); };
+S449930::S449930(int a1, int a2, unsigned short a3, unsigned char a4, unsigned char a5, unsigned char a6) : Base449930() { field0 = 0; h(a1, a2, a3, a4, a5, a6); }
+
+struct Base487D30 { Base487D30(); ~Base487D30(); };
+struct Sub487D30 { Sub487D30(); };
+struct S487D30 : Base487D30 { int field0; char pad[0x1c]; Sub487D30 m; void h(unsigned short); S487D30(unsigned short); };
+S487D30::S487D30(unsigned short a) : Base487D30() { field0 = 0; h(a); }
+struct SubA435 { SubA435(); ~SubA435(); };
+struct SubB435 { SubB435(); ~SubB435(); };
+struct SubC435 { void m(); };
+struct S435FD0 { int field0; char pad0[8]; SubA435 a; char pad1[0xb]; SubB435 b; char pad2[0x13]; SubC435 c; S435FD0(); };
+S435FD0::S435FD0() { c.m(); field0 = 0; }
