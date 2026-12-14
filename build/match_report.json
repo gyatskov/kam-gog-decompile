@@ -5712,6 +5712,12 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x48827a",
+  "sym": "??1S48827A@@UAE@XZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x488373",
   "sym": "?f@S488373@@QAEXH@Z",
   "match": 100.0,

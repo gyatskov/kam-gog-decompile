@@ -114,8 +114,24 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   call sub.m(this+0x2c); field0=0; state -1` — 2 destructible members + a non-destructible
   subobject whose method is called in the body: `struct S{int field0; char p0[8]; SubA a;
   char p1[0xb]; SubB b; char p2[0x13]; SubC c; S();}; S::S(){c.m();field0=0;}` (0x435FD0).
-  Remaining complex SEH ctor/dtor shapes (nested cdecl-call cleanup 0x43CCC0, 7-call 0x48827A)
-  still pending.
+  Remaining complex SEH ctor/dtor shape: nested cdecl-call cleanup 0x43CCC0 still pending.
+- **Large-class manual-cleanup DESTRUCTOR (7-call, SOLVED)**: a virtual dtor of a big class
+  (fields to 0x56872) with a destructible base but NO destructible members (cleanup is manual in
+  the body) → SEH state just `0` (body) → `-1` (base dtor), `this`@`[ebp-0x14]` with a loop
+  counter `i`@`[ebp-0x10]` (`sub esp,8`). Body order: vfptr store; state 0;
+  `if (ucharField) m1(0,0);` (thiscall member, `xor edx; mov dl,[ecx+off]; test`);
+  `if (g1) g1->fn(0);` (**virtual THISCALL** — `push 0; mov eax,[g1]; mov edx,[eax]; mov ecx,[g1];
+  call [edx+0xb4]`, this rides in ecx, only the int arg pushed — NOT `__stdcall` which would add
+  an extra `push this`); `imp1();` (**dllimport** → `call [IAT]` ff15, not direct e8);
+  `for (i=0;i<7;i++) imp2(&arr[i]);` (arr `char[7][0x18]`@0xddc → `imul ecx,i,0x18; lea
+  eax,[this+ecx+0xddc]`, imp2 **dllimport**); `g2=0;` (global int); `if (ptrField) free(ptrField);`
+  (cdecl, `add esp,4`); `memset((char*)this+4, 0, 0x56872);` (cdecl, `push size; push 0; mov ecx,this;
+  add ecx,4; push ecx; call; add esp,0xc`); state -1; base dtor(this). Reproduce with huge `char pad[]`
+  arrays to place fields at their offsets (0xdd8/0x3c590/0x1945d), `struct Base{virtual ~Base();};`,
+  interface with 45 dummy `virtual void` (thiscall) then `virtual void fn(int)` at vtable+0xb4.
+  (0x48827A matched, 249B.) KEY: distinguish `call [IAT]` (ff15 → `__declspec(dllimport)`) from
+  direct `call rel32` (e8 → plain extern); and virtual thiscall (ecx=this, no push) from virtual
+  `__stdcall` (extra push this).
 - **Struct-by-value + destructible-member ctor forwarding (SOLVED)**: base ctor + a destructible
   member at offset 0x4d + `field0=0` + `h(St16, ushort, uchar, int[, int, int])` where the 16-byte
   struct is passed by value. Shape: `call Base(this); state 0(dword); call memberCtor(this+0x4d);
@@ -336,7 +352,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1147 matched)
+## Status of hard functions (as of 1148 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|

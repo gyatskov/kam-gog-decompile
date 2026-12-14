@@ -1469,3 +1469,45 @@ struct Base472B50 { Base472B50(); ~Base472B50(); };
 struct Sub472B50 { Sub472B50(); ~Sub472B50(); };
 struct S472B50 : Base472B50 { int field0; char pad[0x49]; Sub472B50 m; void h(St16, unsigned short, unsigned char, int, int, int); S472B50(St16, unsigned short, unsigned char, int, int, int); };
 S472B50::S472B50(St16 a, unsigned short b, unsigned char c, int d, int e, int f) : Base472B50() { field0 = 0; h(a, b, c, d, e, f); }
+
+extern "C" __declspec(dllimport) void __stdcall imp1_488();
+extern "C" __declspec(dllimport) void __stdcall imp2_488(void*);
+extern "C" void __cdecl free_488(void*);
+extern "C" void __cdecl memset_488(void*, int, unsigned);
+struct G488 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44();
+    virtual void fn(int);
+};
+extern G488* g1_488;
+extern int g2_488;
+struct Base48827A { virtual ~Base48827A(); };
+struct S48827A : Base48827A {
+    char pad0[0xdd8];
+    char arr[7][0x18];
+    char pad1[0x3c590];
+    unsigned char f3d414;
+    char pad2[0x1945d];
+    void* f56872;
+    void m1(int, int);
+    virtual ~S48827A();
+};
+S48827A::~S48827A() {
+    if (f3d414) m1(0, 0);
+    if (g1_488) g1_488->fn(0);
+    imp1_488();
+    for (int i = 0; i < 7; i++) imp2_488(&arr[i]);
+    g2_488 = 0;
+    if (f56872) free_488(f56872);
+    memset_488((char*)this + 4, 0, 0x56872);
+}
