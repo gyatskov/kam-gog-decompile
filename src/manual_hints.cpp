@@ -965,7 +965,162 @@ S4880A0::S4880A0(int a2)
         method(1);
     else
     {
+        // big endian, "JMKM" "Joy Media Knights & Merchants"
         gConn4880A0->v1(0x4a4d4b4d, ((int*)this)[758], "NOCDKEY", 0, 4);
         gConn4880A0->v46(this);
     }
+}
+
+struct T484BF6 { int rel(int); };
+struct G484BF6 { void m(int); void n(); };
+static G484BF6* g484BF6a;
+static T484BF6* g484BF6b;
+static T484BF6* g484BF6c;
+static T484BF6* g484BF6d;
+static G484BF6 gObj484BF6;
+void cb484BF6();
+void f484BF6()
+{
+    g484BF6a->m((int)cb484BF6);
+    gObj484BF6.n();
+    if (g484BF6a) { T484BF6* t2; { T484BF6* t = (T484BF6*)g484BF6a; t2 = t; } t2 ? t2->rel(1) : 0; }
+    if (g484BF6b) { T484BF6* t2; { T484BF6* t = g484BF6b; t2 = t; } t2 ? t2->rel(1) : 0; }
+    if (g484BF6c) { T484BF6* t2; { T484BF6* t = g484BF6c; t2 = t; } t2 ? t2->rel(1) : 0; }
+    g484BF6a = 0;
+    g484BF6b = 0;
+    if (g484BF6d) { T484BF6* t2; { T484BF6* t = g484BF6d; t2 = t; } t2 ? t2->rel(1) : 0; }
+    g484BF6d = 0;
+    g484BF6c = 0;
+}
+
+struct S4124DC
+{
+    char pad[8];
+    int f8;
+    int fc;
+    char* m(char, char);
+    void f();
+};
+
+void S4124DC::f()
+{
+    unsigned j, i;
+    char* p;
+    for (j = 1; j < fc - 1; j++)
+        for (i = 1; i < f8 - 1; i++)
+            m(i, j);
+    for (j = 0; j < fc; j++)
+    {
+        p = m(0, j);
+        p[1] = 0;
+        p = m(f8 - 1, j);
+        p[1] = 0;
+    }
+    for (j = 0; j < f8; j++)
+    {
+        p = m(j, 0);
+        p[1] = 0;
+        p = m(j, fc - 1);
+        p[1] = 0;
+    }
+}
+
+struct S41EF60
+{
+    char pad[6];
+    unsigned char f6;
+    int m();
+};
+
+int S41EF60::m()
+{
+    return f6 == 0 || f6 == 2;
+}
+
+struct S415F00
+{
+    unsigned char f0;
+    int m();
+};
+
+int S415F00::m()
+{
+    return f0 > 0x7f && f0 < 0x8a;
+}
+
+struct S415DD0
+{
+    char pad[7];
+    unsigned short f7;
+    int h();
+    int m();
+};
+
+int S415DD0::m()
+{
+    return h() && f7 == 0xffff;
+}
+
+struct S47E9E4
+{
+    char c0;
+    unsigned short arr[10];
+    void m(unsigned char a, unsigned short b);
+};
+
+void S47E9E4::m(unsigned char a, unsigned short b)
+{
+    arr[a - 5] += b;
+}
+
+struct WNDCLASS484 {
+    unsigned style;
+    void* lpfnWndProc;
+    int cbClsExtra;
+    int cbWndExtra;
+    void* hInstance;
+    void* hIcon;
+    void* hCursor;
+    void* hbrBackground;
+    const char* lpszMenuName;
+    const char* lpszClassName;
+};
+
+struct ArrEnt484 { int f0; int f4; char pad[24]; };
+
+extern ArrEnt484 g_arr484[];
+extern unsigned char g_idx484;
+extern void* hInst484;
+extern void* hWnd484;
+
+extern "C" __declspec(dllimport) void* __stdcall LoadIconA(void*, const char*);
+extern "C" __declspec(dllimport) void* __stdcall LoadCursorA(void*, const char*);
+extern "C" __declspec(dllimport) unsigned short __stdcall RegisterClassA(const WNDCLASS484*);
+extern "C" __declspec(dllimport) void* __stdcall CreateWindowExA(unsigned, const char*, const char*, unsigned, int, int, int, int, void*, void*, void*, void*);
+extern "C" __declspec(dllimport) int __stdcall UpdateWindow(void*);
+
+int f4847C6(void* hInstance)
+{
+    hInst484 = hInstance;
+    WNDCLASS484 x;
+    x.style = 8;
+    x.lpfnWndProc = 0;
+    x.cbClsExtra = 0;
+    x.cbWndExtra = 0;
+    x.hInstance = hInstance;
+    x.hIcon = LoadIconA(hInstance, (const char*)0x66);
+    x.hCursor = LoadCursorA(0, (const char*)0x7f00);
+    x.hbrBackground = 0;
+    x.lpszMenuName = 0;
+    x.lpszClassName = 0;
+    int c = RegisterClassA(&x);
+    if (!c)
+        return 0;
+    int a = g_arr484[g_idx484].f4;
+    int b = g_arr484[g_idx484].f0;
+    hWnd484 = CreateWindowExA(0, "JOYMANIA", "Knights&Merchants TPR", 0x90000000, 0, 0, b, a, 0, 0, hInstance, 0);
+    if (!hWnd484)
+        return 0;
+    UpdateWindow(hWnd484);
+    return 1;
 }

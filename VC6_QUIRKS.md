@@ -119,17 +119,25 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   0x421880, 0x43D618, 0x4466D0, 0x488604, 0x492614, 0x495631 (fild temp @-0xc), 0x497D06.
   Likely a different C1XX build; **C:\tools\vc6 is NOT usable** (it is a clang-cl shim with a
   cl.exe wrapper, not a real VC6). Treat as `<other-front-end>` and skip.
-- **Aggregate-slot order (same front-end marker)**: our C1XX 8964 always places aggregate locals
-  (char arrays / structs) at the TOP of the frame and scalars at the BOTTOM, regardless of
-  declaration order (verified with probes). A few targets have the reverse — aggregate at the
-  bottom, scalars at the top: CreateWindow 0x4847C6 (WNDCLASS at -0x34, atom/width/height at
-  -0xc/-8/-4) and SaveTheGame 0x458113. Declaration order, `char[]` vs struct, and size do NOT
-  flip it. These are the same `<other-front-end>` group — skip.
-- **Nested-loop counter slots (same group)**: for nested `for(i..){for(j..){..}}`, our C1XX puts
-  the INNER counter in the lower slot and the outer above (j=-0xc, i=-8); targets like
-  RecalculateTerrainShading 0x4124DC have the reverse (i=-0xc, j=-8). Declaration order, unsigned,
-  and inner-block scope do NOT flip it. 92% near-miss (only the two counter disp8s differ).
-  Passing an `int` local to a `char` param gives the target's `mov al,[x]; push eax` (no cast needed).
+- **Aggregate-slot order is ALSO name-driven (CreateWindow SOLVED)**: aggregate-vs-scalar slot order
+  is not fixed "aggregates top / scalars bottom" — it follows the same name-driven identifier order as
+  scalars. Probe: `Agg x; int a,b,c;` puts the 40-byte aggregate at the BOTTOM (-0x34) and a/b/c at
+  -4/-8/-0xc, while `Agg wc; int atom,width,height;` interleaves them. CreateWindow 0x4847C6 matched
+  by naming the WNDCLASS `x` and the ints `a`,`b`,`c` (aggregate bottom, scalars top), and passing
+  lpClassName/lpWindowName as string literals ("JOYMANIA"/"Knights&Merchants TPR") so they emit
+  `push offset` (68h, reloc) not `push 0` (6Ah). SaveTheGame 0x458113 / LoadStructuredData 0x49377E
+  still pending (SEH + new-in-loop frames), but retry with renamed aggregates before blaming the front-end.
+- **Same-type local slot order is NAME-driven, not declaration order (SOLVED)**: C1XX 8964 `/Od`
+  assigns stack slots to same-type locals by an internal identifier-table order that depends on the
+  variable NAME, not on declaration order or first-use order. Swapping two declarations `int i; int j;`
+  vs `int j; int i;` yields the SAME slots; renaming does flip them. Empirical single-letter order
+  (top slot first) for a 26-int probe: `p q a r b s c t d u e v f w g x h y i z j k l m n o`
+  (relative order can shift when other locals are added — hash-bucket collisions; verify by probe).
+  RecalculateTerrainShading 0x4124DC (the 92% "nested-counter slot" near-miss) matched by naming the
+  OUTER counter `j` and the INNER `i` (i lands at -8, j at -0xc) and declaring both `unsigned`
+  (`jae` not `jge`). Passing an `int`/`unsigned` local to a `char` param gives `mov al,[x]; push eax`.
+  This likely unblocks several "<other-front-end>" slot-order targets — retry them with renamed locals
+  before concluding they need a different front-end.
 - **Outer arg pushed before an inner call is NOT a cleanup merge**: `strncpy(dst, F(), 0x3e8)` pushes
   the cdecl count `0x3e8` FIRST (right-to-left arg order), then calls the zero-arg stdcall `F()`,
   then pushes eax/dst and calls strncpy with the original push still on the stack (`add esp,0xc` at
@@ -195,8 +203,8 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   (0x475BC0/0x476CFB.)
 - **`field |= K` register-OR form (UNMATCHED)**: target `mov ecx,K; mov edx,this; xor eax,eax;
   mov ax,[edx+off]; or eax,ecx` loads the constant into a register first. Every literal/const/enum/
-  register/cast/operand-order variant tried yields immediate-OR (`or edx,K`) with the field in EDX.
-  The constant-first register allocation is not reproducible yet. (0x49455F/0x49461C.)
+  register/cast/operand-order/volatile/bitfield variant tried yields immediate-OR (`or edx,K`) with the
+  field in EDX. The constant-first register allocation is not reproducible yet. (0x49455F/0x49461C.)
 
 ## 7. Matching workflow tips
 
@@ -245,33 +253,33 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1057 matched)
+## Status of hard functions (as of 1064 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|
-| SaveTheGame | 0x458113 | 393 | 98.5% near-miss | aggregate-slot order, other front-end (§4) |
-| CreateWindow | 0x4847C6 | 252 | blocked | aggregate-slot order, other front-end (§4) |
+| SaveTheGame | 0x458113 | 393 | 98.5% near-miss | aggregate-slot order — retry with renamed aggregate (§4); SEH + scoped obj + buf |
+| CreateWindow | 0x4847C6 | 252 | **matched** | name-driven aggregate slot (WNDCLASS `x` bottom, ints a/b/c top) + string-literal class/window names (§4) |
 | LoadSetupCfg | 0x485B5F | 1009 | 18% | object/buf frame off by dword (§4) |
-| ResetChannelVolumes | 0x486464 | 86 | blocked | front-end slot-order group, this=-8 (§4) |
+| ResetChannelVolumes | 0x486464 | 86 | blocked | this=-8 middle slot; this/byte-temp order not name-flippable yet (§4) |
 | CleanupSamples | 0x451868 | 164 | **matched** | dead `int dummy;` + trailing `continue;` (§4/§5) |
 | RNG01 | 0x46E138 | 295 | **matched** | `while(1)` const-test + unsigned-char compare (§5/§6) |
 | CreateDirectPlayInterface | 0x495BC0 | 137 | **matched** | COM-style virtual `__stdcall` (§3); helpers 0x495D74/0x495DD8 matched too |
 | CloseSpeechFileHandles | 0x4529FD | 290 | 88% | frame placement (§4) |
 | RecalculateTerrainCellShading | 0x4123C8 | 276 | 5% | esi register allocation |
-| RecalculateTerrainShading | 0x4124DC | 271 | 92% near-miss | nested-counter slot order, other front-end (§4) |
-| LoadStructuredData | 0x49377E | 342 | blocked | aggregate-slot order (buf bottom / i top), other front-end (§4); new-in-loop itself is fine |
+| RecalculateTerrainShading | 0x4124DC | 271 | **matched** | name-driven counter slots (outer `j`, inner `i`) + `unsigned` → `jae` (§4) |
+| LoadStructuredData | 0x49377E | 342 | 37.7% | buf[256] bottom / i top + frame off by 4 (sub esp 0x118); new-in-loop reproduces; retry renamed buf (§4) |
 | InitializeMapFromFile | 0x4074D0 | 304 | **matched** | nothrow inference: scoped-object helper must be C++, not extern "C" (§2) |
 | LoadVideo | 0x486A50 | 196 | **matched** | chkstk = buf+obj sizes; scoped obj + C++ helper (§2/§4) |
 | DirectInputCreate | 0x48B9B0 | 295 | ~85% | `new` emits inline member ctors + separate ctor call; our `new T(args)` emits a single ctor call (§2) |
 | ConnectFsgs | 0x4880A0 | 448 | **matched** | zero-arg Fsgs import; outer strncpy count pushed first (§4) |
-| CleanupDirectStuff | 0x484BF6 | 282 | ~95% near-miss | double-temp release `if(p){T*t=p;T*t2=t; r=t2?t2->rel(1):0;}` reproduced; tmp/result slot order differs (§4) |
+| CleanupDirectStuff | 0x484BF6 | 282 | **matched** | nested-block double-temp release `if(p){T*t2;{T*t=(T*)p;t2=t;} t2?t2->rel(1):0;}`; store order g1,g2,block4,g4,g3 (§4) |
 | LoadAssets | 0x449E40 | 372 | **matched** | 3x `new Obj(&g)` single-ctor-call + SEH states 0/1/2 (§2) |
 | CleanupFileHandle | 0x48B6F5 | 102 | **matched** | bool normalize via `(g() > 0) != 0` (§6) |
-| (SEH ctor pair) | 0x472400/0x472C50 | 96 | unmatched | decreasing state 1→0, field0=0 before base/member ctor (§2) |
-| (vtable obj-as-arg pair) | 0x49687C/0x49698A | 133 | unmatched | `call [vt+0x68]` with object pushed as arg, ecx clobbered (§3) |
-| (field OR pair) | 0x49455F/0x49461C | 68 | unmatched | constant-first register-OR (§6) |
-| (bool-temp trio) | 0x41EF60/0x415F00/0x415DD0 | 57-61 | unmatched | result-temp slot swap: target this=-4/temp=-8, source gives this=-8/temp=-4 (§4); 0x41EF60 also needs inverted `&&` |
-| (word-array RMW) | 0x47E9E4 | 60 | unmatched | `[this+eax*2-9]` negative disp member-array index (§4) |
+| (SEH dtor pair) | 0x472400/0x472C50 | 96 | unmatched | DESTRUCTOR (called by scalar-deleting dtor 0x4723C0/0x472C10); vfptr store first (reloc), states 1→0→-1, calls base dtor / member dtor @+0x4d / base dtor (§2) |
+| (vtable obj-as-arg pair) | 0x49687C/0x49698A | 133 | 86.5% near-miss | C-style vtable call: free `__stdcall` fn-ptr `vt[26](self,f0c,0,flag,a,b)` (self pushed as arg, NOT thiscall); remaining diff = arg/callee eval scheduling (§3) |
+| (field OR pair) | 0x49455F/0x49461C | 68 | unmatched | constant-first register-OR `mov ecx,K; or eax,ecx`; literal/const/enum/register/volatile/bitfield variants all give immediate-OR (§6) |
+| (bool-temp trio) | 0x41EF60/0x415F00/0x415DD0 | 57-61 | **matched** | return type `int` (not `bool`): this=-4/temp=-8 natural; `f6==0\|\|f6==2`, `f0>0x7f&&f0<0x8a`, `h()&&f7==0xffff` (§4/§6) |
+| (word-array RMW) | 0x47E9E4 | 60 | **matched** | `unsigned short arr[10]` at offset 1 (after `char c0`); `arr[a-5]+=b` gives `[this+eax*2-9]` (§4) |
 | GameLoop | 0x46509F | 1727 | structure recovered | switch state-machine, see below |
 | LoadMission | 0x41ACAF | 6974 | not started | very large |
 
