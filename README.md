@@ -46,22 +46,25 @@ Build/match with: check.bat <src.cpp> <out.obj> <ann.json>  (uses vc6pp_env.bat)
 
 ## Targets & Progress
 
-**Phase 1 (ongoing)**: Byte-exact (modulo resource icons) recompilation
+**Phase 1 (ongoing)**: Byte-exact (modulo resource icons) recompilation of game functions
 
 **Phase 2**: Toolchain cleanup, generation of navigatable source code, CMake wrapper
 
 **Phase 3**: Readable C/C++ code, still byte-exact output
 
-Current Progress: **1219 / 2110 game functions** matched byte-exact (see build/match_report.json).
+Current Progress: **1266 / 2110 game functions** matched byte-exact (see build/match_report.json).
 
 Of the 4387 total identified functions:
-  - 1219 matched byte-exact
-  - 891 game functions still to match
+  - 1266 matched byte-exact
+  - 844 game functions still to match
   - 328 CRT (byte-identical to libcmt, library code)
   - 1742 jmp-thunks + 191 import-jumps + 16 tiny stubs (linker artifacts, not hand-matchable)
 
 "Game functions" = matched + remaining real code = 2110 (excludes thunks/import-jumps/stubs/CRT).
 Recompute the breakdown with: `py tools/_census_full.py`
+
+Pending near-match: `S482D52` (0x482D52) needs the confirmed `f6 += a;` fix; the other three
+DIFFs (`S491C25`, `S49455F`, `S49461C`) are the known older-C2 register-constant blockers.
 (CRT count was 127 until `crt_tag.py` was fixed to index every `.text` COMDAT section in a libcmt
 member, not just the first — that recovered ~201 library functions incl. `_ValidateRead/Write/Execute`.)
 
