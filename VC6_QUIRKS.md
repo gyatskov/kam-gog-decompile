@@ -274,6 +274,9 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   (SeekTextParserCharacter 0x45DF44.)
 - **`&&` chain bounds checks**: `if(x!=0 && x<n-1 && y<m-1 && y!=0)` emits a sequence of
   `je/jae end` then `jne cont`. (RecalculateTerrainCellShading 0x4123C8 — also needs esi regalloc.)
+- **Invariant guard + short-circuit `while`**: `if (f4 >= f0) return; while (f18(m(f8)) && f8 < f0 - 1) f8++;`
+  emits `cmp f4,f0; jb BODY; jmp END; BODY: call...; test; je END; ...; cmp f8,f0-1; jae END; inc f8; jmp BODY`.
+  A `while (f4 < f0)` guard instead re-tests f4 every iteration and inverts the branches. (0x41F1E0.)
 - **Extra continue trampoline**: a redundant `continue;` as the last statement of an inner
   `if` block in a `for` body (`if(!cond){ ...; continue; }`) makes VC6 emit a separate
   out-of-line continue label (`jmp LOOP`) instead of merging it with the loop back-edge, so the
@@ -289,6 +292,9 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   (`xor eax,eax; mov al,[...]; cmp eax,0xff` — 5-byte imm), while `charBuf[i] != 0xff`
   sign-extends (`movsx eax,byte [...]; cmp eax,-1` — 3-byte imm8). Declare the buffer
   `unsigned char` to get the zero-extend form. (RNG01 0x46E138.)
+- **unsigned char parameter to helper**: declare the helper's matching parameter as `unsigned char`;
+  declaring it `int` adds a 5-byte `mov eax,[ebp+0x10]; and eax,0xff` before `push eax` instead of
+  the target 3-byte `mov al,[ebp+0x10]` (0x473E66).
 - **`(a + K) % M`** and **`(a % M) != 0`** (`neg; sbb; neg` bool normalize) are distinct forms.
 - **`!= 0` bool normalize**: `xor ecx; cmp ecx,eax; sbb edx,edx; neg edx` materializes a 0/1.
   A plain `if(g())` is just `test eax; je`. It appears when the condition is itself a comparison
