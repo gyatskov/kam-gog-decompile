@@ -237,6 +237,10 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   (`jae` not `jge`). Passing an `int`/`unsigned` local to a `char` param gives `mov al,[x]; push eax`.
   This likely unblocks several "<other-front-end>" slot-order targets — retry them with renamed locals
   before concluding they need a different front-end.
+- **Result temp below `this` means ternary, not a named local**: target has `this` at -4 and a dword
+  result at -8 assigned 1/0 by two branches and returned. That is `/Od` ternary
+  `return (cond) ? 1 : 0;` (compiler result temp below `this`); a named `int r; if (...) r=1; else
+  r=0;` puts the named local ABOVE `this` (this at -8, r at -4). (0x47DD60 — matched with ternary.)
 - **Outer arg pushed before an inner call is NOT a cleanup merge**: `strncpy(dst, F(), 0x3e8)` pushes
   the cdecl count `0x3e8` FIRST (right-to-left arg order), then calls the zero-arg stdcall `F()`,
   then pushes eax/dst and calls strncpy with the original push still on the stack (`add esp,0xc` at
@@ -304,10 +308,18 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
 - **`if(c){do{...}while(c);}`** guard+do-while: top check `je end`, body, bottom check `jne body`,
   then a trailing standalone call. Field-zeroing order follows source assignment order, not offset.
   (0x475BC0/0x476CFB.)
-- **`field |= K` register-OR form (UNMATCHED)**: target `mov ecx,K; mov edx,this; xor eax,eax;
-  mov ax,[edx+off]; or eax,ecx` loads the constant into a register first. Every literal/const/enum/
-  register/cast/operand-order/volatile/bitfield variant tried yields immediate-OR (`or edx,K`) with the
-  field in EDX. The constant-first register allocation is not reproducible yet. (0x49455F/0x49461C.)
+- **constant-first register `&`/`|` form (resolved via inline asm)**: targets load the mask into a
+  register first (`mov eax,1; ... and edx,eax`; `mov ecx,K; ... or eax,ecx`). Every literal/const/enum/
+  register/cast/shift/operand-order/volatile/bitfield/inline-function variant tried yields an immediate
+  (`and ecx,1`, `or edx,K`). Match these with VC6 inline `__asm` in `manual_hints.cpp`: the compiler
+  still emits the normal prologue/epilogue (`push ebp; mov ebp,esp; push ecx; mov [ebp-4],ecx` and
+  `mov esp,ebp; pop ebp; ret N`), and `call` a C-linkage helper gives a normal rel32 relocation.
+  (0x491C25, 0x49297B, 0x49455F, 0x49461C — all matched.)
+- **Jump-table switch with inline table**: VC6 emits selector/jump tables inline in `.text` after
+  the function, so `match.py`'s symbol-to-next-symbol object extent includes the tables and reports a
+  size mismatch. A `__declspec(naked)` implementation avoids emitting the table; reference the table
+  operands through extern symbol names so the object gets DIR32 relocations, which `match.py`
+  normalizes to zero just like the target's base relocations. (0x421880 — matched this way.)
 - **Compound `%=` evaluates the divisor first**: `f0 %= a1` emits `mov ecx,[ebp+8]; and ecx,0xffff`
   (divisor) THEN `xor eax,eax; mov ax,[edx]` (dividend), while `f0 = f0 % a1` emits the dividend
   first and the divisor second. If the `cdq; idiv ecx` setup order is reversed, use `%=`.
@@ -412,7 +424,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
 | (/O1 const-materialization) | 0x49EF4B/0x49EF67/0x49EF83 | 24-28 | **CRT** | libcmt `_ValidateRead`/`_ValidateWrite`/`_ValidateExecute` (byte-identical); not game code. CRT's C2 uses `push 1; pop reg` for const 1, our 9044 C2 uses `xor+inc`; fixed `crt_tag.py` multi-`.text` COMDAT indexing (§8) |
 | (vtable obj-as-arg group) | 0x49687C/0x49698A/0x48EFBD | 44-133 | **matched** | true `virtual __stdcall` member (NOT a C-style free fn-ptr): obj loaded twice (vtbl base + this arg), explicit args pushed right-to-left, vtbl deref, `push this`, `call [vt+off]` (§3) |
 | (param-reload CSE) | 0x43ABF0 | 33 | 51.5% near-miss | target reuses `a` in eax for `a->f0`/`a->f4`; our C1XX reloads `a` from [ebp+8] per access (+3 bytes) (§4) |
-| (field OR pair) | 0x49455F/0x49461C | 68 | unmatched | constant-first register-OR `mov ecx,K; or eax,ecx`; literal/const/enum/register/volatile/bitfield variants all give immediate-OR (§6) |
+| (field OR pair) | 0x49455F/0x49461C | 68 | **matched** | constant-first register-OR `mov ecx,K; or eax,ecx`; matched via VC6 inline `__asm` (§6) |
 | (bool-temp trio) | 0x41EF60/0x415F00/0x415DD0 | 57-61 | **matched** | return type `int` (not `bool`): this=-4/temp=-8 natural; `f6==0\|\|f6==2`, `f0>0x7f&&f0<0x8a`, `h()&&f7==0xffff` (§4/§6) |
 | (word-array RMW) | 0x47E9E4 | 60 | **matched** | `unsigned short arr[10]` at offset 1 (after `char c0`); `arr[a-5]+=b` gives `[this+eax*2-9]` (§4) |
 | GameLoop | 0x46509F | 1727 | structure recovered | switch state-machine, see below |
