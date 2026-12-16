@@ -362,6 +362,9 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   neg eax`; `return m() != 0` → `neg eax; sbb eax,eax; neg eax`; signed `m() > 0` → `test; setg`. (0x4495F0, 0x45F356.)
 - A fall-through `return` (no explicit return) needs **`#pragma warning(disable:4716)`**.
   (DirectPlayEnumerate 0x497040.)
+- **Local slot order by block scope**: outer-scope locals get higher slots (closer to ebp) than locals in an inner block, independent of type/declaration order; explicit assignment/declaration statements emit in source order. To match a target with a 2-byte local at -2 over a pointer at -8, use `unsigned short i; { T* p = ...; for (i = 0; ...) ... }` (0x458B5E). To initialize -8 before -4 while keeping y at -4, use `int y; { int x = 0; y = 0; ... }` (0x496817).
+- **Switch case-0/default vs empty-if branch layout**: `switch (ucharField) { case 0: break; default: BODY; }` emits a byte selector temp below `this`, `cmp byte [ebp-N],0; je STUB; jmp BODY; STUB: jmp END; BODY:` (0x48636B). For a dword field, `if (field == 0) { } else { BODY }` emits direct `cmp dword [eax+off],0; jne BODY; jmp END` with no temp (0x450DB5); plain `if (field) BODY` emits a direct `je END`.
+- **Union local byte-write/word-read**: `union { unsigned short w; unsigned char b; } u; u.b = 4; fn(u.w);` reproduces target `mov byte [ebp-2],4; mov ax,word [ebp-2]; push eax` (0x450DB5); a plain `unsigned short = 4` emits a word store instead, and `unsigned char` emits `movzx`.
 - Iterate: edit -> `cl /c /Od /GX /Zp1` -> `_manual_map.py` -> `match.py`; read the
   `first diff @+offset` to localize the quirk.
 
@@ -468,3 +471,15 @@ LoadMissionAndPrepareUI 0x484D10 (2679), GameLoop 0x46509F (1727), InitDirectDra
 LoadAviFile 0x454EB7 (1554), CanPlaceMapObject 0x41437B (1295), CreateUnitFormation 0x41C975 (1184),
 LoadSavedGame 0x45829C (1153), SomeThread 0x459656 (1148), LoadSpeechFile 0x451CFE (1087),
 ParseStuff 0x43EC6D (1065).
+
+- **Switch case 0 with body (no other cases)**: `switch (u8) { case 0: BODY; break; }` emits `mov u8` into a byte temp, then `cmp byte ptr [ebp-N],0; je BODY; jmp END; BODY: ...; END:` (`0x41DF33`). This is distinct from `case 0: break; default: BODY;`, which emits the extra `jmp END` stub after the `je` (`0x48636B`).
+- **Negated-OR early return**: `if (!a || !b || !c) return 0; return 1;` on int-returning helpers emits first/second `test eax,eax; je FALSE`, third `test eax,eax; jne TRUE`, then `FALSE: xor eax,eax; jmp END; TRUE: mov eax,1; END:` (`0x48FCC8`). The positive `if (a && b && c) return 1; return 0;` emits the opposite branch/return order, and `return a && b;` materializes an int temp.
+- **Inline call-result member access**: `obj->m(&local, m(u8)->field)` must nest the call directly in the argument; storing `m(u8)` into a local pointer first adds a frame slot, an extra load/store, and changes register selection (`0x4928D8`).
+
+- **Virtual method with `__stdcall` convention**: declaring `virtual int __stdcall m(int, int)` makes a call like `f4->m(f8, 0)` emit `push 0; push f8;` then load `f4` into `edx` and `ecx`, load `mov edx,[edx]`, `push ecx` (the receiver as hidden stack arg), and `call [edx+0x7c]` with no `add esp` (`0x496298`). A default thiscall method emits the extra receiver reload/move sequence instead.
+- **Negated loop condition + combined failure condition**: `while (!(chk((unsigned char)*p) & 0xff)) { if (*p++ == 0 || p > (char*)(f8 + fc)) return 0; } f0 = p; return p;` produces the target `jne FOUND` layout with a single shared `FAIL: xor eax,eax; jmp END` block after the `jbe` loop stub (`0x45DF9E`). Splitting the two failure checks into separate `if (...) return 0;` statements produces two separate fail blocks; `while (1)` adds a literal `mov edx,1; test edx,edx; je`.
+- **Float cast temporary slot order**: `return (int)((double)(call1 + call2) / d)` keeps `this` at `[ebp-4]` and spills the sum temporary at `[ebp-8]` (`0x411F40`). Declaring an explicit local `int s = call1 + call2;` reverses the slots (`this` at `-8`, `s` at `-4`).
+
+- **Unsigned-short decrement width**: `v--` / `v -= 1` on an `unsigned short` local stays 16-bit (`mov cx,[ebp-N]; sub cx,1; mov [ebp-N],cx`), while `v = v - 1` promotes to int (`mov ecx,[ebp-N]; and ecx,0xffff; sub ecx,1`) (`0x423739`). By contrast `v + 1` used as an int argument promotes with `and eax,0xffff; add eax,1` (`0x4236CF`).
+- **Free functions**: a plain C++ function named `f<EA>` mangles to `?f<EA>@@...` and is picked up by `_manual_map.py`; default cdecl gives `ret` with no immediate (caller cleans), matching targets like `0x45CC43`.
+- **Naked checksum**: `lodsb; mul ecx; add ebx,eax; loop` with `ecx` as both multiplier and counter, accumulating into a global, is reproduced with a `__declspec(naked)` member and a multi-line `__asm` block (`0x4466A3`); single-line `__asm { ...; ... }` with a label can break parsing.
