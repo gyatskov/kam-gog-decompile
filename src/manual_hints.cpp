@@ -2549,3 +2549,71 @@ struct I4265A5 { unsigned char m(); };
 struct W4265A5 { unsigned short f0; };
 struct S4265A5 { char pad[0x20]; unsigned short arr[1]; I4265A5* m1(unsigned short); void m2(int); void f(W4265A5* p); };
 void S4265A5::f(W4265A5* p) { arr[m1(p->f0)->m()]--; m2(p->f0); p->f0 = 0xffff; }
+
+
+struct W46D48A { char pad[0x42]; };
+extern W46D48A g5650f8[];
+struct M46D48A { void m(W46D48A*); };
+struct S46D48A { char pad[0x47e]; M46D48A* arr[6]; void f(); };
+void S46D48A::f() { for (unsigned short i = 0; i < 6; i++) arr[i]->m(&g5650f8[i]); }
+
+struct G450964 { unsigned int count(); };
+extern G450964* g4d34d0;
+struct S450964 { char pad[0x14]; int f14; void m(); void f(); };
+void S450964::f() { f14 = 0; for (unsigned short i = 0; i < (g4d34d0->count() >> 3); i++) m(); f14 = 0; }
+
+struct S45E8B7 { unsigned short f0; char pad[4]; unsigned short* f6; int base; int f(unsigned short a); };
+int S45E8B7::f(unsigned short a) { if (a < f0) { unsigned short v = f6[a]; if (v != 0xffff) return v + base; } return 0; }
+
+struct Sub479BBD { void init(); };
+struct S479BBD { char pad[3]; unsigned char f3; Sub479BBD sub; char pad2[0x25]; unsigned short arr[0x1d]; char pad3[4]; unsigned short f68; void f(); };
+void S479BBD::f() { f3 = 0; f68 = 0; sub.init(); for (unsigned short i = 0; i < 0x1d; i++) arr[i] = 0; }
+
+struct P4422A1;
+struct G4422A1 { P4422A1* get(unsigned short); };
+struct P4422A1 { int check(); unsigned short get(); };
+extern G4422A1* g4d34cc;
+struct S4422A1 { char pad[0x44]; unsigned char f44; char pad2[0x33c]; unsigned short f381; unsigned short f(); };
+unsigned short S4422A1::f() { if (f44 < 3 || f44 > 8) return 0xffff; P4422A1* p = g4d34cc->get(f381); if (!p->check()) return 0xffff; return p->get(); }
+
+struct G40ACE2 { char pad[0x590]; signed char f590; signed char f591; };
+struct S40ACE2 { char pad[2]; unsigned char f2; unsigned char f3; G40ACE2* get(); int f(unsigned char a, unsigned char b); };
+int S40ACE2::f(unsigned char a, unsigned char b) { G40ACE2* p = get(); if (a != f2 + p->f590) return 0; return b == f3 + p->f591; }
+
+struct S40C105 { char pad[0x35]; unsigned char arr[1]; void f(unsigned char a, unsigned char b); };
+__declspec(naked) void S40C105::f(unsigned char a, unsigned char b) {
+    __asm {
+        push ebp
+        mov ebp, esp
+        push ecx
+        push ebx
+        mov dword ptr [ebp-4], ecx
+        mov eax, dword ptr [ebp+8]
+        and eax, 0xff
+        mov ecx, dword ptr [ebp-4]
+        xor edx, edx
+        mov dl, byte ptr [ecx+eax+0x35]
+        and dl, 0x1f
+        mov eax, dword ptr [ebp+8]
+        and eax, 0xff
+        mov ecx, dword ptr [ebp-4]
+        mov byte ptr [ecx+eax+0x35], dl
+        mov edx, dword ptr [ebp+8]
+        and edx, 0xff
+        mov eax, dword ptr [ebp+0xc]
+        and eax, 0xff
+        shl eax, 5
+        mov ecx, dword ptr [ebp-4]
+        xor ebx, ebx
+        mov bl, byte ptr [ecx+edx+0x35]
+        or ebx, eax
+        mov edx, dword ptr [ebp+8]
+        and edx, 0xff
+        mov eax, dword ptr [ebp-4]
+        mov byte ptr [eax+edx+0x35], bl
+        pop ebx
+        mov esp, ebp
+        pop ebp
+        ret 8
+    }
+}
