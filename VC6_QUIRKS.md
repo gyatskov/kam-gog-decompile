@@ -330,6 +330,13 @@ The `[ebp-4]` dword is the EH **state** (try-level / object-constructed flag).
   (divisor) THEN `xor eax,eax; mov ax,[edx]` (dividend), while `f0 = f0 % a1` emits the dividend
   first and the divisor second. If the `cdq; idiv ecx` setup order is reversed, use `%=`.
   (0x41F604 matched with `f0 %= a1`.)
+- **unsigned short field passed to helper**: passing an `unsigned short` field to an `int` parameter adds
+  zero-extension (`xor edx,edx; mov dx,[ecx]; push edx`); declaring the parameter `unsigned short` emits
+  a bare `mov dx,[ecx]`. Declare the helper parameter `int` when the target has the `xor` (0x4265A5).
+- **`switch` on an unsigned char field**: `switch (p->f29) { case 1: ... }` emits a byte temp below `this`
+  and direct `cmp byte ptr [ebp-N],K`; a named `unsigned char` local plus `if (c == K)` instead packs the
+  local beside `p` and promotes to `mov edx,[ebp-N]; and edx,0xff; cmp edx,K`. Use `switch` to get the
+  byte-temp layout (0x410A4B).
 - **byte `and cl,K` vs dword `and ecx,K` (UNMATCHED, 1B near-miss)**: `unsigned char f0; f0 &= 0x3f;`
   emits `xor ecx,ecx; mov cl,[eax]; and ecx,0x3f; mov [edx],cl` in our C1XX, but target 0x418780
   has `and cl,0x3f` (`80 e1 3f`, 8-bit AND). `&=`, `= f0 & K`, `(unsigned char)` cast, volatile,
