@@ -2617,3 +2617,25 @@ __declspec(naked) void S40C105::f(unsigned char a, unsigned char b) {
         ret 8
     }
 }
+
+
+struct S48EACA { char pad[2]; int f2; char pad6[0x14]; int f1a; int f1e; int f22; char pad26[4]; unsigned char arr[6][9]; void f(); };
+void S48EACA::f() { f1a = 0; f22 = 0; f1e = 0; f2 = 0; for (int i = 0; i < 6; i++) arr[i][0] = 0; }
+
+struct S40C709 { char pad[0x2b]; unsigned char arr[5]; void f(unsigned char c); };
+void S40C709::f(unsigned char c) { for (unsigned short i = 0; i < 5; i++) { if (arr[i] == 0xff) { arr[i] = c; break; } } }
+
+struct S449DC0 { unsigned short arr[0x1e]; unsigned short f3c; int f3e; int f42; S449DC0* f(); };
+S449DC0* S449DC0::f() { for (unsigned short i = 0; i < 0x1e; i++) arr[i] = 0xffff; f3c = 0; f42 = 0; f3e = 0; return this; }
+
+struct S49706D { int arr[5]; void m(); void f(); };
+void S49706D::f() { for (unsigned short i = 0; i < 5; i++) if (arr[i]) ext48BBDF(arr[i]); m(); }
+
+struct S4838EC { char pad[0x20]; unsigned short f20; unsigned int m1(); int m2(unsigned short); void m3(unsigned short); void f(); };
+void S4838EC::f() { f20++; if (f20 > m1()) f20 = 0; if (!m2(f20)) m3(f20); }
+
+struct S43B9C0 { char pad[0x43]; int f43; unsigned short f47; int arr[0x13]; int f95; void f(); };
+void S43B9C0::f() { f43 = 0; f47 = 0xffff; for (unsigned short i = 0; i < 0x13; i++) arr[i] = 0; f95 = 0; }
+
+struct S4971B1 { int arr[5]; int arr2[5]; unsigned char f28; void f(); };
+void S4971B1::f() { for (unsigned short i = 0; i < 5; i++) { arr[i] = 0; arr2[i] = 0; } f28 = 0; }
