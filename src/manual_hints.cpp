@@ -2407,3 +2407,21 @@ int f413D33() { if (!g413D33->m1()) return 0; return g413D33Tab[g413D33->m2() * 
 
 struct S41F1E0 { unsigned int f0; unsigned int f4; unsigned int f8; char pad[0xc]; int (*f18)(int); int m(int); void f(); };
 void S41F1E0::f() { if (f4 >= f0) return; while (f18(m(f8)) && f8 < f0 - 1) f8++; }
+
+
+extern "C" unsigned int h489780a(void*);
+extern "C" unsigned int h489780b(void*);
+extern "C" void h489780c(void*, void*);
+struct S489780 { void f(void* arg); };
+void S489780::f(void* arg) { unsigned int n = h489780a(arg); if (h489780b((char*)this + 0x3d41a) + n < 0xc350) h489780c((char*)this + 0x3d41a, arg); }
+
+extern char g422478a[];
+extern char g422478b[];
+int f422478(S48B7EA* p) { int r = (p->f((void*)g422478a, 0x3d40) && p->f((void*)g422478b, 0x4f0ea)) ? 1 : 0; return r; }
+
+struct L43B2BC { char pad[0x10]; void init(int, int, int, int); };
+struct S43B2BC { void h(void*, unsigned short, int, int); void m(int); void f(unsigned short x); };
+void S43B2BC::f(unsigned short x) { L43B2BC t; t.init(0xa, 0xa, 0xb0, 0xb0); h(&t, x, 0, 0xffff); m(0x5000); }
+
+struct S48BDEC { int f0; int f4; int f8; int fC; int f(S48BDEC* p); };
+int S48BDEC::f(S48BDEC* p) { if (f8 <= p->f0) return 0; if (p->f8 <= f0) return 0; if (fC <= p->f4) return 0; if (p->fC <= f4) return 0; return 1; }
