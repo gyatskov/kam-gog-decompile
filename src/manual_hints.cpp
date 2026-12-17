@@ -3710,3 +3710,179 @@ __declspec(naked) void S48998A::f(int) {
         ret 4
     }
 }
+
+struct P41CE15 { unsigned short m4031ca(); unsigned short m4023d8(unsigned short); };
+struct G41CE15 { P41CE15* m401816(unsigned short); };
+extern G41CE15* g4d34b4;
+struct Q41CE15 { char pad[0x10]; unsigned char f10; };
+struct S41CE15 { void f(unsigned short); };
+void S41CE15::f(unsigned short arg) {
+    P41CE15* q = g4d34b4->m401816(arg);
+    for (unsigned short p = 0; p < q->m4031ca(); p++) {
+        if (q->m4023d8(p) != 0xffff) {
+            ((Q41CE15*)g4d34cc->get(q->m4023d8(p)))->f10 = 0xfa;
+        }
+    }
+}
+
+struct S420BEC { char pad[0x22]; unsigned short f22; unsigned short f24; unsigned short f26; char pad2[0xe]; unsigned char f36; void f(); };
+extern "C" int g420c76;
+extern "C" unsigned char g420c8a[];
+__declspec(naked) void S420BEC::f() {
+    __asm {
+        push ebp
+        mov ebp, esp
+        sub esp, 8
+        mov [ebp-4], ecx
+        mov eax, [ebp-4]
+        xor ecx, ecx
+        mov cl, [eax+0x36]
+        mov [ebp-8], ecx
+        cmp dword ptr [ebp-8], 0xb
+        ja end
+        mov edx, [ebp-8]
+        xor eax, eax
+        mov al, [edx+g420c8a]
+        jmp dword ptr [eax*4 + g420c76]
+    body0:
+        mov ecx, [ebp-4]
+        mov word ptr [ecx+0x22], 0
+        jmp end
+    body1:
+        mov edx, [ebp-4]
+        mov word ptr [edx+0x24], 0xffff
+        mov eax, [ebp-4]
+        mov byte ptr [eax+0x22], 0
+        mov ecx, [ebp-4]
+        mov byte ptr [ecx+0x23], 0
+        mov edx, [ebp-4]
+        mov byte ptr [edx+0x26], 0
+        jmp end
+    body2:
+        mov eax, [ebp-4]
+        mov word ptr [eax+0x22], 0xffff
+        mov ecx, [ebp-4]
+        mov word ptr [ecx+0x24], 0xffff
+        jmp end
+    body3:
+        mov edx, [ebp-4]
+        mov word ptr [edx+0x22], 0xffff
+        mov eax, [ebp-4]
+        mov word ptr [eax+0x24], 0xffff
+        mov ecx, [ebp-4]
+        mov word ptr [ecx+0x26], 0
+    end:
+        mov esp, ebp
+        pop ebp
+        ret
+    }
+}
+
+struct P47D72A { unsigned char f0; unsigned char f1; unsigned char f2; };
+struct G47D72A { void m401af0(unsigned short); };
+struct G47D72A2 { P47D72A* m4029be(unsigned short); void m402bcb(unsigned char, unsigned char, unsigned char); };
+extern G47D72A2* g4d34d4;
+struct S47D72A { char pad[0x22]; unsigned short f22; unsigned short f24; void f(); };
+void S47D72A::f() {
+    if (f22 != 0xffff) {
+        ((G47D72A*)g4d34c8)->m401af0(f22);
+        f22 = 0xffff;
+    } else if (f24 != 0xffff) {
+        P47D72A* p = g4d34d4->m4029be(f24);
+        g4d34d4->m402bcb(p->f0, p->f1, p->f2);
+        f24 = 0xffff;
+    }
+}
+
+struct S40ABEE { unsigned char f0; char pad[0x1c]; unsigned short f1d; void f(); };
+extern "C" int g40ac75;
+extern "C" unsigned char g40ac7d[];
+extern "C" int c402ef5();
+extern "C" void c401415(int);
+extern "C" void c4028a1();
+__declspec(naked) void S40ABEE::f() {
+    __asm {
+        push ebp
+        mov ebp, esp
+        sub esp, 8
+        mov [ebp-4], ecx
+        mov eax, [ebp-4]
+        xor ecx, ecx
+        mov cl, [eax]
+        mov [ebp-8], ecx
+        mov edx, [ebp-8]
+        sub edx, 6
+        mov [ebp-8], edx
+        cmp dword ptr [ebp-8], 0x16
+        ja defcase
+        mov eax, [ebp-8]
+        xor ecx, ecx
+        mov cl, [eax+g40ac7d]
+        jmp dword ptr [ecx*4 + g40ac75]
+    body:
+        mov ecx, [ebp-4]
+        call c402ef5
+        test eax, eax
+        jne defcase
+        jmp end
+    defcase:
+        mov edx, [ebp-4]
+        xor eax, eax
+        mov ax, [edx+0x1d]
+        test eax, eax
+        jle else2
+        mov ecx, [ebp-4]
+        mov dx, [ecx+0x1d]
+        sub dx, 1
+        mov eax, [ebp-4]
+        mov [eax+0x1d], dx
+        mov ecx, [ebp-4]
+        xor edx, edx
+        mov dx, [ecx+0x1d]
+        cmp edx, 2
+        jne skip
+        push 4
+        mov ecx, [ebp-4]
+        call c401415
+    skip:
+        jmp end
+    else2:
+        mov ecx, [ebp-4]
+        call c4028a1
+    end:
+        mov esp, ebp
+        pop ebp
+        ret
+    }
+}
+
+struct P41DDB0 { unsigned char f0; unsigned short f1; unsigned char f3; unsigned char f4; unsigned char f5; unsigned char f6; unsigned char f7; unsigned short f8; };
+struct S41DDB0 { int m4012d5(); P41DDB0* m401ee7(unsigned short); unsigned short f(unsigned char, unsigned char, unsigned char, unsigned char); };
+unsigned short S41DDB0::f(unsigned char a1, unsigned char a2, unsigned char a3, unsigned char a4) {
+    int r = m4012d5();
+    if (r == -1) return -1;
+    unsigned short v = (unsigned short)r;
+    P41DDB0* p = m401ee7(v);
+    p->f6 = 2;
+    p->f3 = a1;
+    p->f4 = a2;
+    p->f7 = a4;
+    p->f0 = 4;
+    p->f8 = 0x14;
+    p->f5 = a3;
+    p->f1 = 0xffff;
+    return v;
+}
+
+struct A496F29 { char pad[8]; char* f8; };
+struct G496F29 { int m4966b3(int); int m4963d7(int, void*); };
+int __stdcall f496F29(int a1, int, A496F29* a3, int, G496F29* g) {
+    if (g->m4966b3(a1)) return 0;
+    unsigned int p = ext499A80_438250(a3->f8) + 1;
+    if (p < 2) return 0;
+    char* q = (char*)ext48BBCD(p);
+    if (q == 0) return 0;
+    ext499B50_438250(q, a3->f8);
+    g->m4963d7(a1, q);
+    return 1;
+}
