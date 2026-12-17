@@ -2936,3 +2936,136 @@ extern "C" V45A7CC* g56499c_45A7CC;
 extern "C" int g5649aa_45A7CC;
 extern "C" unsigned char b5649A0_45A7CC;
 char f45A7CC() { if (g56499c_45A7CC) { V45A7CC* q = (V45A7CC*)g56499c_45A7CC; V45A7CC* p = q; p ? p->vf(1) : 0; } g56499c_45A7CC = 0; if (g5649aa_45A7CC != 0) ext48BBDF(g5649aa_45A7CC); g5649aa_45A7CC = 0; b5649A0_45A7CC = 0; return 1; }
+
+struct S412E21 { void f(); };
+__declspec(naked) void S412E21::f() {
+    __asm {
+        push ebp
+        mov ebp, esp
+        sub esp, 0x10
+        push ebx
+        push edi
+        mov dword ptr [ebp-0x10], ecx
+        mov eax, dword ptr [ebp-0x10]
+        mov ecx, dword ptr [eax]
+        add ecx, 0xb
+        mov dword ptr [ebp-0xc], ecx
+        mov edx, dword ptr [ebp-0x10]
+        mov eax, dword ptr [ebp-0x10]
+        mov ecx, dword ptr [edx+8]
+        imul ecx, dword ptr [eax+0xc]
+        mov dword ptr [ebp-4], ecx
+        mov dword ptr [ebp-8], 0x17
+        mov ebx, dword ptr [ebp-8]
+        xor eax, eax
+        mov edi, dword ptr [ebp-0xc]
+        mov ecx, dword ptr [ebp-4]
+    L412E21:
+        mov word ptr [edi], ax
+        add edi, ebx
+        loop L412E21
+        pop edi
+        pop ebx
+        mov esp, ebp
+        pop ebp
+        ret
+    }
+}
+
+struct S41312F { void f(); };
+__declspec(naked) void S41312F::f() {
+    __asm {
+        push ebp
+        mov ebp, esp
+        sub esp, 0x10
+        push ebx
+        push edi
+        mov dword ptr [ebp-0x10], ecx
+        mov eax, dword ptr [ebp-0x10]
+        mov ecx, dword ptr [eax]
+        add ecx, 0xe
+        mov dword ptr [ebp-0xc], ecx
+        mov edx, dword ptr [ebp-0x10]
+        mov eax, dword ptr [ebp-0x10]
+        mov ecx, dword ptr [edx+8]
+        imul ecx, dword ptr [eax+0xc]
+        mov dword ptr [ebp-4], ecx
+        mov dword ptr [ebp-8], 0x17
+        mov ebx, dword ptr [ebp-8]
+        xor eax, eax
+        mov edi, dword ptr [ebp-0xc]
+        mov ecx, dword ptr [ebp-4]
+    L41312F:
+        mov byte ptr [edi], al
+        add edi, ebx
+        loop L41312F
+        pop edi
+        pop ebx
+        mov esp, ebp
+        pop ebp
+        ret
+    }
+}
+
+struct S449FB4 { char pad[0x10]; int f10; char pad2[0x14]; int f28; int arr[8]; int f4c; int f50; int f54; void f(); };
+void S449FB4::f() {
+    f28 = 0;
+    for (unsigned short i = 0; i < 8; i++) arr[i] = 0;
+    f4c = 0;
+    f50 = 0;
+    f54 = 0;
+    f10 = 0;
+}
+
+struct S488604 { char pad[0x3f0]; int f3f0; int f3f4; void m402c43(int); void m402009(int); int f(); };
+int S488604::f() {
+    int r = 8;
+    m402c43(0);
+    switch (f3f0) {
+    case 7: r = 0; break;
+    case 8: r = f3f4; f3f0 = 5; break;
+    case 4: r = 2; break;
+    }
+    m402009(0);
+    return r;
+}
+
+struct Q458AE7 { void m401e88(unsigned short, unsigned char, unsigned char); };
+struct P458AE7 { int f0; int f4; char pad[4]; Q458AE7* f0c; };
+struct G5625DC { void m402905(unsigned char, unsigned char, unsigned char); };
+extern G5625DC g5625dc;
+struct S458AE7 { char pad[0x81]; unsigned char f81; P458AE7* m4024e1(unsigned char); void f(unsigned char, unsigned short, unsigned char, unsigned char, unsigned char); };
+void S458AE7::f(unsigned char a, unsigned short b, unsigned char c, unsigned char d, unsigned char e) {
+    P458AE7* p = m4024e1(a);
+    if (p->f0 != 0) {
+        if (p->f4 != 0) {
+            p->f0c->m401e88(b, c, d);
+        } else if (a == f81) {
+            g5625dc.m402905(e, c, d);
+        }
+    }
+}
+
+struct S473EBA { char pad[0x20]; int f20; void m490775(); void f(char*); };
+void S473EBA::f(char* arg) {
+    if (f20) ext48BBDF(f20);
+    if (arg == 0) {
+        f20 = 0;
+    } else {
+        f20 = ext48BBCD(ext499A80_438250(arg) + 1);
+        if (f20) ext499B50_438250((void*)f20, arg);
+    }
+    m490775();
+}
+
+struct S48CCDA { unsigned short f0; unsigned short f2; void m48c0ff(int, int, int, int); void f(int, int, int, int, unsigned short); };
+void S48CCDA::f(int a, int b, int c, int d, unsigned short e) {
+    if (e >= f2) {
+        m48c0ff(a, b, c, d);
+    } else {
+        unsigned short old = f2;
+        f2 = e;
+        m48c0ff(a, b, c, d);
+        f2 = old;
+    }
+}
