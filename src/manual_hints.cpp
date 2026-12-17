@@ -3508,3 +3508,205 @@ int S421C56::f(unsigned char a) {
     if (f3 != a && !((G421C56*)&g562628)->m402630(a, f3)) return 1;
     return 0;
 }
+
+struct P4351A4 { unsigned short m402dce(); virtual void v0(); virtual void m(int); };
+struct S4351A4 { char pad[0x382]; P4351A4* f382; char pad2[0xa]; P4351A4* arr[12]; void f(int); };
+void S4351A4::f(int arg) {
+    for (unsigned short p = 0; p < 12; p++) {
+        P4351A4* q = arr[p];
+        if (q->m402dce() != 0xffff) q->m(arg);
+    }
+    f382->m(arg);
+}
+
+struct Sub47D522 { void m48bc6e(int, int, int, int); void m48bda5(int, int); void m48bcce(int, int); };
+struct G47D522 { void m4022e3(void*); };
+struct E47D522 { int a; int b; };
+extern E47D522 g4c3480[];
+extern E47D522 g4c3484[];
+struct S47D522 { unsigned char f0; char pad[9]; Sub47D522 sub; char pad2[0x11]; unsigned char f1c; unsigned char f1d; void f(); };
+void S47D522::f() {
+    sub.m48bc6e(f1c, f1d, 1, 1);
+    sub.m48bda5(0xc, 0xc);
+    if (f0 > 0) {
+        sub.m48bcce(g4c3480[f0].a * 0x12, g4c3484[f0].a * 0x12);
+    }
+    ((G47D522*)g4d34d0)->m4022e3(&sub);
+}
+
+struct S48D2FA { char pad[4]; unsigned short f4; char* f6; void f(void*, void*); };
+__declspec(naked) void S48D2FA::f(void*, void*) {
+    __asm {
+        push ebp
+        mov ebp, esp
+        sub esp, 0x14
+        push ebx
+        push esi
+        push edi
+        mov [ebp-0x14], ecx
+        mov eax, [ebp+8]
+        mov ecx, [ebp+8]
+        mov edx, [eax+8]
+        sub edx, [ecx]
+        mov [ebp-0xc], edx
+        mov eax, [ebp+8]
+        mov ecx, [ebp+8]
+        mov edx, [eax+0xc]
+        sub edx, [ecx+4]
+        mov [ebp-4], edx
+        mov eax, [ebp-0x14]
+        mov ecx, [eax+6]
+        mov edx, [ebp+8]
+        add ecx, [edx]
+        mov eax, [ebp-0x14]
+        xor edx, edx
+        mov dx, [eax+4]
+        mov eax, [ebp+8]
+        mov eax, [eax+4]
+        imul eax, edx
+        add ecx, eax
+        mov [ebp-8], ecx
+        mov ecx, [ebp-0x14]
+        xor edx, edx
+        mov dx, [ecx+4]
+        sub edx, [ebp-0xc]
+        mov [ebp-0x10], edx
+        mov edi, [ebp-8]
+        mov ecx, [ebp-4]
+        mov edx, [ebp+0xc]
+        xor eax, eax
+    outer:
+        mov ebx, ecx
+        mov ecx, [ebp-0xc]
+    inner:
+        mov esi, edx
+        mov al, [edi]
+        add esi, eax
+        mov al, [esi]
+        mov [edi], al
+        inc edi
+        loop inner
+        mov ecx, ebx
+        add edi, [ebp-0x10]
+        loop outer
+        pop edi
+        pop esi
+        pop ebx
+        mov esp, ebp
+        pop ebp
+        ret 8
+    }
+}
+
+struct S41F158 { char pad[4]; unsigned int f4; unsigned int f8; unsigned int fc; char pad2[8]; int (*f18)(int); int (*f1c)(int); int m401b9a(int); void f(unsigned int); };
+void S41F158::f(unsigned int arg) {
+    f1c(m401b9a(arg));
+    f4--;
+    if (arg < f8) f8 = arg;
+    if (fc == arg) {
+        while (f18(m401b9a(fc)) == 0 && fc > 0) {
+            fc--;
+        }
+    }
+}
+
+struct A496FA9 { char pad[8]; St16 data; char pad2[0x18]; char* f30; };
+struct G496FA9 { int m496393(void*, void*); };
+int __stdcall f496FA9(A496FA9* a, int, int, G496FA9* g) {
+    if (a == 0) return 0;
+    char* p = (char*)ext48BBCD(0x10);
+    *(St16*)p = *(St16*)((char*)a + 8);
+    char* s = (char*)ext48BBCD(ext499A80_438250(a->f30) + 1);
+    ext499B50_438250(s, a->f30);
+    g->m496393(p, s);
+    return 1;
+}
+
+struct L438F9F { int f0; int f4; int f8; int fc; L438F9F* m48bc50(); unsigned int m402699(); };
+struct S438F9F { char pad[0x2c]; unsigned int f2c; unsigned int f30; L438F9F* m4034b8(); int f(); };
+int S438F9F::f() {
+    L438F9F x;
+    x.m48bc50();
+    x = *m4034b8();
+    x.f0 += 0x20;
+    x.f8 -= 0xa;
+    int r = x.m402699() * f2c / (f30 + 1);
+    r = r + (x.m402699() / (f30 + 1)) / 2 + 0x20;
+    return r;
+}
+
+struct E45AB85 { unsigned char f0; unsigned char f1; unsigned char f2; unsigned char f3; int f4; };
+extern E45AB85 g4c1510[];
+extern int g4c38a5;
+char f45AB85(unsigned char a, int flags) {
+    E45AB85* q = g4c1510;
+    int p = 1 << g4c38a5;
+    while (q->f4 != 0) {
+        if (q->f0 == a && (q->f4 & p)) {
+            if (flags & 0x40000000) return q->f2;
+            if (flags & 0x20000000) return q->f3;
+            return q->f1;
+        }
+        q++;
+    }
+    return 0x45;
+}
+
+struct S48998A { char pad[0x3f0]; int f3f0; void m402c43(int); void m4028fb(int); void m402009(int); void f(int); };
+extern "C" int g489a13;
+extern "C" void c402c43(int);
+extern "C" void c4028fb(int);
+extern "C" void c402009(int);
+__declspec(naked) void S48998A::f(int) {
+    __asm {
+        push ebp
+        mov ebp, esp
+        sub esp, 8
+        mov [ebp-4], ecx
+        push 0
+        mov ecx, [ebp-4]
+        call c402c43
+        mov eax, [ebp-4]
+        mov dword ptr [eax+0x3f0], 8
+        mov ecx, [ebp+8]
+        mov [ebp-8], ecx
+        mov edx, [ebp-8]
+        sub edx, 2
+        mov [ebp-8], edx
+        cmp dword ptr [ebp-8], 5
+        ja defcase
+        mov eax, [ebp-8]
+        jmp dword ptr [eax*4 + g489a13]
+    case0:
+        push 3
+        mov ecx, [ebp-4]
+        call c4028fb
+        jmp after
+    case1:
+        push 4
+        mov ecx, [ebp-4]
+        call c4028fb
+        jmp after
+    case2:
+        push 5
+        mov ecx, [ebp-4]
+        call c4028fb
+        jmp after
+    case5:
+        push 6
+        mov ecx, [ebp-4]
+        call c4028fb
+        jmp after
+    defcase:
+        push 1
+        mov ecx, [ebp-4]
+        call c4028fb
+    after:
+        push 0
+        mov ecx, [ebp-4]
+        call c402009
+        mov esp, ebp
+        pop ebp
+        ret 4
+    }
+}
