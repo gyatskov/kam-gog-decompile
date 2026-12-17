@@ -3406,3 +3406,105 @@ unsigned short S441EF3::f() {
     if (!p->check()) return 0xffff;
     return p->get();
 }
+
+struct S48D3F9 { char pad[4]; unsigned short f4; char* f6; void f(unsigned short, unsigned short, unsigned short, char); };
+void S48D3F9::f(unsigned short start, unsigned short end, unsigned short off, char val) {
+    char* q = f6 + off + start * f4;
+    for (unsigned short p = start; p < end; p++) {
+        *q = val;
+        q += f4;
+    }
+}
+
+struct R48D96F { int f0; int f4; int f8; int fc; };
+struct S48D96F { unsigned char f(int, int, R48D96F*); };
+unsigned char S48D96F::f(int x, int y, R48D96F* r) {
+    unsigned char f = 0;
+    if (x < r->f0) f = f | 1;
+    else if (x > r->f8) f = f | 2;
+    if (y < r->f4) f = f | 4;
+    else if (y > r->fc) f = f | 8;
+    return f;
+}
+
+struct I497D06 {
+    virtual void __stdcall v0(); virtual void __stdcall v1(); virtual void __stdcall v2(); virtual void __stdcall v3();
+    virtual void __stdcall v4(); virtual void __stdcall v5(); virtual void __stdcall v6(); virtual void __stdcall v7();
+    virtual void __stdcall v8(); virtual void __stdcall v9(); virtual void __stdcall v10(); virtual void __stdcall v11();
+    virtual void __stdcall v12(); virtual void __stdcall v13(); virtual void __stdcall v14();
+    virtual void __stdcall m(int);
+};
+struct S497D06 { char pad[0x16]; I497D06* f16; void f(unsigned char); };
+void S497D06::f(unsigned char a) {
+    int d = 0x64 - a;
+    if (a == 0) a = 1;
+    if (a == 0x64) f16->m(0);
+    else f16->m(-(d * d / 2.5));
+}
+
+extern "C" void __cdecl m499050(void*, void*, int);
+struct R46D405 { void m49687c(void*, int, int); };
+struct S46D405 { char pad[0x441]; R46D405* f441; void f(int, void*, int, int); };
+void S46D405::f(int arg1, void* src, int n, int unused) {
+    int p = n + 0x38;
+    char* q = (char*)ext48BBCD(p);
+    if (q != 0) {
+        char* a = q;
+        *(int*)a = arg1;
+        *(int*)(a + 9) = n;
+        if (src != 0) m499050(q + 0x38, src, n);
+        f441->m49687c(q, p, 1);
+        ext48BBDF((int)q);
+    }
+}
+
+struct S420248 { char pad[0x3b]; unsigned short arr[1]; unsigned short m4017da(unsigned char); void f(unsigned char); };
+void S420248::f(unsigned char a) {
+    unsigned short v = m4017da(a);
+    v++;
+    arr[a] &= 0xffff8000;
+    arr[a] |= v;
+}
+
+struct P4532E9 { int m4033a0(int); };
+extern "C" void __cdecl free499390(void*);
+struct S4532E9 { P4532E9** arr; unsigned int f4; void m40152d(); void f(); };
+void S4532E9::f() {
+    P4532E9* a;
+    P4532E9* q;
+    for (unsigned int p = 0; p < f4; p++) {
+        if (arr[p] != 0) {
+            a = arr[p];
+            q = a;
+            q ? q->m4033a0(1) : 0;
+        }
+    }
+    P4532E9** r = arr;
+    free499390(r);
+    m40152d();
+}
+
+struct S40C76B { char pad[0x2b]; unsigned char arr1[1]; unsigned char arr2[4]; void f(unsigned char); };
+void S40C76B::f(unsigned char a) {
+    if (arr1[a] != 0xff) {
+        arr1[a] = 0xff;
+        for (unsigned short i = a; i < 4; i++) arr1[i] = arr2[i];
+        arr1[4] = 0xff;
+    }
+}
+
+struct G421C56 { int m402630(unsigned char, unsigned char); };
+struct S421C56 { char pad[3]; unsigned char f3; char pad2[0x32]; unsigned char f36; int m403210(); int m40213a(); int f(unsigned char); };
+int S421C56::f(unsigned char a) {
+    if (!m403210()) return 0;
+    if (m40213a()) return 0;
+    switch (f36) {
+    case 3:
+    case 9:
+    case 10:
+    case 11:
+        return 0;
+    }
+    if (f3 != a && !((G421C56*)&g562628)->m402630(a, f3)) return 1;
+    return 0;
+}
