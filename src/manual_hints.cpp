@@ -3210,3 +3210,97 @@ void S440CFE::f() {
     }
     ext499c40((int)((char*)this + 0x7b9), (void*)ext40145b(0xcb), 0x77);
 }
+
+struct S4310B8 { unsigned char bits[0x78]; unsigned char arr[0x7a]; unsigned short f2; char f(); };
+char S4310B8::f() {
+    if (arr[f2] == 0) f2++;
+    arr[f2]--;
+    return bits[f2];
+}
+
+struct S439588 { char pad[0x20]; int f20; void m490775(); void f(char*); };
+void S439588::f(char* arg) {
+    if (f20) ext48BBDF(f20);
+    f20 = 0;
+    if (arg != 0) {
+        f20 = ext48BBCD(ext499A80_438250(arg) + 1);
+        if (f20) ext499B50_438250((void*)f20, arg);
+    }
+    m490775();
+}
+
+struct S490A81 { int f0; int f4; int f8; unsigned char arr[0x100]; unsigned char f10c; unsigned char f10d; unsigned short f10e; void f(); };
+void S490A81::f() {
+    f0 = 0;
+    f8 = 0;
+    f10c = 0;
+    f10d = 0;
+    for (unsigned short i = 0; i < 0x100; i++) arr[i] = 0;
+    f10e = 0;
+}
+
+struct E48F461 { unsigned char f0; int f1; int f5; };
+struct S48F461 { unsigned short f0; char pad[0x28]; E48F461 arr[6]; char f(int, int, int); };
+char S48F461::f(int a, int b, int c) {
+    if (f0 & 1) {
+        for (int i = 0; i < 6; i++) {
+            if (arr[i].f0 && arr[i].f1 == a && arr[i].f5 == b) return 1;
+        }
+        return 0;
+    } else {
+        return 1;
+    }
+}
+
+struct S48FB3A { unsigned char arr[0x100][3]; char pad[0x40]; unsigned short f340; void f(); };
+void S48FB3A::f() {
+    for (unsigned short i = 0; i < 0x100; i++) {
+        arr[i][0] = 0;
+        arr[i][1] = 0;
+        arr[i][2] = 0;
+    }
+    f340 = 0;
+}
+
+struct P41E9AF { unsigned char f0; char pad[5]; unsigned char f6; char pad2[1]; unsigned short f8; };
+struct S41E9AF { P41E9AF* m401ee7(unsigned short); void m4021a3(unsigned short*); void f(unsigned short); };
+void S41E9AF::f(unsigned short arg) {
+    P41E9AF* p = m401ee7(arg);
+    if (p->f6 >= 2) {
+        if (p->f0 == 0) p->f0 = 4;
+        else p->f0 = 1;
+    } else if (p->f6 == 0) {
+        if (p->f0 == 0) {
+            m4021a3(&arg);
+            return;
+        }
+        p->f0 = 1;
+    }
+    p->f8 = 0;
+}
+
+struct P42652A { void m4025ef(unsigned short, unsigned short); int m402446(); };
+struct S42652A { char pad[0x20]; unsigned short arr[1]; int m4012d5(); P42652A* m401816(unsigned short); unsigned short f(unsigned short); };
+unsigned short S42652A::f(unsigned short arg) {
+    int p = m4012d5();
+    if (p == -1) return -1;
+    unsigned short a = (unsigned short)p;
+    P42652A* q = m401816(a);
+    q->m4025ef(a, arg);
+    arr[q->m402446() & 0xff]++;
+    return a;
+}
+
+struct P431211 { unsigned char arr[0x78]; char pad[0x78]; unsigned short f_f0; unsigned short f_f2; };
+struct S431211 { int m4012d5(); P431211* m402ec8(unsigned short); unsigned short f(); };
+unsigned short S431211::f() {
+    int r = m4012d5();
+    if (r == -1) return -1;
+    unsigned short p = (unsigned short)r;
+    unsigned int q;
+    P431211* a = m402ec8(p);
+    for (q = 0; q < 0x78; q++) a->arr[q] = 0xff;
+    a->f_f0 = 1;
+    a->f_f2 = 0;
+    return p;
+}
