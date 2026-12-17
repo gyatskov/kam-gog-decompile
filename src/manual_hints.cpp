@@ -3886,3 +3886,107 @@ int __stdcall f496F29(int a1, int, A496F29* a3, int, G496F29* g) {
     g->m4963d7(a1, q);
     return 1;
 }
+
+struct F412923 { void m401447(S48B7C1*); };
+struct S412923 { char* f0; F412923* f4; int f8; int fc; int f(S48B7C1*); };
+int S412923::f(S48B7C1* a) {
+    if (!a->f(&f8, 4) || !a->f(&fc, 4)) return 0;
+    if (!a->f(f0, f8 * fc * 0x17)) return 0;
+    f4->m401447(a);
+    return 1;
+}
+
+struct F4129BA { void m4021a8(S48B7EA*); };
+struct S4129BA { char* f0; F4129BA* f4; int f8; int fc; void m4012c1(int, int, int); int f(S48B7EA*); };
+int S4129BA::f(S48B7EA* a) {
+    int x, y;
+    if (!a->f(&x, 4) || !a->f(&y, 4)) return 0;
+    m4012c1(x, y, 0);
+    if (!a->f(f0, f8 * fc * 0x17)) return 0;
+    f4->m4021a8(a);
+    return 1;
+}
+
+struct S47E519 { char pad[0x2d]; int f2d; int f31; int f35; int f39; void f(unsigned char, unsigned char); };
+void S47E519::f(unsigned char a, unsigned char b) {
+    if (a < f2d) f2d = a;
+    if (a > f35) f35 = a;
+    if (b < f31) f31 = b;
+    if (b > f39) f39 = b;
+}
+
+struct N492A4C { N492A4C* f0; N492A4C* f4; int f8; int fc; };
+struct S492A4C { N492A4C* f0; char f(int, int); };
+char S492A4C::f(int a1, int a2) {
+    N492A4C* p;
+    N492A4C* n = (N492A4C*)ext48BBCD(0x10);
+    if (n == 0) return 0;
+    n->fc = a2;
+    n->f0 = 0;
+    n->f4 = 0;
+    n->f8 = a1;
+    if (f0 == 0) {
+        f0 = n;
+    } else {
+        p = f0;
+        while (p->f0 != 0) p = p->f0;
+        p->f0 = n;
+        n->f4 = p;
+    }
+    return 1;
+}
+
+struct S48CD51 { unsigned short f0; unsigned short f2; char f4[8]; char* fc; int f(S48B7C1*); };
+int S48CD51::f(S48B7C1* a) {
+    if (fc == 0) return 0;
+    if (!a->f(this, 2) || !a->f((char*)this + 2, 2) || !a->f((char*)this + 4, 8)) return 0;
+    if (!a->f(fc, f2 * f0)) return 0;
+    return 1;
+}
+
+struct Sub49284D { unsigned char m616(); int m619(); unsigned char m617(); };
+struct T491C25;
+struct S49284D { char pad[0xc]; Sub49284D subc; char pad2[0xb]; Sub49284D sub18; char pad3[0xf]; int f28; void m491c25(T491C25*); void f(); };
+void S49284D::f() {
+    if (sub18.m616()) {
+        do {
+            m491c25((T491C25*)sub18.m619());
+        } while (sub18.m617());
+    }
+    if (subc.m616()) {
+        do {
+            ((S49284D*)subc.m619())->f();
+        } while (subc.m617());
+    }
+    f28 = 1;
+}
+
+struct Q41DEA7 { char pad[3]; unsigned char f3; };
+struct P41DEA7 { unsigned char f0; unsigned short f1; unsigned short f3; unsigned char f5; unsigned char f6; unsigned char f7; unsigned short f8; };
+struct S41DEA7 { int m4012d5(); P41DEA7* m401ee7(unsigned short); unsigned short f(unsigned short); };
+unsigned short S41DEA7::f(unsigned short arg) {
+    int r = m4012d5();
+    if (r == -1) return -1;
+    unsigned short v = (unsigned short)r;
+    P41DEA7* p = m401ee7(v);
+    p->f6 = 3;
+    p->f3 = arg;
+    p->f7 = 0xa;
+    p->f0 = 4;
+    p->f8 = 0xf000;
+    p->f5 = ((Q41DEA7*)g4d34cc->get(arg))->f3;
+    p->f1 = 0xffff;
+    return v;
+}
+
+struct S43112F { unsigned char bits[0x78]; unsigned char arr[0x7a]; unsigned short f2; char f(unsigned char); };
+char S43112F::f(unsigned char n) {
+    unsigned short i = f2;
+    unsigned char z = arr[i];
+    while (n > 0) {
+        if (z == 0) { i++; z = arr[i]; }
+        else z--;
+        n--;
+    }
+    return bits[i];
+}
