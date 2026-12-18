@@ -404,6 +404,30 @@
 "sym": "?f@S41F7A0@@QAEXE@Z"
 },
 {
+"orig": "0x41f9ca",
+"sym": "?f@S41F9CA@@QAEXEE@Z"
+},
+{
+"orig": "0x41fa75",
+"sym": "?f@S41FA75@@QAEXEE@Z"
+},
+{
+"orig": "0x41fb06",
+"sym": "?f@S41FB06@@QAEXEE@Z"
+},
+{
+"orig": "0x41fb9d",
+"sym": "?f@S41FB9D@@QAEXEE@Z"
+},
+{
+"orig": "0x41fc2c",
+"sym": "?f@S41FC2C@@QAEXEE@Z"
+},
+{
+"orig": "0x41fcbd",
+"sym": "?f@S41FCBD@@QAEXEE@Z"
+},
+{
 "orig": "0x41fd54",
 "sym": "?f@S41FD54@@QAEHPAUB48B7C1@@@Z"
 },
@@ -530,6 +554,10 @@
 {
 "orig": "0x422a5a",
 "sym": "?f@S422A5A@@QAEHPAH0@Z"
+},
+{
+"orig": "0x422a9e",
+"sym": "?f@S422A9E@@QAEHPAH0@Z"
 },
 {
 "orig": "0x4236cf",
@@ -1210,6 +1238,10 @@
 {
 "orig": "0x46bcbd",
 "sym": "?f@S46BCBD@@QAEXH@Z"
+},
+{
+"orig": "0x46c2cf",
+"sym": "?f@S46C2CF@@QAEXXZ"
 },
 {
 "orig": "0x46d38c",
@@ -1970,6 +2002,10 @@
 {
 "orig": "0x48fd26",
 "sym": "?f@S48FD26@@QAEXUA48FD26@@@Z"
+},
+{
+"orig": "0x490614",
+"sym": "?f@S490614@@QAEXPAURect490614@@GEG@Z"
 },
 {
 "orig": "0x490775",

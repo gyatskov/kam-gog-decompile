@@ -3990,3 +3990,111 @@ char S43112F::f(unsigned char n) {
     }
     return bits[i];
 }
+
+struct R41F {
+    unsigned short a0[0x1d];
+    unsigned short a3a[0x1d];
+    unsigned short f74;
+    unsigned short f76;
+    unsigned short a78[0x29];
+    unsigned short fca;
+    unsigned char padcc[0x12f - 0xcc];
+};
+struct S41F9CA { char pad[1]; R41F* f1; void m401e56(unsigned char, unsigned char); void m402a3b(unsigned char); void f(unsigned char, unsigned char); };
+void S41F9CA::f(unsigned char a, unsigned char b) {
+    f1[a].a0[b]++;
+    f1[a].f74++;
+    m401e56(a, b);
+    m402a3b(a);
+}
+struct S41FA75 { char pad[1]; R41F* f1; void f(unsigned char, unsigned char); };
+void S41FA75::f(unsigned char a, unsigned char b) {
+    f1[a].f76++;
+    f1[a].a3a[b]++;
+}
+struct S41FB06 { char pad[1]; R41F* f1; void f(unsigned char, unsigned char); };
+void S41FB06::f(unsigned char a, unsigned char b) {
+    f1[a].a78[b]++;
+    f1[a].fca++;
+}
+struct S41FB9D { char pad[1]; R41F* f1; void f(unsigned char, unsigned char); };
+void S41FB9D::f(unsigned char a, unsigned char b) {
+    f1[a].a0[b]--;
+    f1[a].f74--;
+}
+struct S41FC2C { char pad[1]; R41F* f1; void f(unsigned char, unsigned char); };
+void S41FC2C::f(unsigned char a, unsigned char b) {
+    f1[a].f76--;
+    f1[a].a3a[b]--;
+}
+struct S41FCBD { char pad[1]; R41F* f1; void f(unsigned char, unsigned char); };
+void S41FCBD::f(unsigned char a, unsigned char b) {
+    f1[a].a78[b]--;
+    f1[a].fca--;
+}
+
+struct R422A9E { int f0; int f4; char pad[8]; };
+extern R422A9E g4c0098[];
+struct S422A9E { char pad0[4]; unsigned char f4; char pad1; unsigned short f6; char pad2[0xac - 8]; unsigned char fac; unsigned char fad; int f(int*, int*); };
+int S422A9E::f(int* a, int* b) {
+    unsigned char c;
+    {
+        R422A9E* p = &g4c0098[f4];
+        *a = fac;
+        *b = fad;
+        c = f6 / 2;
+        *a -= p->f0 * c;
+        *b -= p->f4 * c;
+    }
+    return 1;
+}
+
+struct T46C2CF1 { int m402c70(int); };
+struct T46C2CF2 { void m401f46(int); };
+struct T46C2CF3 { void m490798(int); };
+struct T46C2CF4 { void m401d16(int); };
+struct S46C2CF {
+    char pad0[0x3b8];
+    T46C2CF1* f3b8;
+    char pad1[0x58c - 0x3bc];
+    T46C2CF2* f58c;
+    T46C2CF4* f590;
+    char pad2[0x598 - 0x594];
+    T46C2CF3* f598;
+    T46C2CF3* f59c;
+    int f5a0;
+    int m40297d(int);
+    void f();
+};
+void S46C2CF::f() {
+    f58c->m401f46(f3b8->m402c70(f5a0 + 0x1e));
+    f59c->m490798(f5a0 > 0);
+    f598->m490798(f5a0 < 6);
+    f590->m401d16(m40297d(f5a0 + 0xb4));
+}
+
+extern "C" int __cdecl fnAbs490614(int);
+struct Rect490614 { int f0; int f4; int f8; int fc; void m48bc6e(int, int, int, int); };
+struct S490614 {
+    char pad0[4];
+    unsigned char f4;
+    Rect490614 rect;
+    unsigned short f15;
+    unsigned short f17;
+    unsigned char f19;
+    unsigned short f1a;
+    int f1c;
+    void f(Rect490614*, unsigned short, unsigned char, unsigned short);
+};
+void S490614::f(Rect490614* r, unsigned short a, unsigned char b, unsigned short c) {
+    int w = fnAbs490614(r->f8 - r->f0);
+    int top = r->f4;
+    int left = r->f0;
+    rect.m48bc6e(left, top, w, fnAbs490614(r->fc - r->f4));
+    f17 = a;
+    f4 = b;
+    f1a = c;
+    f15 = 0x20;
+    f19 = 0;
+    f1c = 0;
+}
