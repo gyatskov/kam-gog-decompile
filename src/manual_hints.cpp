@@ -4530,3 +4530,90 @@ void S413173::f() {
         loop L413173_loop
     }
 }
+
+struct S4517C9 {
+    char pad0[0x24];
+    int f24;
+    int f28;
+    int f2c;
+    int f30;
+    int f34[0xc];
+    char pad1[0x94 - 0x64];
+    unsigned short f94;
+    int f96;
+    int f9a;
+    int f9e;
+    void f();
+};
+void S4517C9::f() {
+    f24 = 0;
+    f28 = 0;
+    f2c = 0;
+    f94 = 0;
+    f9a = 0;
+    f96 = 0;
+    f9e = 1;
+    f30 = 0;
+    unsigned short i;
+    for (i = 0; i < 0xc; i++)
+        f34[i] = 0;
+}
+
+struct S48E193 {
+    unsigned short f0;
+    unsigned short f2;
+    unsigned short f4;
+    int f6;
+    void f(unsigned short, unsigned short, unsigned short, unsigned char*);
+};
+void S48E193::f(unsigned short s1, unsigned short s2, unsigned short s3, unsigned char* map) {
+    unsigned short p = s2 - s1;
+    unsigned char* a = (unsigned char*)(f6 + s1 + s3 * f4);
+    unsigned short b;
+    for (b = 0; b < p; b++, a++)
+        *a = map[*a];
+}
+
+struct E48FE4E {
+    unsigned short f0;
+    unsigned short f2;
+    unsigned short f4;
+    unsigned short f6;
+};
+struct S48FE4E {
+    char pad0[0x300];
+    E48FE4E arr[8];
+    unsigned short f340;
+    unsigned short f(unsigned short, unsigned short, unsigned short);
+};
+unsigned short S48FE4E::f(unsigned short a, unsigned short b, unsigned short c) {
+    if (f340 >= 8)
+        return 0xffff;
+    if (a + b > 0xff)
+        return 0xffff;
+    E48FE4E* p = &arr[f340];
+    f340++;
+    p->f0 = a;
+    p->f2 = b;
+    p->f4 = c;
+    p->f6 = c;
+    return f340 - 1;
+}
+
+struct S48CEA9 {
+    unsigned short f0;
+    unsigned short f2;
+    char pad0[8];
+    char* f0c;
+    void f(char*, unsigned short);
+};
+void S48CEA9::f(char* s, unsigned short n) {
+    unsigned short c = n - f0;
+    char* p = f0c;
+    unsigned short b, a;
+    for (b = 0; b < f2; b++, s += c) {
+        for (a = 0; a < f0; a++, s++, p++) {
+            *p = *s;
+        }
+    }
+}
