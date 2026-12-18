@@ -4437,3 +4437,96 @@ void S446605::f() {
     else
         f365->m401b6d(g4c37a2 / 0xccc);
 }
+
+struct P48D5E5 {
+    unsigned short f0;
+    unsigned short f2;
+    unsigned short f4;
+    unsigned short f6;
+    unsigned short f8;
+    unsigned short fa;
+    unsigned short fc;
+    unsigned short fe;
+};
+struct S48D5E5 {
+    void m48d381(unsigned short, unsigned short, unsigned short, unsigned short);
+    void m48d3f9(unsigned short, unsigned short, unsigned short, unsigned short);
+    void f(P48D5E5* p, unsigned short a);
+};
+void S48D5E5::f(P48D5E5* p, unsigned short a) {
+    m48d381(p->f0, p->f8, p->f4, a);
+    m48d381(p->f0, p->f8 - 1, p->fc - 1, a);
+    m48d3f9(p->f4, p->fc, p->f0, a);
+    m48d3f9(p->f4, p->fc, p->f8 - 1, a);
+}
+
+struct P4066C7 { char pad[0xd]; char* f0d; };
+struct S4066C7 {
+    unsigned short f0;
+    void f(P4066C7* p);
+};
+void S4066C7::f(P4066C7* p) {
+    unsigned short n = *(unsigned short*)p->f0d;
+    if (n + f0 >= 0x1f4)
+        n = 0x1f4 - f0;
+    if (n) {
+        strncpy493EA8((char*)this + f0 * 0x12 + 2, p->f0d + 2, n * 0x12);
+    }
+    f0 += n;
+}
+
+struct S406851 {
+    unsigned short f0;
+    char recs[0x2328];
+    unsigned short f232a;
+    char src[1];
+    void f();
+};
+void S406851::f() {
+    int v = f232a;
+    if (v + f0 >= 0x1f4)
+        v = 0x1f4 - f0;
+    if (v > 0) {
+        strncpy493EA8((char*)this + f0 * 0x12 + 2, (char*)this + 0x232c, v * 0x12);
+        f0 += (unsigned short)v;
+    }
+    f232a = 0;
+}
+
+extern int g4e2458;
+extern int g4e2454;
+extern int g4e252c;
+extern int g4e2450;
+struct S413173 {
+    int f0;
+    int f4;
+    int f8;
+    int fc;
+    void f();
+};
+void S413173::f() {
+    g4e2458 = 0x17;
+    g4e2454 = f8 * g4e2458;
+    g4e252c = f0 + (f8 + 1) * 0x17 + 0xe;
+    g4e2450 = f8 * (fc - 1) - 2;
+    __asm {
+        mov esi, dword ptr [g4e252c]
+        mov edx, dword ptr [g4e2458]
+        mov ebx, dword ptr [g4e2454]
+        mov ecx, dword ptr [g4e2450]
+    L413173_loop:
+        mov al, byte ptr [esi]
+        cmp al, 0
+        je L413173_skip
+        sub esi, edx
+        or byte ptr [esi], al
+        sub esi, ebx
+        or byte ptr [esi], al
+        add esi, edx
+        or byte ptr [esi], al
+        add esi, ebx
+    L413173_skip:
+        add esi, edx
+        loop L413173_loop
+    }
+}
