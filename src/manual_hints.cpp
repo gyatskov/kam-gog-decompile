@@ -2557,7 +2557,7 @@ struct M46D48A { void m(W46D48A*); };
 struct S46D48A { char pad[0x47e]; M46D48A* arr[6]; void f(); };
 void S46D48A::f() { for (unsigned short i = 0; i < 6; i++) arr[i]->m(&g5650f8[i]); }
 
-struct G450964 { unsigned int count(); void* m402cb1(unsigned char, unsigned char); int m401d61(unsigned char, unsigned char); };
+struct G450964 { unsigned int count(); void* m402cb1(unsigned char, unsigned char); int m401d61(unsigned char, unsigned char); unsigned int m402d7e(); unsigned int m40332d(); };
 extern G450964* g4d34d0;
 struct S450964 { char pad[0x14]; int f14; void m(); void f(); };
 void S450964::f() { f14 = 0; for (unsigned short i = 0; i < (g4d34d0->count() >> 3); i++) m(); f14 = 0; }
@@ -4999,4 +4999,77 @@ int S4219D9::f(unsigned short a) {
         if (p->m401505()) m40146a()->m401618();
     }
     return 1;
+}
+
+struct S48E22C {
+    unsigned short f0;
+    unsigned short f2;
+    unsigned short f4;
+    int f6;
+    void f(unsigned short, unsigned short, unsigned short, unsigned char*);
+};
+void S48E22C::f(unsigned short s1, unsigned short s2, unsigned short s3, unsigned char* map) {
+    unsigned short p = s2 - s1;
+    unsigned char* a = (unsigned char*)(f6 + s3 + s1 * f4);
+    unsigned short b;
+    for (b = 0; b < p; b++, a += f4)
+        *a = map[*a];
+}
+
+struct R44E9B7 { char pad0[4]; unsigned short f4; int f6; };
+struct S44E9B7 {
+    char pad14[0x14];
+    int f14;
+    int f18;
+    char pad1c[0x2c];
+    int f48;
+    char pad4c[4];
+    int f50;
+    char pad54[4];
+    unsigned int f58;
+    void f(R44E9B7*);
+};
+void S44E9B7::f(R44E9B7* r) {
+    char* a = (char*)(f50 * 0xc8 + f48);
+    char* b = (char*)(f14 + f18 * r->f4 + r->f6);
+    unsigned short p;
+    for (p = 0; p < f58; p++) {
+        ext499050(b, a, f50);
+        b += r->f4;
+        a += f50;
+    }
+}
+
+struct S4747D1 {
+    char pad24[0x24];
+    unsigned short f24;
+    int* f26;
+    unsigned short f2a;
+    void m402e73();
+    void m490614(int, int, unsigned char, unsigned short);
+    void m401cf8(int);
+    void f(int, unsigned char, unsigned short, int*, unsigned short);
+};
+void S4747D1::f(int p1, unsigned char p2, unsigned short p3, int* arr, unsigned short count) {
+    m402e73();
+    m490614(p1, 0, p2, 0xffff);
+    m401cf8(0x40);
+    f26 = (int*)ext48BBCD(count * 4);
+    for (int i = 0; i < count; i++) f26[i] = arr[i];
+    f2a = count;
+    f24 = p3;
+}
+
+struct S416257 {
+    unsigned short f0;
+    unsigned short f2;
+    int f4;
+    int f8;
+    void f();
+};
+void S416257::f() {
+    if (f4 < 0) f4 = 0;
+    if (f8 < 0) f8 = 0;
+    if (f0 + f4 > g4d34d0->m402d7e() - 1) f4 = g4d34d0->m402d7e() - 1 - f0;
+    if (f2 + f8 > g4d34d0->m40332d() - 1) f8 = g4d34d0->m40332d() - 1 - f2;
 }
