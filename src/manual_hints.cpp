@@ -2557,7 +2557,7 @@ struct M46D48A { void m(W46D48A*); };
 struct S46D48A { char pad[0x47e]; M46D48A* arr[6]; void f(); };
 void S46D48A::f() { for (unsigned short i = 0; i < 6; i++) arr[i]->m(&g5650f8[i]); }
 
-struct G450964 { unsigned int count(); void* m402cb1(unsigned char, unsigned char); };
+struct G450964 { unsigned int count(); void* m402cb1(unsigned char, unsigned char); int m401d61(unsigned char, unsigned char); };
 extern G450964* g4d34d0;
 struct S450964 { char pad[0x14]; int f14; void m(); void f(); };
 void S450964::f() { f14 = 0; for (unsigned short i = 0; i < (g4d34d0->count() >> 3); i++) m(); f14 = 0; }
@@ -4075,7 +4075,7 @@ void S46C2CF::f() {
 }
 
 extern "C" int __cdecl fnAbs490614(int);
-struct Rect490614 { int f0; int f4; int f8; int fc; void m48bc6e(int, int, int, int); };
+struct Rect490614 { int f0; int f4; int f8; int fc; void m48bc50(); void m48bc6e(int, int, int, int); void m48bcce(int, int); };
 struct S490614 {
     char pad0[4];
     unsigned char f4;
@@ -4314,4 +4314,126 @@ void S42BD56::f(unsigned short a, unsigned short b) {
             m4030f8(a, p1);
         }
     }
+}
+
+struct T4906B1B { char pad0[0x2c]; int f2c; int f30; };
+struct S4906B1 {
+    char pad0[5];
+    Rect490614 mrect;
+    char pad1[0x1c - 0x15];
+    T4906B1B* f1c;
+    Rect490614 f();
+};
+Rect490614 S4906B1::f() {
+    Rect490614 a;
+    int b;
+    int c;
+    int d;
+    Rect490614* e;
+    int f;
+    int g;
+    a.m48bc50();
+    e = &mrect;
+    b = fnAbs490614(e->f8 - e->f0);
+    c = e->f4;
+    d = e->f0;
+    a.m48bc6e(d, c, b, fnAbs490614(e->fc - e->f4));
+    f = f1c->f30;
+    g = f1c->f2c;
+    a.m48bcce(g, f);
+    return a;
+}
+
+struct R49086A { unsigned short f0; unsigned short f2; unsigned short f4; int f6; };
+struct T49086A { char pad0[4]; unsigned short f4; int f6; };
+struct S49086A {
+    Rect490614 m4906b1();
+    R49086A f(T49086A*);
+};
+R49086A S49086A::f(T49086A* p) {
+    R49086A a;
+    Rect490614 b;
+    b.m48bc50();
+    b = m4906b1();
+    a.f6 = p->f6 + b.f0 + b.f4 * p->f4;
+    a.f4 = p->f4;
+    a.f0 = (unsigned short)fnAbs490614(b.f8 - b.f0);
+    a.f2 = (unsigned short)fnAbs490614(b.fc - b.f4);
+    return a;
+}
+
+struct S4202CE {
+    char pad0[0x3b];
+    unsigned short arr[1];
+    unsigned short m4017da(unsigned char);
+    void f(unsigned char);
+};
+void S4202CE::f(unsigned char a) {
+    unsigned short v = m4017da(a);
+    if (v) {
+        v--;
+        arr[a] &= 0xffff8000;
+        arr[a] |= v;
+    }
+}
+
+struct G548FBC { int m4028b5(); int m4031ed(); void m40200e(int, int); };
+extern G548FBC* g548fbc;
+struct S45A73F { unsigned char f0; unsigned char f1; int f(); };
+int S45A73F::f() {
+    if (f0 || f1) {
+        if (g4d34d0->m401d61(f0, f1)) {
+            g548fbc->m40200e(f0 - g548fbc->m4031ed() / 2, f1 - g548fbc->m4028b5() / 2);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+extern "C" void __cdecl free493EA8(void*);
+extern "C" unsigned int __cdecl strlen493EA8(const char*);
+extern "C" void* __cdecl malloc493EA8(unsigned int);
+extern "C" char* __cdecl strncpy493EA8(char*, const char*, unsigned int);
+struct S493EA8 {
+    char pad0[0x20];
+    char* f20;
+    void m490775();
+    void f(const char*);
+};
+void S493EA8::f(const char* s) {
+    if (f20 != 0) {
+        free493EA8(f20);
+        f20 = 0;
+    }
+    if (s != 0 && *s != 0) {
+        f20 = (char*)malloc493EA8(strlen493EA8(s) + 1);
+        if (f20 != 0)
+            strncpy493EA8(f20, s, strlen493EA8(s) + 1);
+    }
+    m490775();
+}
+
+extern "C" char* __cdecl fn40145b(int);
+extern unsigned char g4c3798;
+extern unsigned char g4c3799;
+extern unsigned int g4c379e;
+extern unsigned int g4c37a2;
+struct T446605A { void m493ea8(const char*); };
+struct T446605B { void m40333c(const char*); };
+struct T446605C { void m401b6d(unsigned int); };
+struct S446605 {
+    char pad0[0x351];
+    T446605A* f351;
+    char pad1[0x365 - 0x355];
+    T446605C* f365;
+    T446605B* f369;
+    void f();
+};
+void S446605::f() {
+    f351->m493ea8(fn40145b(g4c3798 + 0xba));
+    f369->m40333c(fn40145b(g4c3799 + 0xc7));
+    if (g4c3799 == 1)
+        f365->m401b6d(g4c379e / 0xccc);
+    else
+        f365->m401b6d(g4c37a2 / 0xccc);
 }
