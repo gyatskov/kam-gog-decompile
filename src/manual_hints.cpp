@@ -5254,3 +5254,118 @@ char S45E46E::f(char* out) {
     f0 = f4;
     return 0;
 }
+
+struct P475597 {
+    char pad12c[0x12c];
+    int f12c;
+    int f130;
+    int f134;
+    int f138;
+};
+struct B475597 {
+    unsigned char m492a4c(int, void*);
+};
+struct S475597 {
+    char pad4b[0x4b];
+    unsigned short f4b;
+    int f(int, int, void*, int, int, int);
+};
+int S475597::f(int p1, int p2, void* p3, int p4, int p5, int p6) {
+    if (p3 == 0) return 0;
+    P475597* p = (P475597*)ext48BBCD(0x13c);
+    ext499c40((int)p, p3, 0x12c);
+    p->f12c = p2;
+    p->f130 = p4;
+    p->f134 = p5;
+    p->f138 = p6;
+    if (!((B475597*)((char*)this + 0x4d))->m492a4c((unsigned short)p1, p)) {
+        ext48BBDF((int)p);
+        return 0;
+    }
+    f4b++;
+    return 1;
+}
+
+struct S4245B7 {
+    char pad6[6];
+    unsigned short f6;
+    unsigned short f8;
+    char padA[0xa4];
+    unsigned short fAE;
+    unsigned short fB0;
+    void m4032d3();
+    int f(int);
+};
+int S4245B7::f(int) {
+    if (fB0 > 0) {
+        fB0--;
+        return 0;
+    }
+    if (f6 > 0) {
+        if (f8 / f6 > fAE) {
+            fAE++;
+            m4032d3();
+            return 0;
+        }
+    }
+    return 1;
+}
+
+struct S41F4FE {
+    char pad4[4];
+    unsigned short f4;
+    unsigned short f6;
+    unsigned short f8;
+    unsigned short fA;
+    unsigned short f();
+};
+unsigned short S41F4FE::f() {
+    unsigned short a = f4;
+    int b, c;
+    f8 = a;
+    a = a ^ f6;
+    b = a & 0x8000;
+    c = fA & 0x8000;
+    fA <<= 1;
+    if (b) fA |= 1;
+    b = a & 1;
+    a >>= 1;
+    if (c) a |= 0x8000;
+    fA >>= 1;
+    if (b) fA |= 0x8000;
+    f4 = a;
+    a = f8;
+    f6 = a;
+    return a;
+}
+
+struct B48F621 {
+    void m48f9dd();
+    void m48f9fb();
+};
+struct S48F621 {
+    char pad34c[0x34c];
+    int f34c;
+    int f350;
+    int f354;
+    char pad358[0x10];
+    unsigned short f368;
+    int f36a;
+    int f36e;
+    void f();
+};
+void S48F621::f() {
+    unsigned short i;
+    f34c = 0;
+    f350 = 0;
+    f354 = 0;
+    f36a = 0;
+    f36e = 0;
+    f368 = 0xffff;
+    for (i = 0; i < 0x14; i++) {
+        ((B48F621*)((char*)this + 4 + i * 0x1c))->m48f9dd();
+    }
+    for (i = 0; i < 0xa; i++) {
+        ((B48F621*)((char*)this + 0x234 + i * 0x1c))->m48f9fb();
+    }
+}
