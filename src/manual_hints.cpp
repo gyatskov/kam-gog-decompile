@@ -4493,6 +4493,42 @@ void S406851::f() {
     f232a = 0;
 }
 
+struct P40CCA6 {
+    char pad8[8];
+    unsigned char f8;
+    unsigned char f9;
+    int m4018f2(unsigned char);
+};
+struct G40CCA6 {
+    P40CCA6* m401023(unsigned short);
+};
+struct G40CCA6_C0 {
+    unsigned short m402518(unsigned char, unsigned char, unsigned char, unsigned char, int, unsigned char, int);
+};
+extern G40CCA6* g4d34cc_40CCA6;
+extern G40CCA6_C0* g4d34c0_40CCA6;
+struct S40CCA6 {
+    unsigned char f0;
+    unsigned char f1;
+    unsigned char f2;
+    unsigned char f3;
+    char pad4[0x25];
+    unsigned short f29;
+    int f();
+};
+int S40CCA6::f() {
+    if (f29 != 0xffff) {
+        P40CCA6* p = g4d34cc_40CCA6->m401023(f29);
+        if (p->m4018f2(f1)) {
+            if (g4d34c0_40CCA6->m402518(f2, f3, p->f8, p->f9, 0xd, f1, 0) != 0xffff) {
+                ((G42E4C7*)&g562628)->m402a4f(0x45, f2, f3);
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
 extern int g4e2458;
 extern int g4e2454;
 extern int g4e252c;
@@ -5463,4 +5499,82 @@ void S4970D0::f(int p1, const char* p2) {
     f0[f28][i] = 0;
     f14[f28] = p1;
     f28++;
+}
+
+struct G450B14_OBJ {
+    void m40207c(int, int);
+};
+extern G450B14_OBJ* g56628c_450B14;
+struct S450B14 {
+    int f0;
+    int f4;
+    char pad8[0x12];
+    int f1a;
+    int f1e;
+    int f22;
+    int f26;
+    unsigned short f2a;
+    unsigned short f2c;
+    int f2e;
+    int f32;
+    void f();
+};
+void S450B14::f() {
+    f1a = f0 + f2e * 0xb0 / g4d34d0->m402d7e();
+    f1e = f4 + f32 * 0xb0 / g4d34d0->m40332d();
+    f22 = f1a + f2a * 0xb0 / g4d34d0->m402d7e() + 1;
+    f26 = f1e + f2c * 0xb0 / g4d34d0->m40332d() + 1;
+    if (g56628c_450B14 != 0) {
+        g56628c_450B14->m40207c(f2e + f2a / 2, f32 + f2c / 2);
+    }
+}
+
+struct P4067B3 {
+    char pad9[9];
+    unsigned int f9;
+    void* fd;
+};
+struct S4067B3 {
+    unsigned short f0;
+    void f(P4067B3*);
+};
+void S4067B3::f(P4067B3* p) {
+    p->f9 = f0 * 0x12 + 2;
+    if (p->f9 > 0) {
+        p->fd = (void*)ext48BBCD(p->f9);
+        if (p->fd) {
+            *(unsigned short*)p->fd = f0;
+            if (f0 != 0) ext499050((char*)p->fd + 2, (char*)this + 2, p->f9 - 2);
+        } else {
+            p->f9 = 0;
+        }
+    } else {
+        p->fd = 0;
+    }
+}
+
+struct P40660E {
+    char pad9[9];
+    unsigned int f9;
+    void* fd;
+};
+struct S40660E {
+    char pad232a[0x232a];
+    unsigned short f232a;
+    void f(P40660E*);
+};
+void S40660E::f(P40660E* p) {
+    p->f9 = f232a * 0x12 + 2;
+    if (p->f9 > 0) {
+        p->fd = (void*)ext48BBCD(p->f9);
+        if (p->fd) {
+            *(unsigned short*)p->fd = f232a;
+            if (f232a != 0) ext499050((char*)p->fd + 2, (char*)this + 0x232c, p->f9 - 2);
+        } else {
+            p->f9 = 0;
+        }
+    } else {
+        p->fd = 0;
+    }
+    f232a = 0;
 }
