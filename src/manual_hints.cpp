@@ -6025,3 +6025,144 @@ __declspec(naked) void S44F098::f() {
         ret 0xc
     }
 }
+
+extern "C" void h49a2ab_49A070();
+struct S49A070 { void f(); };
+__declspec(naked) void S49A070::f() {
+    __asm {
+        push 0x19
+        call h49a2ab_49A070
+    }
+}
+
+struct R438847 { unsigned char m48fd47(); };
+extern "C" R438847* __stdcall f401695_438847(int, int, int);
+struct S438847 {
+    char pad0[0x20];
+    int f20;
+    int f24;
+    unsigned char f28;
+    char pad29[4];
+    unsigned char f2d;
+    char pad2e[1];
+    unsigned char f2f;
+    char pad30[1];
+    unsigned char f31;
+    char pad32[1];
+    unsigned char f33;
+    char pad34[1];
+    unsigned char f35;
+    char pad36[1];
+    unsigned char f37;
+    void m4027ca();
+    void m490614(int, int, unsigned char, unsigned short);
+    void f(int, int, int, unsigned char, unsigned char);
+};
+void S438847::f(int a1, int a2, int a3, unsigned char a4, unsigned char a5) {
+    m4027ca();
+    m490614(a1, 0, a5, 0xffff);
+    f20 = a2;
+    f24 = a3;
+    f28 = a4;
+    f2d = f401695_438847(0x32, 0x96, 0x32)->m48fd47();
+    f33 = f401695_438847(0xa, 0x5f, 0xa)->m48fd47();
+    f2f = f401695_438847(0x96, 0x64, 0x32)->m48fd47();
+    f35 = f401695_438847(0x78, 0x46, 0xa)->m48fd47();
+    f31 = f401695_438847(0x96, 0x32, 0x32)->m48fd47();
+    f37 = f401695_438847(0x78, 0xa, 0xa)->m48fd47();
+}
+
+struct V48844C {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void m98(void*, void*);
+};
+extern V48844C* g5662bc_48844C;
+struct S48844C {
+    char pad3f0[0x3f0];
+    int f3f0;
+    void m402c43(int);
+    void m402009(int);
+    char f(void*, void*);
+};
+char S48844C::f(void* a, void* b) {
+    unsigned char flag = 0;
+    ext499c40((int)((char*)this + 0xbdc), a, 0x100);
+    ext499c40((int)((char*)this + 0xcdc), b, 0x100);
+    m402c43(0);
+    if (f3f0 == 5) {
+        flag = 1;
+        f3f0 = 6;
+    }
+    m402009(0);
+    if (flag) {
+        g5662bc_48844C->m98((char*)this + 0xbdc, (char*)this + 0xcdc);
+    }
+    return flag;
+}
+
+extern "C" void (*ext568ab0_44DC8D)(void*, void*, int);
+extern "C" char g4c07b8_44DC8D[];
+extern "C" void ext401a6e_44DC8D(void*, int);
+struct T44DC8D {
+    void m402b03();
+    unsigned short m48fe4e(unsigned short, unsigned short, unsigned short);
+    void m48fbb4(int, int, int, int);
+};
+struct S44DC8D {
+    char pad90[0x90];
+    T44DC8D* f90;
+    unsigned char f94;
+    void m4033b9();
+    void f(unsigned char);
+};
+void S44DC8D::f(unsigned char a) {
+    char buf[0xc8];
+    f94 = a;
+    ext568ab0_44DC8D(buf, g4c07b8_44DC8D, f94);
+    ext401a6e_44DC8D(buf, (int)f90);
+    f90->m402b03();
+    f90->m48fe4e(0xf0, 8, 0);
+    f90->m48fe4e(0xf8, 3, 2);
+    f90->m48fe4e(0xe0, 5, 0);
+    f90->m48fe4e(0xed, 3, 2);
+    f90->m48fbb4(0, 0xff, 0xff, 0);
+    f90->m48fbb4(0xff, 0xff, 0xff, 0);
+    m4033b9();
+}
