@@ -5369,3 +5369,98 @@ void S48F621::f() {
         ((B48F621*)((char*)this + 0x234 + i * 0x1c))->m48f9fb();
     }
 }
+
+struct P40B3EA {
+    char pad66a[0x66a];
+    unsigned char f66a[4];
+};
+struct B40B3EA {
+    void m402d9c();
+};
+struct S40B3EA {
+    char pad16[0x16];
+    unsigned char f16[4];
+    P40B3EA* m402c1b();
+    int m401d2f();
+    B40B3EA* m402c34(unsigned char);
+    void f(unsigned char);
+};
+void S40B3EA::f(unsigned char p1) {
+    P40B3EA* p = m402c1b();
+    if (m401d2f()) {
+        m402c34(p1)->m402d9c();
+    } else {
+        for (unsigned short i = 0; i < 4; i++) {
+            if (p->f66a[i] == p1) {
+                f16[i]++;
+                break;
+            }
+        }
+    }
+}
+
+struct S451723 {
+    char pad22[0x22];
+    unsigned short f22;
+    int* f24;
+    int f28;
+    int f2c;
+    void m401b9f();
+    void m401258();
+    void f();
+};
+void S451723::f() {
+    for (unsigned short i = 0; i < f22; i++) {
+        if (f24[i]) ext48BBDF(f24[i]);
+    }
+    ext48BBDF((int)f24);
+    ext48BBDF(f28);
+    ext48BBDF(f2c);
+    m401b9f();
+    m401258();
+}
+
+extern "C" int ext40145b_458A55(unsigned short);
+struct G458A55_A {
+    unsigned short m401e97(int, unsigned char, unsigned char, unsigned char);
+};
+struct G458A55_B {
+    void m4031f7();
+};
+struct G458A55_C {
+    void m402a59(int);
+};
+extern G458A55_A* g564990_458A55;
+extern G458A55_B* g56497c_458A55;
+extern G458A55_C* g56628c_458A55;
+struct S458A55 {
+    unsigned char m401b2c();
+    int f(unsigned char, unsigned short, unsigned char, unsigned char, unsigned char);
+};
+int S458A55::f(unsigned char p1, unsigned short p2, unsigned char p3, unsigned char p4, unsigned char p5) {
+    if (p2 == 0) return 0;
+    if (p1 != m401b2c()) return 1;
+    if (g564990_458A55->m401e97(ext40145b_458A55(p2), p3, p4, p5) == 0xffff) return 0;
+    g56497c_458A55->m4031f7();
+    g56628c_458A55->m402a59(0x20);
+    return 1;
+}
+
+extern "C" unsigned int ext499A80_4970D0(const char*);
+struct S4970D0 {
+    char* f0[5];
+    int f14[5];
+    unsigned char f28;
+    void f(int, const char*);
+};
+void S4970D0::f(int p1, const char* p2) {
+    unsigned short i;
+    if (f28 >= 5) return;
+    f0[f28] = (char*)ext48BBCD(ext499A80_4970D0(p2) + 1);
+    for (i = 0; i < ext499A80_4970D0(p2); i++) {
+        f0[f28][i] = p2[i] & 0x7f;
+    }
+    f0[f28][i] = 0;
+    f14[f28] = p1;
+    f28++;
+}
