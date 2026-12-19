@@ -4529,6 +4529,99 @@ int S40CCA6::f() {
     return 0;
 }
 
+struct P48A06F {
+    char pad[0x64];
+    int f64;
+    int f68;
+    int f6c;
+    int f70;
+    int f74;
+    unsigned char f78;
+};
+struct S48A06F {
+    void m402c43(int);
+    void m402009(int);
+    void f(void*, int, int, int, int, int);
+};
+void S48A06F::f(void* p1, int a2, int a3, int a4, int a5, int a6) {
+    m402c43(2);
+    P48A06F* z = (P48A06F*)((char*)this + 0x15e61);
+    for (int i = 0; i < 0x32; i++, z++) {
+        if (z->f78 && z->f74 == a6) {
+            z->f70 = a5;
+            z->f68 = a3;
+            z->f6c = a4;
+            z->f74 = a6;
+            z->f64 = a2;
+            ext499c40((int)z, p1, 0x64);
+            break;
+        }
+    }
+    m402009(2);
+}
+
+extern "C" int ext4A6740_489EA8(int, void*);
+extern "C" void (*ext568ab0_489EA8)(void*, void*, int);
+struct S489EA8 {
+    void m402c43(int);
+    void m402009(int);
+    void m4018f7(void*);
+    void f(int);
+};
+void S489EA8::f(int p1) {
+    m402c43(2);
+    P48A06F* z = (P48A06F*)((char*)this + 0x15e61);
+    for (int i = 0; i < 0x32; i++, z++) {
+        if (z->f78) {
+            if (ext4A6740_489EA8(p1, z) == 0) {
+                z->f78 = 0;
+                m402c43(1);
+                ext568ab0_489EA8((char*)this + 0x4976a, (char*)this + 0x56546, p1);
+                m4018f7((char*)this + 0x4976a);
+                m402009(1);
+                break;
+            }
+        }
+    }
+    m402009(2);
+}
+
+struct S450CF0 {
+    int f0;
+    int f4;
+    int f(int, int, unsigned char*, unsigned char*);
+};
+int S450CF0::f(int x, int y, unsigned char* ox, unsigned char* oy) {
+    if (x >= f0 && y >= f4 && x < f0 + 0xb0 && y < f4 + 0xb0) {
+        int dx = x - f0;
+        int dy = y - f4;
+        dx *= g4d34d0->m402d7e();
+        dx /= 0xb0;
+        dy *= g4d34d0->m40332d();
+        dy /= 0xb0;
+        *ox = (unsigned char)dx;
+        *oy = (unsigned char)dy;
+        return 1;
+    }
+    return 0;
+}
+
+struct P41F238 {
+    int m48b7c1(void*, int);
+};
+struct S41F238 {
+    int f0;
+    char pad4[0xc];
+    int f10;
+    void* f14;
+    int f(P41F238*);
+};
+int S41F238::f(P41F238* a) {
+    if (!a->m48b7c1(this, 4) || !a->m48b7c1((char*)this + 4, 4) || !a->m48b7c1((char*)this + 8, 4) || !a->m48b7c1((char*)this + 0xc, 4) || !a->m48b7c1((char*)this + 0x10, 4))
+        return 0;
+    return a->m48b7c1(f14, f10 * f0);
+}
+
 extern int g4e2458;
 extern int g4e2454;
 extern int g4e252c;
