@@ -6373,3 +6373,72 @@ void S43D618::f() {
         break;
     }
 }
+
+struct File44E {
+    void* handle;
+    int mode;
+    File44E(const char*);
+    ~File44E();
+    void m48b786();
+    int m48b7c1(void*, unsigned);
+    int m48b7ea(void*, unsigned);
+    int m4017df();
+};
+struct S44E13F { void* f0; void f(); };
+void S44E13F::f() {
+    File44E file("data\\gfx\\gouraud.dat");
+    file.m48b786();
+    file.m48b7c1(f0, 0x2100);
+}
+
+struct S44E1A9 { void* f0; void f(); };
+void S44E1A9::f() {
+    File44E file("data\\gfx\\gouraud.dat");
+    file.m48b7ea(f0, 0x2100);
+}
+
+struct G440D80 { int m401d48(); };
+struct S440D80 {
+    char pad[0x381];
+    void m401b45();
+    void f();
+};
+void S440D80::f() {
+    const char* path;
+    if (((G440D80*)&g562628)->m401d48())
+        path = "data\\save\\savesm.dat";
+    else
+        path = "data\\save\\saves.dat";
+    File44E file(path);
+    if (file.m4017df())
+        file.m48b7ea((char*)this + 0x381, 0x4b0);
+    else
+        m401b45();
+}
+
+struct E43B617 {
+    char pad0[5];
+    int f5;
+    char pad1[2];
+    int m40310c();
+    void m40144c();
+};
+struct S43B617 {
+    unsigned short m402248();
+    E43B617* m402419(int);
+    void m401b9f();
+    void m40244b();
+    void f();
+};
+void S43B617::f() {
+    unsigned short n = m402248();
+    E43B617* p = m402419(0);
+    for (unsigned short i = 0; i <= n; i++, p++) {
+        if (!p->m40310c()) continue;
+        ext48BBDF(p->f5);
+        p->m40144c();
+        continue;
+    }
+    m401b9f();
+    m40244b();
+}

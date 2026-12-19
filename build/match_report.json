@@ -3942,6 +3942,12 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x43b617",
+  "sym": "?f@S43B617@@QAEXXZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x43b6a6",
   "sym": "?f@S333@@QAEXXZ",
   "match": 100.0,
@@ -4274,6 +4280,12 @@
  {
   "orig": "0x440cfe",
   "sym": "?f@S440CFE@@QAEXXZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x440d80",
+  "sym": "?f@S440D80@@QAEXXZ",
   "match": 100.0,
   "status": "MATCH"
  },
@@ -4700,6 +4712,18 @@
  {
   "orig": "0x44e0b9",
   "sym": "?f@S44E0B9@@QAEXXZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x44e13f",
+  "sym": "?f@S44E13F@@QAEXXZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x44e1a9",
+  "sym": "?f@S44E1A9@@QAEXXZ",
   "match": 100.0,
   "status": "MATCH"
  },
