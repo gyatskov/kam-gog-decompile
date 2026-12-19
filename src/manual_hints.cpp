@@ -4493,6 +4493,101 @@ void S406851::f() {
     f232a = 0;
 }
 
+struct LocalDisplay486953 {
+    char data[0x348];
+    LocalDisplay486953();
+    ~LocalDisplay486953();
+    void fill(unsigned char, int, int, int);
+};
+struct Window486953 {
+    void draw(int, int, int);
+    void setMap(char*);
+    void setCallback(void (*)());
+};
+static Window486953* gWindow486953;
+static unsigned char gDisplay486953;
+static int gDisplayTable486953[2][8];
+extern "C" void (__stdcall* fnWait486953)(unsigned);
+void displayCallback486953();
+struct S486953 {
+    static void f();
+};
+void S486953::f() {
+    LocalDisplay486953 map;
+    {
+        unsigned short i;
+        for (i = 0; i < 0x100; i++)
+            map.fill((unsigned char)i, 0, 0, 0);
+    }
+    fnWait486953(0x64);
+    gWindow486953->draw(gDisplayTable486953[gDisplay486953][0],
+                        gDisplayTable486953[gDisplay486953][1], 8);
+    gWindow486953->setMap((char*)&map);
+    gWindow486953->setCallback(displayCallback486953);
+    fnWait486953(0x64);
+}
+
+struct Rect486CAF {
+    char data[0x10];
+    Rect486CAF(int, int, int, int);
+};
+extern "C" void (__stdcall* fnWait486CAF)(int);
+struct S486CAF {
+    static int f();
+};
+int S486CAF::f() {
+    {
+        Rect486CAF rect(0, 0, 0x320, 0x258);
+    }
+    LocalDisplay486953 map;
+    {
+        unsigned short i;
+        for (i = 0; i < 0x100; i++)
+            map.fill((unsigned char)i, 0, 0, 0);
+    }
+    fnWait486953(0x64);
+    gWindow486953->draw(0x320, 0x258, 8);
+    gWindow486953->setMap((char*)&map);
+    gWindow486953->setCallback(displayCallback486953);
+    fnWait486CAF(0);
+    return 1;
+}
+
+static char gFormat4529FD[1];
+static char gRecordsA4529FD[16][0x1e];
+static char gRecordsB4529FD[13][0x1e];
+static unsigned char gResults4529FD[16][13];
+extern "C" int (__stdcall* fnFormat4529FD)(char*, const char*, ...);
+extern "C" int __cdecl fnFind4529FD(char*, char*);
+extern "C" void __cdecl fnClose4529FD(int);
+struct S4529FD {
+    static void f();
+};
+void S4529FD::f() {
+    char out[0x118];
+    int i;
+    for (i = 0; i < 0x10; i++) {
+        char buf[1000];
+        int file;
+        {
+            int j;
+            for (j = 0; j < 0xd; j++) {
+                int k;
+                for (k = 0; k < 9; k++) {
+                    fnFormat4529FD(buf, gFormat4529FD, gRecordsA4529FD[i],
+                                   gRecordsB4529FD[j], k);
+                    file = fnFind4529FD(buf, out);
+                    if (file == -1) {
+                        gResults4529FD[i][j] = (unsigned char)k;
+                        break;
+                    }
+                    fnClose4529FD(file);
+                }
+            }
+        }
+    }
+}
+
 struct P40CCA6 {
     char pad8[8];
     unsigned char f8;

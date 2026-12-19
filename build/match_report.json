@@ -4908,6 +4908,12 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x4529fd",
+  "sym": "?f@S4529FD@@SAXXZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x4530e0",
   "sym": "?f@S388@@QAE_NXZ",
   "match": 100.0,
@@ -7242,8 +7248,20 @@
   "status": "MATCH"
  },
  {
+  "orig": "0x486953",
+  "sym": "?f@S486953@@SAXXZ",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
   "orig": "0x486a50",
   "sym": "?f486A50@@YAHH@Z",
+  "match": 100.0,
+  "status": "MATCH"
+ },
+ {
+  "orig": "0x486caf",
+  "sym": "?f@S486CAF@@SAHXZ",
   "match": 100.0,
   "status": "MATCH"
  },

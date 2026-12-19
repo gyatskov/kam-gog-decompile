@@ -424,7 +424,9 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
 | CleanupSamples | 0x451868 | 164 | **matched** | dead `int dummy;` + trailing `continue;` (§4/§5) |
 | RNG01 | 0x46E138 | 295 | **matched** | `while(1)` const-test + unsigned-char compare (§5/§6) |
 | CreateDirectPlayInterface | 0x495BC0 | 137 | **matched** | COM-style virtual `__stdcall` (§3); helpers 0x495D74/0x495DD8 matched too |
-| CloseSpeechFileHandles | 0x4529FD | 290 | 88% | frame placement (§4) |
+| CloseSpeechFileHandles | 0x4529FD | 290 | **matched** | 1000-byte path buffer + 0x118-byte output buffer, nested counter scopes (§4) |
+| ClearGameDisplay | 0x486953 | 253 | **matched** | SEH local object frame; loop counter in nested scope (§2/§4) |
+| PrepareGameDisplay | 0x486CAF | 269 | **matched** | nested temporary before SEH local object; loop counter in nested scope (§2/§4) |
 | RecalculateTerrainCellShading | 0x4123C8 | 276 | 5% | esi register allocation |
 | RecalculateTerrainShading | 0x4124DC | 271 | **matched** | name-driven counter slots (outer `j`, inner `i`) + `unsigned` → `jae` (§4) |
 | LoadStructuredData | 0x49377E | 342 | 37.7% | buf[256] bottom / i top + frame off by 4 (sub esp 0x118); new-in-loop reproduces; retry renamed buf (§4) |
