@@ -5073,3 +5073,106 @@ void S416257::f() {
     if (f0 + f4 > g4d34d0->m402d7e() - 1) f4 = g4d34d0->m402d7e() - 1 - f0;
     if (f2 + f8 > g4d34d0->m40332d() - 1) f8 = g4d34d0->m40332d() - 1 - f2;
 }
+
+struct S450A22 {
+    char pad2a[0x2a];
+    unsigned short f2a;
+    unsigned short f2c;
+    int f2e;
+    int f32;
+    void f();
+};
+void S450A22::f() {
+    if (f2e < 0) f2e = 0;
+    if (f32 < 0) f32 = 0;
+    if (f2a + f2e > g4d34d0->m402d7e() - 1) f2e = g4d34d0->m402d7e() - 1 - f2a;
+    if (f2c + f32 > g4d34d0->m40332d() - 1) f32 = g4d34d0->m40332d() - 1 - f2c;
+}
+
+struct S474D32 {
+    char pad24[0x24];
+    char* f24;
+    unsigned short f28;
+    int f2a;
+    void m401226();
+    void m490614(int, int, unsigned char, unsigned short);
+    void m401cf8(int);
+    void f(int, unsigned char, unsigned short, int);
+};
+void S474D32::f(int p1, unsigned char p2, unsigned short p3, int p4) {
+    m401226();
+    m490614(p1, 0, p2, 0xffff);
+    m401cf8(0x40);
+    f28 = p3;
+    f24 = (char*)ext48BBCD(f28 * 0x13c);
+    char* p = f24;
+    for (int i = 0; i < f28; i++, p += 0x13c) *p = 0;
+    f2a = p4;
+}
+
+extern "C" void ext496fa9();
+struct X4962F3 { int a, b, c, d; };
+struct B4962F3 { int f0; char pad4[0x14]; X4962F3 f18; char pad28[0x28]; };
+struct V4962F3 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual int __stdcall m(B4962F3* buf, int zero, void* fn, void* self, int p2);
+};
+struct S4962F3 {
+    X4962F3* f0;
+    V4962F3* f4;
+    char pad8[8];
+    unsigned short f10;
+    char pad12[0x26];
+    int f38;
+    void m49641b();
+    void m495d74();
+    int f(void*, int);
+};
+int S4962F3::f(void* a, int p2) {
+    B4962F3 buf;
+    ext499F60(&buf, 0, 0x50);
+    buf.f0 = 0x50;
+    if (f0 != 0) buf.f18 = *f0;
+    f10 = 0;
+    m49641b();
+    f38 = f4->m(&buf, 0, (void*)ext496fa9, this, p2);
+    if (f38 != 0) { m495d74(); return 0; }
+    return 1;
+}
+
+struct S450C1E {
+    int f0;
+    int f4;
+    char pad8[0x22];
+    unsigned short f2a;
+    unsigned short f2c;
+    int f2e;
+    int f32;
+    void m40326a();
+    void m40344a();
+    void f(int, int);
+};
+void S450C1E::f(int p1, int p2) {
+    f2e = p1 - f0;
+    f32 = p2 - f4;
+    f2e = f2e * g4d34d0->m402d7e();
+    f2e = f2e / 0xb0;
+    f32 = f32 * g4d34d0->m40332d();
+    f32 = f32 / 0xb0;
+    f2e -= f2a / 2;
+    f32 -= f2c / 2;
+    m40326a();
+    m40344a();
+}
