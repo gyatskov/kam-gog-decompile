@@ -2557,7 +2557,8 @@ struct M46D48A { void m(W46D48A*); };
 struct S46D48A { char pad[0x47e]; M46D48A* arr[6]; void f(); };
 void S46D48A::f() { for (unsigned short i = 0; i < 6; i++) arr[i]->m(&g5650f8[i]); }
 
-struct G450964 { unsigned int count(); void* m402cb1(unsigned char, unsigned char); int m401d61(unsigned char, unsigned char); unsigned int m402d7e(); unsigned int m40332d(); };
+struct P44C920;
+struct G450964 { unsigned int count(); void* m402cb1(unsigned char, unsigned char); int m401d61(unsigned char, unsigned char); unsigned int m402d7e(); unsigned int m40332d(); P44C920* m402fe0(P44C920*); };
 extern G450964* g4d34d0;
 struct S450964 { char pad[0x14]; int f14; void m(); void f(); };
 void S450964::f() { f14 = 0; for (unsigned short i = 0; i < (g4d34d0->count() >> 3); i++) m(); f14 = 0; }
@@ -2831,7 +2832,7 @@ struct S43AC20 { char pad[0x20]; Blk16_43AC20 f20; int f30; void m490614(int); v
 void S43AC20::f(unsigned short a) { m490614(g548FB4_43AC20->m1(a, 0, 0xffff)); m401cf8(0x7200); f30 = 0; f20 = *g548FB4_43AC20->m2(); }
 
 
-struct S606_4541BC { void f(); };
+struct S606_4541BC { void f(); int m401f00(); int m403116(); };
 struct G566288_4541BC { S606_4541BC* m401ad2(); };
 extern "C" G566288_4541BC* g566288_4541BC;
 extern "C" void* f4019dd_4541BC(int);
@@ -4377,7 +4378,7 @@ void S4202CE::f(unsigned char a) {
     }
 }
 
-struct G548FBC { int m4028b5(); int m4031ed(); void m40200e(int, int); };
+struct G548FBC { int m4028b5(); int m4031ed(); void m40200e(int, int); void m401348(int, int); };
 extern G548FBC* g548fbc;
 struct S45A73F { unsigned char f0; unsigned char f1; int f(); };
 int S45A73F::f() {
@@ -5874,4 +5875,153 @@ void S40660E::f(P40660E* p) {
         p->fd = 0;
     }
     f232a = 0;
+}
+
+struct S4544E9 {
+    char pad[0x27];
+    int f27;
+    int f2b;
+    void f();
+};
+void S4544E9::f() {
+    int a = g566288_4541BC->m401ad2()->m401f00();
+    int b = g566288_4541BC->m401ad2()->m403116();
+    a += f27;
+    b += f2b;
+    f27 = a % 8;
+    f2b = b % 8;
+    a /= 8;
+    b /= 8;
+    g548fbc->m401348(a, b);
+}
+
+struct G5580D8_44C920 { char pad[0x63]; unsigned int m4031b1(); };
+extern "C" G5580D8_44C920 g5580D8_44C920[];
+struct P44C920 {
+    char pad2[2];
+    unsigned char f2;
+    char pad3;
+    signed char f4;
+    unsigned char m401eab();
+    unsigned char m402a4a(int);
+};
+struct T44C920_4C { Q48C021* m402c70(int); };
+struct S44C920 {
+    char pad4c[0x4c];
+    T44C920_4C* f4c;
+    char pad50[0xb];
+    int f5b;
+    void f(int a1, int a2, int a3, P44C920* p);
+};
+void S44C920::f(int a1, int a2, int a3, P44C920* p) {
+    int a;
+    signed char b;
+    Q48C021* c;
+    c = f4c->m402c70(g5580D8_44C920[p->m402a4a(p->m401eab() + f5b)].m4031b1() & 0xffff);
+    a2 += 8;
+    b = p->f4 / 2;
+    a = a3 - p->f2 + b;
+    c->m48c021(a1, a2, a);
+    p = (P44C920*)((char*)p + 0x17);
+    a2 += 0x14;
+    a = a3 - p->f2 + b;
+    c->m48c021(a1, a2, a);
+}
+
+struct S44C9F1 {
+    char pad4c[0x4c];
+    T44C920_4C* f4c;
+    char pad50[0xb];
+    int f5b;
+    void f(int a1, int a2, int a3, P44C920* p);
+};
+void S44C9F1::f(int a1, int a2, int a3, P44C920* p) {
+    int a;
+    signed char b;
+    Q48C021* c;
+    c = f4c->m402c70(g5580D8_44C920[p->m402a4a(p->m401eab() + f5b)].m4031b1() & 0xffff);
+    a2 -= 8;
+    b = p->f4 / 2;
+    a3 += 0x28;
+    p = g4d34d0->m402fe0(p);
+    a = a3 - p->f2 - b;
+    c->m48c021(a1, a2, a);
+    p = (P44C920*)((char*)p + 0x17);
+    a2 += 0x14;
+    a = a3 - p->f2 - b;
+    c->m48c021(a1, a2, a);
+}
+
+extern "C" int h402699_44F098();
+extern "C" int h401c4e_44F098();
+extern "C" int g555854_44F098;
+extern "C" int g555884_44F098;
+extern "C" int g555870_44F098;
+extern "C" int g549038_44F098;
+extern "C" int g555880_44F098;
+struct S44F098 { void f(); };
+__declspec(naked) void S44F098::f() {
+    __asm {
+        push ebp
+        mov ebp, esp
+        push ecx
+        push ebx
+        push esi
+        push edi
+        mov dword ptr [ebp-4], ecx
+        mov ecx, dword ptr [ebp+8]
+        call h402699_44F098
+        mov dword ptr [g555854_44F098], eax
+        mov ecx, dword ptr [ebp+8]
+        call h401c4e_44F098
+        mov dword ptr [g555884_44F098], eax
+        mov eax, dword ptr [ebp+0xc]
+        and eax, 0xffff
+        imul eax, eax, 0x28
+        mov ecx, dword ptr [ebp+0x10]
+        and ecx, 0xffff
+        imul ecx, ecx, 0x28
+        mov edx, dword ptr [ebp-4]
+        imul ecx, dword ptr [edx+0x50]
+        add eax, ecx
+        mov ecx, dword ptr [ebp-4]
+        add eax, dword ptr [ecx+0x4c]
+        mov dword ptr [g555870_44F098], eax
+        mov edx, dword ptr [ebp-4]
+        mov eax, dword ptr [edx+0x48]
+        mov ecx, dword ptr [ebp+8]
+        add eax, dword ptr [ecx]
+        mov edx, dword ptr [ebp+8]
+        mov ecx, dword ptr [ebp-4]
+        mov edx, dword ptr [edx+4]
+        imul edx, dword ptr [ecx+0x50]
+        add eax, edx
+        mov dword ptr [g549038_44F098], eax
+        mov eax, dword ptr [ebp-4]
+        mov ecx, dword ptr [eax+0x50]
+        sub ecx, dword ptr [g555854_44F098]
+        mov dword ptr [g555880_44F098], ecx
+        mov edi, dword ptr [g555870_44F098]
+        mov esi, dword ptr [g549038_44F098]
+        mov ecx, dword ptr [g555884_44F098]
+        mov ebx, dword ptr [g555880_44F098]
+        mov edx, dword ptr [g555854_44F098]
+        shr edx, 2
+    L44F098_outer:
+        push ecx
+        mov ecx, edx
+    L44F098_inner:
+        movsd
+        loop L44F098_inner
+        add edi, ebx
+        add esi, ebx
+        pop ecx
+        loop L44F098_outer
+        pop edi
+        pop esi
+        pop ebx
+        mov esp, ebp
+        pop ebp
+        ret 0xc
+    }
 }
