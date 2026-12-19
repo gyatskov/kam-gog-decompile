@@ -5176,3 +5176,81 @@ void S450C1E::f(int p1, int p2) {
     m40326a();
     m40344a();
 }
+
+struct P40ADBA {
+    char pad66a[0x66a];
+    unsigned char f66a[4];
+};
+struct S40ADBA {
+    char pad12[0x12];
+    unsigned char f12[4];
+    unsigned char f16[4];
+    P40ADBA* m402c1b();
+    char f();
+};
+char S40ADBA::f() {
+    P40ADBA* p = m402c1b();
+    for (unsigned short i = 0; i < 4; i++) {
+        if (p->f66a[i] != 0xff) {
+            if (f12[i] > f16[i]) return p->f66a[i];
+        }
+    }
+    return -1;
+}
+
+struct P40C166 {
+    char pad666[0x666];
+    unsigned char f666[4];
+};
+struct S40C166 {
+    char pad0a[0xa];
+    unsigned char f0a[4];
+    P40C166* m402c1b();
+    char f();
+};
+char S40C166::f() {
+    unsigned short a;
+    P40C166* z = m402c1b();
+    for (a = 0; a < 4; a++) {
+        if (z->f666[a] != 0xff) {
+            if (f0a[a] > 0) {
+                f0a[a]--;
+                return z->f666[a];
+            }
+        }
+    }
+    return -1;
+}
+
+extern unsigned char g4BBDC8_40C36C[256][4];
+struct S40C36C {
+    unsigned char m40286f(unsigned char);
+    unsigned short m403021();
+    int f(unsigned char);
+};
+int S40C36C::f(unsigned char a) {
+    for (unsigned short i = 0; i < 4; i++) {
+        if (g4BBDC8_40C36C[a][i] != 0xff && !m40286f(g4BBDC8_40C36C[a][i])) return 0;
+    }
+    return m403021() > 0;
+}
+
+struct S45E46E {
+    char* f0;
+    char* f4;
+    char* m40318e();
+    char f(char*);
+};
+char S45E46E::f(char* out) {
+    f4 = f0;
+    f0 = m40318e();
+    if (f0 != 0) {
+        while (*f0 != '\r' && *f0 != '\n' && *f0 != 0) {
+            *out++ = *f0++;
+        }
+        *out = 0;
+        return 1;
+    }
+    f0 = f4;
+    return 0;
+}
