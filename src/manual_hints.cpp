@@ -4717,6 +4717,115 @@ int S41F238::f(P41F238* a) {
     return a->m48b7c1(f14, f10 * f0);
 }
 
+struct P41F2CB {
+    int m48b7ea(void*, int);
+};
+struct S41F2CB {
+    int f0;
+    char pad4[0xc];
+    int f10;
+    void* f14;
+    int f(P41F2CB*);
+};
+int S41F2CB::f(P41F2CB* a) {
+    if (!a->m48b7ea(this, 4) || !a->m48b7ea((char*)this + 4, 4) || !a->m48b7ea((char*)this + 8, 4) || !a->m48b7ea((char*)this + 0xc, 4) || !a->m48b7ea((char*)this + 0x10, 4))
+        return 0;
+    f14 = (void*)ext48BBCD(f0 * f10);
+    return a->m48b7ea(f14, f10 * f0);
+}
+
+struct S48A79A {
+    char pad[0x56672];
+    int f56672;
+    char pad2[0x56866 - 0x56676];
+    int f56866;
+    int f5686a;
+    int f5686e;
+    int f56872;
+    void m402c43(int);
+    void m402009(int);
+    void f(void*, int, int, unsigned int, void*);
+};
+void S48A79A::f(void* a1, int a2, int a3, unsigned int a4, void* a5) {
+    m402c43(6);
+    if (a3 == 4 && f56866 != a2) {
+        if (f56872 != 0) ext48BBDF(f56872);
+        f56872 = 0;
+        if (a4 > 0) {
+            f56866 = a2;
+            f5686a = a3;
+            f5686e = a4;
+            f56872 = ext48BBCD(f5686e);
+            ext499050((void*)f56872, a5, f5686e);
+            ext499c40((int)((char*)this + 0x56672), a1, 0x1f4);
+        }
+    }
+    m402009(6);
+}
+
+struct P40BDED {
+    char pad[0x666];
+    unsigned char f666[4];
+};
+struct S40BDED {
+    char pad0[0xa];
+    unsigned char f0a[4];
+    char padE[0x1b];
+    unsigned char f29;
+    unsigned char f2a;
+    P40BDED* m402c1b();
+    int f(unsigned char);
+};
+int S40BDED::f(unsigned char arg) {
+    P40BDED* p = m402c1b();
+    unsigned short a = 1;
+    unsigned short i = 0;
+    for (; i < 4; i++) {
+        if (p->f666[i] != 0xff) {
+            if (f0a[i] >= a) {
+                f0a[i] -= a;
+                f29 = 1;
+                f2a = arg;
+                return 1;
+            }
+            break;
+        }
+    }
+    return 0;
+}
+
+struct V48EB27 {
+    virtual void v0();
+    virtual void v1();
+    virtual void __stdcall m8();
+};
+struct P48EB27 {
+    void m402b67();
+};
+extern "C" void ext499390(void*);
+struct S48EB27 {
+    unsigned short f0;
+    void* f2;
+    char pad6[0x14];
+    V48EB27* f1a;
+    void m48EACA();
+    void f();
+};
+void S48EB27::f() {
+    P48EB27* p;
+    P48EB27* q;
+    if (f0 & 4) {
+        if (f2 != 0) {
+            q = (P48EB27*)f2;
+            p = q;
+            p != 0 ? (((p->m402b67(), 1) & 1) ? ext499390(p) : (void)0, (void*)p) : (void*)0;
+        }
+    } else {
+        if (f1a != 0) f1a->m8();
+    }
+    m48EACA();
+}
+
 extern int g4e2458;
 extern int g4e2454;
 extern int g4e252c;
