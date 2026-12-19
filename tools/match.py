@@ -54,6 +54,16 @@ def obj_func(secs, syms, symname):
     start = target["value"]
     idx = funcs.index(target)
     end = funcs[idx+1]["value"] if idx+1 < len(funcs) else len(sec["data"])
+    tables = sorted(s["value"] for s in syms
+                    if s["sec"] == target["sec"] and s["sc"] == 3
+                    and s["name"].startswith("$L") and start < s["value"] < end)
+    for candidate in tables:
+        body = sec["data"][start:candidate]
+        insns = list(md.disasm(body, 0))
+        if insns and insns[-1].address + insns[-1].size == len(body) \
+                and insns[-1].mnemonic.startswith("ret"):
+            end = candidate
+            break
     data = sec["data"][start:end]
     reloc_offs = [rva - start for (rva, si, rt) in sec["relocs"]
                   if start <= rva < end and rt in ZERO_TYPES]

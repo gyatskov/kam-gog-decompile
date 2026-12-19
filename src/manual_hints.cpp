@@ -6253,3 +6253,123 @@ void S454214::f() {
     m402473();
     g56498c_454214->m401d84(3, f1c);
 }
+
+struct Local43DAE7 { char pad[0x10]; void m401591(int, int, int, int); };
+struct Widget43DAE7 {
+    char pad[0x2c];
+    Widget43DAE7(Local43DAE7*, int, int, int, int, int);
+};
+struct S43DAE7 {
+    char pad[0x5d];
+    Widget43DAE7* f5d;
+    void m491b87(Widget43DAE7*);
+    void f();
+};
+extern "C" int __cdecl ext4019dd_43DAE7(int);
+void S43DAE7::f() {
+    Local43DAE7 a;
+    a.m401591(9, 4, 0x2a, 0x24);
+    m491b87(f5d = new Widget43DAE7(&a, 0x44, ext4019dd_43DAE7(0x1ba), 2, 0xa5, 1));
+}
+
+struct Local43DB90 { char pad[0x10]; void m401591(int, int, int, int); };
+struct Widget43DB90 {
+    char pad[0x25];
+    Widget43DB90(Local43DB90*, int, int, int);
+};
+struct S43DB90 {
+    char pad[0x61];
+    Widget43DB90* f61;
+    void m491b87(Widget43DB90*);
+    void f(unsigned short);
+};
+extern "C" int __cdecl ext40145b_43DB90(unsigned short);
+void S43DB90::f(unsigned short a) {
+    Local43DB90 b;
+    b.m401591(0x39, 8, 0x80, 0x24);
+    m491b87(f61 = new Widget43DB90(&b, ext40145b_43DB90(a), 7, 1));
+}
+
+struct G43C4DF {
+    int m401b2c();
+    int m402630(int);
+    int m4026fd(int, int, int, int, int, int, int);
+};
+struct S43C4DF {
+    char pad[0x21];
+    int f21[0x2b];
+    void m403472();
+    int m4927aa(unsigned short, unsigned short, int);
+    int f(unsigned short, unsigned short, int);
+};
+int S43C4DF::f(unsigned short a, unsigned short b, int c) {
+    if (a >= 0x1e && a < 0x24) {
+        f21[a] = f21[a] == 0;
+        m403472();
+        return 1;
+    }
+    if (a >= 0x25 && a < 0x2b) {
+        ((G43C4DF*)g4d34e8_454214)->m4026fd(
+            ((G43C4DF*)&g562628)->m401b2c(), 0x1c, a - 0x25,
+            !((G43C4DF*)&g562628)->m402630(((G43C4DF*)&g562628)->m401b2c()),
+            a - 0x25, 0, 0);
+        return 1;
+    }
+    return m4927aa(a, b, c);
+}
+
+struct G43D618 {
+    int m4022ac(unsigned char, int);
+    int m402fb3(unsigned char, int);
+    int m40319d(unsigned char, int);
+};
+struct S43D618 {
+    char pad0[0x43];
+    unsigned char f43;
+    unsigned char f44;
+    char pad1[0x33c];
+    unsigned short f381;
+    int f383;
+    void m40218f();
+    void m402040();
+    void m4030f3();
+    int m403152(int);
+    void m402563(unsigned short);
+    void m402775();
+    void f();
+};
+void S43D618::f() {
+    int v;
+    switch (f44) {
+    case 1:
+    case 2:
+        m40218f();
+        break;
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+        m402040();
+        break;
+    case 18:
+        m4030f3();
+        break;
+    case 9:
+        v = m403152(((G43D618*)g4d34bc)->m4022ac(f43, 0x1d));
+        if (f383 != v) {
+            m402563(f381);
+            f383 = v;
+        }
+        break;
+    case 14:
+        v = m403152(((G43D618*)g4d34bc)->m402fb3(f43, 0x3a));
+        v += m403152(((G43D618*)g4d34bc)->m40319d(f43, 0x52));
+        if (*(int*)((char*)this + 0x381) != v) {
+            m402775();
+            *(int*)((char*)this + 0x381) = v;
+        }
+        break;
+    }
+}
