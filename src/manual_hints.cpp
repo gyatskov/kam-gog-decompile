@@ -6442,3 +6442,155 @@ void S43B617::f() {
     m401b9f();
     m40244b();
 }
+
+struct E43B6BB {
+    int f0;
+    unsigned char f4;
+    char* f5;
+    unsigned char f9;
+    unsigned char fa;
+};
+struct S43B6BB {
+    char pad[0x20];
+    int f20;
+    int m4012d5();
+    E43B6BB* m402419(unsigned short);
+    void m401a55(int);
+    unsigned short f(const char*, unsigned char);
+};
+struct L43B6BB {
+    int index;
+    char pad[2];
+    unsigned short slot;
+    E43B6BB* entry;
+};
+unsigned short S43B6BB::f(const char* name, unsigned char value) {
+    L43B6BB local;
+    if (name == 0) return 0xffff;
+    local.index = m4012d5();
+    if (local.index == -1) return 0xffff;
+    local.slot = local.index;
+    local.entry = m402419(local.slot);
+    local.entry->f5 = (char*)ext48BBCD_46D38C(ext499A80_438250(name) + 1);
+    if (local.entry->f5 == 0) {
+        m401a55(local.slot);
+        return 0xffff;
+    }
+    ext499B50_438250(local.entry->f5, name);
+    local.entry->f9 = 0xff;
+    local.entry->fa = 0xff;
+    local.entry->f0 = f20;
+    f20++;
+    local.entry->f4 = value;
+    return local.slot;
+}
+
+struct S44E20BHandle {
+    void* m402e46();
+    int m4033a0(int);
+};
+extern "C" int (__cdecl *ext568ab0_44E20B)(char*, const char*, int);
+extern "C" int __cdecl ext401992_44E20B(char*, int);
+extern "C" void* __cdecl ext499050_44E20B(void*, const void*, unsigned);
+struct S44E20B {
+    char pad[4];
+    void* buffers[4];
+    void f();
+};
+struct L44E20B {
+    S44E20BHandle* a;
+    S44E20BHandle* q;
+    char filename[0xca];
+    unsigned short i;
+    S44E20BHandle* handle;
+};
+void S44E20B::f() {
+    L44E20B local;
+    for (local.i = 0; local.i < 4; local.i++) {
+        ext568ab0_44E20B(local.filename, "data\\gfx\\text%d.dat", local.i);
+        local.handle = (S44E20BHandle*)ext401992_44E20B(local.filename, 1);
+        ext499050_44E20B(buffers[local.i], local.handle->m402e46(), 0x10000);
+        local.a = local.handle;
+        local.q = local.a;
+        local.q ? local.q->m4033a0(1) : 0;
+    }
+}
+
+struct L44EE4D {
+    int sourceBase;
+    int source;
+    char pad0[2];
+    unsigned short row;
+    int dest;
+    char pad1[2];
+    unsigned short col;
+};
+struct S44EE4D {
+    char pad[0x48];
+    int f48;
+    void m402202(int, int, int, int);
+    void f(unsigned char, unsigned char, unsigned short, unsigned short, unsigned short, unsigned short);
+};
+extern "C" int* ext4c0830_44EE4D;
+void S44EE4D::f(unsigned char x, unsigned char y, unsigned short sourceRow, unsigned short destRow, unsigned short width, unsigned short height) {
+    L44EE4D local;
+    *ext4c0830_44EE4D = f48;
+    local.sourceBase = sourceRow * 0x280;
+    local.dest = (destRow + 5) * 0x280;
+    for (local.row = 0; local.row < height; local.row++) {
+        local.source = local.sourceBase;
+        for (local.col = 0; local.col < width; local.col++) {
+            m402202(x + local.col, y + local.row, local.source, local.dest);
+            local.source += 0x280;
+        }
+        local.dest += 0x280;
+    }
+}
+
+struct E44EF43 {
+    int m401ef6(unsigned char);
+};
+struct G44EF43 {
+    E44EF43* m402cb1(unsigned char, unsigned char);
+};
+extern G44EF43* g4d34d0_44EF43;
+extern "C" int* ext4c0830_44EF43;
+struct L44EF43 {
+    int sourceBase;
+    int source;
+    char pad0[2];
+    unsigned short row;
+    int dest;
+    char pad1;
+    unsigned char mode;
+    unsigned short col;
+    E44EF43* cell;
+    int found;
+};
+struct S44EF43 {
+    char pad[0x48];
+    int f48;
+    void m402202(int, int, int, int);
+    int f(unsigned char, unsigned char, unsigned short, unsigned short, unsigned short, unsigned short);
+};
+int S44EF43::f(unsigned char x, unsigned char y, unsigned short sourceRow, unsigned short destRow, unsigned short width, unsigned short height) {
+    L44EF43 local;
+    local.found = 0;
+    local.mode = g562628.m401b2c();
+    *ext4c0830_44EF43 = f48;
+    local.sourceBase = sourceRow * 0x280;
+    local.dest = (destRow + 5) * 0x280;
+    for (local.row = 0; local.row < height; local.row++) {
+        local.source = local.sourceBase;
+        local.cell = g4d34d0_44EF43->m402cb1(x, y + local.row);
+        for (local.col = 0; local.col < width; local.col++, local.cell = (E44EF43*)((char*)local.cell + 0x17)) {
+            if (local.cell->m401ef6(local.mode)) {
+                m402202(x + local.col, y + local.row, local.source, local.dest);
+                local.found = 1;
+            }
+            local.source += 0x280;
+        }
+        local.dest += 0x280;
+    }
+    return local.found;
+}

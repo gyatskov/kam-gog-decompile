@@ -413,7 +413,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1572 matched)
+## Status of hard functions (as of 1576 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|
@@ -423,6 +423,9 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
 | (gouraud file-I/O pair) | 0x44E13F/0x44E1A9 | 106/98 | **matched** | SEH-scoped local file object with constructor/destructor helpers and `data\gfx\gouraud.dat` (§2) |
 | (save-path file reader) | 0x440D80 | 153 | **matched** | scoped file object plus selected save path; read destination is an unaligned field at `this+0x381` (§2/§4) |
 | (entry scan loop) | 0x43B617 | 143 | **matched** | 16-bit index, 0xb-byte pointer stride, and `if (!predicate) continue` preserve branch polarity (§4) |
+| (entry registration) | 0x43B6BB | 214 | **matched** | explicit local-slot layout reproduces the unaligned 0xb-byte entry fields; cleanup promotes the slot to `int` (§4) |
+| (text asset loader) | 0x44E20B | 216 | **matched** | local frame layout, nested `memcpy` argument evaluation, and conditional handle cleanup (§4) |
+| (cell blit pair) | 0x44EE4D/0x44EF43 | 246/341 | **matched** | explicit local-slot layouts preserve the 0x280 row stride, 0x17 cell stride, and predicate-controlled blit (§4) |
 | SaveTheGame | 0x458113 | 393 | 98.5% near-miss | aggregate-slot order — retry with renamed aggregate (§4); SEH + scoped obj + buf |
 | CreateWindow | 0x4847C6 | 252 | **matched** | name-driven aggregate slot (WNDCLASS `x` bottom, ints a/b/c top) + string-literal class/window names (§4) |
 | LoadSetupCfg | 0x485B5F | 1009 | 18% | object/buf frame off by dword (§4) |
