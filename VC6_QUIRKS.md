@@ -413,7 +413,7 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
   constant-in-register thresholds) which does NOT apply to our `/Od`/`/O1` builds; the front-end
   facts (EH state numbering, nothrow inference from TU definition order, per-file flags) do.
 
-## Status of hard functions (as of 1576 matched)
+## Status of hard functions (as of 1580 matched)
 
 | Function | EA | Size | State | Blocking quirk |
 |---|---|---|---|---|
@@ -422,10 +422,14 @@ source `/Od` gives per-call `add esp` + `mov esp,ebp; pop ebp` and `push 0` imme
 | (switch-dispatch handler) | 0x43D618 | 282 | **matched** | C++ `switch` generates a byte selector map plus indirect-jump table; trailing table symbols are excluded by `match.py` (§4) |
 | (gouraud file-I/O pair) | 0x44E13F/0x44E1A9 | 106/98 | **matched** | SEH-scoped local file object with constructor/destructor helpers and `data\gfx\gouraud.dat` (§2) |
 | (save-path file reader) | 0x440D80 | 153 | **matched** | scoped file object plus selected save path; read destination is an unaligned field at `this+0x381` (§2/§4) |
+| (save-path file writer) | 0x440E19 | 139 | **matched** | SEH-scoped file object writes the same selected save path from `this+0x381` (§2/§4) |
 | (entry scan loop) | 0x43B617 | 143 | **matched** | 16-bit index, 0xb-byte pointer stride, and `if (!predicate) continue` preserve branch polarity (§4) |
 | (entry registration) | 0x43B6BB | 214 | **matched** | explicit local-slot layout reproduces the unaligned 0xb-byte entry fields; cleanup promotes the slot to `int` (§4) |
 | (text asset loader) | 0x44E20B | 216 | **matched** | local frame layout, nested `memcpy` argument evaluation, and conditional handle cleanup (§4) |
 | (cell blit pair) | 0x44EE4D/0x44EF43 | 246/341 | **matched** | explicit local-slot layouts preserve the 0x280 row stride, 0x17 cell stride, and predicate-controlled blit (§4) |
+| (three-handle teardown) | 0x44A02A | 150 | **matched** | three independent pointer copies and conditional `m401442(1)` results preserve the VC6 local layout (§4) |
+| (indexed sentinel lookup) | 0x451477 | 149 | **matched** | 16-bit scan checks both the key argument and table-entry sentinel before returning the byte value (§4) |
+| (pointer-array initializer) | 0x45324F | 154 | **matched** | temporary allocation pointer, allocation-failure cleanup, and stored-count loop bound (§4) |
 | SaveTheGame | 0x458113 | 393 | 98.5% near-miss | aggregate-slot order — retry with renamed aggregate (§4); SEH + scoped obj + buf |
 | CreateWindow | 0x4847C6 | 252 | **matched** | name-driven aggregate slot (WNDCLASS `x` bottom, ints a/b/c top) + string-literal class/window names (§4) |
 | LoadSetupCfg | 0x485B5F | 1009 | 18% | object/buf frame off by dword (§4) |

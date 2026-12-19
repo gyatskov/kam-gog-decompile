@@ -6594,3 +6594,89 @@ int S44EF43::f(unsigned char x, unsigned char y, unsigned short sourceRow, unsig
     }
     return local.found;
 }
+
+struct S440E19 {
+    char pad[0x381];
+    void f();
+};
+void S440E19::f() {
+    const char* path;
+    if (((G440D80*)&g562628)->m401d48())
+        path = "data\\save\\savesm.dat";
+    else
+        path = "data\\save\\saves.dat";
+    File44E file(path);
+    file.m48b786();
+    file.m48b7c1((char*)this + 0x381, 0x4b0);
+}
+
+struct P44A02A { int m401442(int); };
+struct S44A02A {
+    char pad[0x4c];
+    P44A02A* f4c;
+    P44A02A* f50;
+    P44A02A* f54;
+    void m402b8a();
+    void f();
+};
+void S44A02A::f() {
+    P44A02A* a;
+    P44A02A* q;
+    P44A02A* b;
+    P44A02A* r;
+    P44A02A* c;
+    P44A02A* s;
+    a = f4c;
+    q = a;
+    q ? q->m401442(1) : 0;
+    b = f50;
+    r = b;
+    r ? r->m401442(1) : 0;
+    c = f54;
+    s = c;
+    s ? s->m401442(1) : 0;
+    m402b8a();
+}
+
+struct S451477 {
+    unsigned char values[0xc];
+    unsigned short keys[0xc];
+    unsigned char f(unsigned short);
+};
+unsigned char S451477::f(unsigned short key) {
+    if (key == 0xffff) return 0xff;
+    for (unsigned short i = 0; i < 0xc; i++) {
+        if (keys[i] == 0xffff) return 0xff;
+        if (keys[i] == key) return values[i];
+    }
+    return 0xff;
+}
+
+struct P45324F { int m401442(int); };
+extern "C" void* __cdecl ext49939b_45324F(unsigned);
+struct L45324F {
+    P45324F* a;
+    P45324F* q;
+    P45324F** p;
+    unsigned int i;
+};
+struct S45324F {
+    P45324F** arr;
+    unsigned int count;
+    void m40152d();
+    void f(unsigned int);
+};
+void S45324F::f(unsigned int n) {
+    L45324F local;
+    count = n;
+    m40152d();
+    local.p = (P45324F**)ext49939b_45324F(n * 4);
+    arr = local.p;
+    if (arr == 0) {
+        local.a = (P45324F*)this;
+        local.q = local.a;
+        local.q ? local.q->m401442(1) : 0;
+    } else {
+        for (local.i = 0; local.i < count; local.i++) arr[local.i] = 0;
+    }
+}
