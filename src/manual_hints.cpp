@@ -7066,3 +7066,113 @@ void S43522B::f(int arg) {
     }
     m4029b9(arg);
 }
+
+struct T47A51E {
+    int m403337(int);
+    int m40226b(int);
+};
+struct S47A51E {
+    char pad37[0x37];
+    void* f37;
+    void* f3b;
+    T47A51E* f3f;
+    T47A51E* f43;
+    void m401e60();
+    void f();
+};
+void S47A51E::f() {
+    void* p = f37;
+    ext499390(p);
+    void* a = f3b;
+    ext499390(a);
+    T47A51E* s = f3f;
+    T47A51E* r = s;
+    r ? r->m403337(1) : 0;
+    T47A51E* u = f43;
+    T47A51E* t = u;
+    t ? t->m40226b(1) : 0;
+    m401e60();
+}
+
+struct S477BA6 {
+    char pad43[0x43];
+    char* f43;
+    unsigned short f47;
+    unsigned short f49;
+    void m402ab3();
+    void f(char* arg);
+};
+void S477BA6::f(char* arg) {
+    if (arg == 0) {
+        *f43 = 0;
+    } else {
+        if (f499a80_46D833(arg) + 1 > f47) {
+            f47 = f499a80_46D833(arg) + 1;
+        }
+        if (f43) ext48BBDF((int)f43);
+        f43 = (char*)ext48BBCD(f47);
+        ext499050(f43, arg, f499a80_46D833(arg) + 1);
+    }
+    f49 = 0;
+    m402ab3();
+}
+
+struct T4676BE_A {
+    void m49641b();
+    int m4962f3(int, int);
+    int m4022d9();
+    unsigned short m401609();
+    int m496705(unsigned short);
+};
+struct T4676BE_B {
+    void m4019bf();
+    void m40223e(unsigned short, int);
+};
+struct T4676BE_C {
+    void m401d16(int);
+};
+struct S4676BE {
+    char pad441[0x441];
+    T4676BE_A* f441;
+    char pad445[1];
+    T4676BE_B* f446;
+    char pad44a[0x49a - 0x44a];
+    T4676BE_C* f49a;
+    void f();
+};
+void S4676BE::f() {
+    f441->m49641b();
+    if (!f441->m4962f3(0, 0x41) && f49a != 0) {
+        f49a->m401d16(f441->m4022d9());
+    }
+    f446->m4019bf();
+    for (unsigned short i = 0; i < f441->m401609(); i++) {
+        f446->m40223e(i, f441->m496705(i));
+    }
+}
+
+struct T41078A_P {
+    unsigned char m4022b1();
+};
+struct T41078A_G {
+    int m4023bf(unsigned short, unsigned char);
+    unsigned short m402d47(unsigned short, unsigned short, unsigned char);
+};
+extern "C" T41078A_G* g4d34b0_41078A;
+struct S41078A {
+    T41078A_P* m40337d(unsigned short);
+    unsigned short m402b3f(unsigned short, unsigned char);
+    int f(unsigned short arg);
+};
+int S41078A::f(unsigned short arg) {
+    T41078A_P* p = m40337d(arg);
+    unsigned char a = p->m4022b1();
+    if (a != 0xff) {
+        if (g4d34b0_41078A->m4023bf(arg, a)) return 1;
+        unsigned short r = m402b3f(arg, a);
+        if (r != 0xffff) {
+            return g4d34b0_41078A->m402d47(arg, r, a) != 0xffff;
+        }
+    }
+    return 0;
+}
