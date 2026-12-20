@@ -7403,3 +7403,107 @@ int S4888B5::f(void* a, int b, int* c, int d) {
     g5662bc_48904F->v23(0, 0);
     return p;
 }
+
+struct T48FF05 {
+    unsigned short f0;
+    unsigned short f2;
+    char pad4[4];
+};
+struct S48FF05 {
+    char pad0[0x340];
+    unsigned short f340;
+    void m48ffd5(unsigned short);
+    int f();
+};
+int S48FF05::f() {
+    int s = 0;
+    unsigned short a;
+    for (a = 0; a < f340; a++) {
+        if (((T48FF05*)((char*)this + 0x304))[a].f2 == 0) {
+            m48ffd5(a);
+            s = 1;
+            ((T48FF05*)((char*)this + 0x304))[a].f2 = ((T48FF05*)((char*)this + 0x304))[a].f0;
+        } else {
+            ((T48FF05*)((char*)this + 0x304))[a].f2--;
+        }
+    }
+    return s;
+}
+
+struct T4817D9 {
+    unsigned char f0;
+    unsigned char f1;
+    unsigned char f2;
+    unsigned char f3;
+    unsigned short f4;
+    int f6;
+};
+struct S4817D9 {
+    char pad0[0x29d];
+    T4817D9 arr[0x14];
+    int f365;
+    unsigned char f369;
+    void f(unsigned char a, unsigned char b, unsigned char c, unsigned char d, unsigned short e, int g);
+};
+void S4817D9::f(unsigned char a, unsigned char b, unsigned char c, unsigned char d, unsigned short e, int g) {
+    if (f369 >= 0x14) return;
+    f365 = 1;
+    arr[f369].f0 = a;
+    arr[f369].f1 = b;
+    arr[f369].f2 = c;
+    arr[f369].f3 = d;
+    arr[f369].f6 = g;
+    if (e < 0xc) arr[f369].f4 = 0xc;
+    else arr[f369].f4 = e;
+    f369++;
+}
+
+struct T49323D {
+    void m48bfcd();
+};
+struct S49323D {
+    char pad0[8];
+    T49323D* arr[0x100];
+    void m49303f();
+    void f();
+};
+void S49323D::f() {
+    T49323D* q;
+    T49323D* r;
+    for (unsigned short p = 0; p < 0x100; p++) {
+        if (arr[p] != 0) {
+            r = arr[p];
+            q = r;
+            q != 0 ? (((q->m48bfcd(), 1) & 1) ? ext499390(q) : (void)0, (void*)q) : (void*)0;
+        }
+    }
+    m49303f();
+}
+
+extern "C" unsigned int ext499a80_4762DB(const char*);
+extern "C" void* ext48bbcd_4762DB(int);
+extern "C" void ext499b50_4762DB(void*, const char*);
+extern "C" void ext48bbdf_4762DB(void*);
+struct T4762DB_SUB {
+    unsigned char m492a4c(int, char*);
+};
+struct S4762DB {
+    char pad4b[0x4b];
+    unsigned short f4b;
+    T4762DB_SUB sub;
+    void m402c25();
+    int f(unsigned short a, const char* s);
+};
+int S4762DB::f(unsigned short a, const char* s) {
+    if (s == 0) return 0;
+    char* p = (char*)ext48bbcd_4762DB(ext499a80_4762DB(s) + 1);
+    if (p == 0) return 0;
+    ext499b50_4762DB(p, s);
+    if (!sub.m492a4c(a, p)) {
+        ext48bbdf_4762DB(p);
+        return 0;
+    }
+    f4b++;
+    m402c25();
+    return 1;
+}
