@@ -7176,3 +7176,113 @@ int S41078A::f(unsigned short arg) {
     }
     return 0;
 }
+
+struct T42DA7E {
+    char padA[0xa];
+    unsigned char fa;
+    char padB[0x24 - 0xb];
+    unsigned short f24;
+    char pad26[0x28 - 0x26];
+    unsigned char f28;
+    int m401505();
+    int m4018de();
+    unsigned short m401bf4();
+    void m402a0e(unsigned short);
+    int m4021c1(unsigned char);
+    void m40155f(unsigned char, int);
+    void m401546();
+};
+struct G42DA7E {
+    void m402e87(unsigned short*);
+};
+extern "C" G42DA7E* g4d34b8_42DA7E;
+struct S42DA7E {
+    void f(int, T42DA7E* p);
+};
+void S42DA7E::f(int, T42DA7E* p) {
+    unsigned short r;
+    if (p->m401505() && !p->m4018de() && (r = p->m401bf4()) != 0xffff) {
+        if (p->f24 != 0xffff) g4d34b8_42DA7E->m402e87(&p->f24);
+        p->m402a0e(r);
+    } else {
+        if (p->m4021c1(p->f28)) p->m40155f(p->fa, 8);
+    }
+}
+struct S428D49 {
+    void f(int, T42DA7E* p);
+};
+void S428D49::f(int, T42DA7E* p) {
+    unsigned short r;
+    if (p->m401505() && !p->m4018de() && (r = p->m401bf4()) != 0xffff) {
+        if (p->f24 != 0xffff) g4d34b8_42DA7E->m402e87(&p->f24);
+        p->m402a0e(r);
+    } else {
+        unsigned char v = p->f28;
+        if (p->m4021c1(v)) {
+            p->m40155f(v, 2);
+            p->m401546();
+        }
+    }
+}
+
+struct T420432 {
+    unsigned short f0;
+    unsigned char f2;
+    unsigned short arr1[0x1c];
+    unsigned short arr2[0x1c];
+    void m402d38(unsigned char);
+};
+struct T420432_R {
+    char f0;
+    unsigned char f1;
+};
+struct G420432 {
+    T420432_R* m40337d(unsigned short);
+};
+extern "C" G420432* g4d34c8_420432;
+struct S420432 {
+    int m4012d5();
+    T420432* m402b58(unsigned short);
+    unsigned short f(unsigned short arg);
+};
+unsigned short S420432::f(unsigned short arg) {
+    int s = m4012d5();
+    if (s == -1) return -1;
+    unsigned short a = (unsigned short)s;
+    T420432* p = m402b58(a);
+    p->f0 = arg;
+    p->f2 = g4d34c8_420432->m40337d(arg)->f1;
+    for (unsigned int r = 0; r < 0x1c; r++) {
+        p->arr1[r] = 0;
+        p->arr2[r] = 0;
+        p->m402d38((unsigned char)r);
+    }
+    return a;
+}
+
+struct T438F0A {
+    int f0;
+    int f4;
+    int f8;
+    int fc;
+    void m48bc50();
+    unsigned int m402699();
+};
+struct S438F0A {
+    char pad30[0x30];
+    unsigned int f30;
+    T438F0A* m4906b1(T438F0A*);
+    unsigned int f(int param);
+};
+unsigned int S438F0A::f(int param) {
+    T438F0A p;
+    T438F0A q;
+    p.m48bc50();
+    p = *m4906b1(&q);
+    p.f0 += 0x20;
+    p.f8 -= 0xa;
+    param -= p.f0;
+    if (param < 0) return 0;
+    if (param >= p.m402699()) return f30;
+    return param * (f30 + 1) / p.m402699();
+}
