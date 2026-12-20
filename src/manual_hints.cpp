@@ -6776,3 +6776,162 @@ void S46D833::f(unsigned short arg) {
         m401a69();
     }
 }
+
+extern "C" unsigned int g56527c_46E04A;
+extern "C" unsigned char g565282_46E04A;
+extern "C" void ext499afb3_46E04A(char*, char*, int);
+struct T46E04A_401D16 { void m(char*); };
+struct S46E04A {
+    char pad45a[0x45a];
+    T46E04A_401D16* f45a;
+    T46E04A_401D16* f45e;
+    char* m40297d(int);
+    void f();
+};
+void S46E04A::f() {
+    char p[0x190];
+    if (g56527c_46E04A >= 0x32) {
+        ext499afb3_46E04A(p, m40297d(0x6c), g56527c_46E04A - 0x31);
+        f45a->m(p);
+        ext499afb3_46E04A(p, m40297d(0x6d), g565282_46E04A);
+        f45e->m(p);
+    } else {
+        f45a->m(m40297d(g56527c_46E04A + 0x96));
+        f45e->m(m40297d(g56527c_46E04A + 0xc8));
+    }
+}
+
+struct T465A66_491A24 { void m491a24(); };
+struct T465A66_491951 { void m491951(); };
+struct S465A66 {
+    char pad384[0x384];
+    int f384;
+    char pad388[0x446 - 0x388];
+    int f446;
+    int f44a;
+    char pad44e[0x45a - 0x44e];
+    int f45a;
+    int f45e;
+    int f462;
+    int f466;
+    char pad46a[0x476 - 0x46a];
+    int f476;
+    char pad47a[4];
+    unsigned int f47e[6];
+    int f496;
+    int f49a;
+    void* m4012b2();
+    void f();
+};
+void S465A66::f() {
+    ((T465A66_491A24*)m4012b2())->m491a24();
+    ((T465A66_491951*)m4012b2())->m491951();
+    f44a = 0;
+    f446 = 0;
+    f49a = 0;
+    f466 = 0;
+    f462 = 0;
+    f45e = 0;
+    f45a = 0;
+    f476 = 0;
+    f496 = 0;
+    for (unsigned short i = 0; i < 6; i++) {
+        f47e[i] = 0;
+    }
+    f384 = 1;
+}
+
+struct V48904F {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+};
+extern "C" V48904F* g5662bc_48904F;
+struct S48904F {
+    char pad0[0x3d413];
+    unsigned char f3d413;
+    unsigned char f3d414;
+    void m402c43(int);
+    void m402009(int);
+    int m402897(int, int);
+    int f(int, int);
+};
+int S48904F::f(int a, int b) {
+    int p = 1;
+    unsigned char q = 0;
+    m402c43(5);
+    q = f3d413;
+    f3d414 = 0;
+    m402009(5);
+    m402c43(0);
+    if (q) {
+        g5662bc_48904F->v27();
+        f3d413 = 0;
+    } else {
+        g5662bc_48904F->v40();
+    }
+    m402009(0);
+    p = m402897(a, b);
+    return p;
+}
+
+struct Local459DD6 { int f0; int f4; int f8; int fc; void m401591(int, int, int, int); int m4027b6(); };
+struct E56497C { char pad8[8]; unsigned short f8; char padA[4]; unsigned short fe; char pad10[2]; unsigned short f12; unsigned short f14; };
+struct G56497C { E56497C* m48f940(int); };
+struct G5625C8 {
+    unsigned short m4938d4(char*, int, int);
+    void m49362f(void*, int, int, char*, unsigned short);
+    void m493313(void*, int, int, char*, unsigned short, unsigned short, int);
+};
+struct A459DD6 { void m48d233(Local459DD6*, unsigned short); };
+extern "C" G56497C* g56497c_459DD6;
+extern "C" G5625C8* g5625c8_459DD6;
+extern "C" char* g5649b0_459DD6;
+extern "C" char* ext40145b_459DD6(unsigned short);
+void f459DD6(A459DD6* p) {
+    Local459DD6 local;
+    local.m401591(0x118, 0x11d, 0x1a4, 0x3c);
+    p->m48d233(&local, g56497c_459DD6->m48f940(0)->fe);
+    g5625c8_459DD6->m49362f(p, local.m4027b6() - (unsigned short)g5625c8_459DD6->m4938d4(ext40145b_459DD6(0x1df), 0, 0) / 2, local.f4 + 2, ext40145b_459DD6(0x1df), g56497c_459DD6->m48f940(0)->f14);
+    if (g5649b0_459DD6 != 0) {
+        g5625c8_459DD6->m493313(p, local.f0 + 2, local.f4 + 0x14, g5649b0_459DD6, g56497c_459DD6->m48f940(0)->f8, g56497c_459DD6->m48f940(0)->f12, 0);
+    }
+}
