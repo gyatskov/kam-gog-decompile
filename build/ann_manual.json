@@ -764,6 +764,14 @@
 "sym": "?f@S42C3F6@@QAEHPAG@Z"
 },
 {
+"orig": "0x42cfa1",
+"sym": "?f@S42CFA1@@QAEXGG@Z"
+},
+{
+"orig": "0x42d1b0",
+"sym": "?f@S42D1B0@@QAEXGGG@Z"
+},
+{
 "orig": "0x42da7e",
 "sym": "?f@S42DA7E@@QAEXHPAUT42DA7E@@@Z"
 },
@@ -2094,6 +2102,14 @@
 {
 "orig": "0x488604",
 "sym": "?f@S488604@@QAEHXZ"
+},
+{
+"orig": "0x48867a",
+"sym": "?f@S48867A@@QAEHPAXHPAHH@Z"
+},
+{
+"orig": "0x4888b5",
+"sym": "?f@S4888B5@@QAEHPAXHPAHH@Z"
 },
 {
 "orig": "0x488ff9",
