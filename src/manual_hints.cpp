@@ -7941,3 +7941,83 @@ int S43AD57::f(T43AD57* arg, int* b, unsigned char* c, unsigned char d) {
     }
     return 0;
 }
+
+struct S489A2B {
+    char pad[0xbd0];
+    int fbd0;
+    void m402c43(int);
+    void m4028fb(int);
+    void m402009(int);
+    void f(int arg);
+};
+void S489A2B::f(int arg) {
+    m402c43(0);
+    fbd0 = 1;
+    switch (arg) {
+    case 0: fbd0 = 0; break;
+    case 2: m4028fb(0xe); break;
+    case 3: m4028fb(0xf); break;
+    case 5: m4028fb(4); break;
+    case 6: m4028fb(0x10); break;
+    default: m4028fb(1); break;
+    }
+    m402009(0);
+}
+
+struct P412A3E { char pad[2]; unsigned char f2; };
+struct S412A3E {
+    P412A3E* m402cb1(unsigned char, unsigned char);
+    unsigned short f(unsigned char, unsigned char);
+};
+unsigned short S412A3E::f(unsigned char a, unsigned char b) {
+    unsigned short s = 0, c = 0;
+    P412A3E* p = m402cb1(a, b);
+    c = f499385(p->f2 - m402cb1(a + 1, b)->f2);
+    s = f499385(p->f2 - m402cb1(a, b + 1)->f2);
+    if (s > c) c = s;
+    s = f499385(p->f2 - m402cb1(a + 1, b + 1)->f2);
+    if (s > c) c = s;
+    return c;
+}
+
+struct A412D63 { int f0; int f4; int f8; int fc; };
+void ext401E3D(A412D63*);
+struct S412D63 {
+    void m4022e3(A412D63*);
+    void m4016c7(unsigned char, unsigned char);
+    void m4012cb(unsigned char, unsigned char);
+    void m402be9(A412D63, unsigned char);
+    void f(A412D63* a, unsigned char b);
+};
+void S412D63::f(A412D63* a, unsigned char b) {
+    unsigned int j, i;
+    m4022e3(a);
+    for (j = a->f4; j < a->fc; j++) {
+        for (i = a->f0; i < a->f8; i++) {
+            m4016c7(i, j);
+            m4012cb(i, j);
+        }
+    }
+    ext401E3D(a);
+    m4022e3(a);
+    m402be9(*a, b);
+}
+
+struct T48FFD5 { unsigned short f0; unsigned char f2; };
+struct E48FFD5 { unsigned short f0; unsigned short f2; char pad[4]; };
+struct S48FFD5 {
+    char pad[0x300];
+    E48FFD5 arr[8];
+    unsigned short f340;
+    void f(unsigned short k);
+};
+void S48FFD5::f(unsigned short k) {
+    if (k >= f340) return;
+    E48FFD5* b = &arr[k];
+    T48FFD5 a = ((T48FFD5*)this)[b->f0 + b->f2 - 1];
+    unsigned short c = b->f2 - 1;
+    for (; c > 0; c--) {
+        ((T48FFD5*)this)[b->f0 + c] = ((T48FFD5*)this)[b->f0 + c - 1];
+    }
+    ((T48FFD5*)this)[b->f0] = a;
+}
