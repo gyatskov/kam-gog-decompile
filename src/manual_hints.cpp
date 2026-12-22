@@ -8224,3 +8224,141 @@ int S45190C::f(void* p, int a, int* out) {
     }
     return 0;
 }
+
+extern "C" int g4E2610_41A52B[];
+struct S41A52B {
+    char pad1[1];
+    unsigned char f1;
+    int f2;
+    int f6;
+    int fa;
+    int fe;
+    int f12;
+    int f16;
+    char pad1a[2];
+    unsigned char f1c;
+    char pad1d[1];
+    unsigned short f1e;
+    unsigned short f20;
+    void f();
+};
+void S41A52B::f() {
+    f1e++;
+    int a = f12 * f1e / f20;
+    int r = f16 * f1e / f20;
+    int p;
+    if (f1 != 0x1d) {
+        p = g4E2610_41A52B[f1e * 0x1ff / f20];
+        f1c = f1e * 5 / (f20 + 1);
+    } else {
+        p = 0;
+        f1c = 2;
+    }
+    p = p * f20 >> 8;
+    f2 = fa + a;
+    f6 = fe + r - p;
+}
+
+struct S460587 {
+    char pad388[0x388];
+    int f388;
+    int f38c;
+    int f390;
+    int f394;
+    int f398;
+    char pad39c[4];
+    int arr3a0[5];
+    int f3b4;
+    int f3b8;
+    unsigned char f3bc;
+    int f3bd;
+    int f3c1;
+    char pad3c5[0x441 - 0x3c5];
+    int f441;
+    char pad445[0x4a2 - 0x445];
+    int arr4a2[5];
+    char pad4b6[0x4f2 - 0x4b6];
+    int f4f2;
+    char pad4f6[0x502 - 0x4f6];
+    unsigned char f502;
+    char pad503[0x566 - 0x503];
+    int f566;
+    int f56a;
+    int f56e;
+    int f572;
+    int f576;
+    void f();
+};
+void S460587::f() {
+    f576 = -1;
+    f572 = 0;
+    f56e = 0;
+    f56a = 0;
+    f566 = 0;
+    f388 = 0;
+    f3b4 = 0;
+    f3b8 = 0;
+    f38c = 0;
+    f394 = 0;
+    f390 = 0;
+    f398 = 0;
+    f3c1 = 0;
+    f3bc = 0;
+    f3bd = 0;
+    f441 = 0;
+    f4f2 = 0;
+    f502 = 0;
+    for (unsigned short i = 0; i < 5; i++) arr3a0[i] = 0;
+    for (i = 0; i < 5; i++) arr4a2[i] = 0;
+}
+
+struct S48E2F9 {
+    void m48d1db(int, int, unsigned short);
+    void f(int a, int b, unsigned short c, unsigned short d, unsigned short e);
+};
+void S48E2F9::f(int a, int b, unsigned short c, unsigned short d, unsigned short e) {
+    int q = 0;
+    int r = d;
+    int t = 2 * d * d;
+    int s = 2 * c * c;
+    int u = 1;
+    int v = s * d - 1;
+    int p = v / 2;
+    do {
+        m48d1db(a - q, b - r, e);
+        m48d1db(a + q, b - r, e);
+        m48d1db(a - q, b + r, e);
+        m48d1db(a + q, b + r, e);
+        if (p >= 0) {
+            p = p - u - 1;
+            u = u + t;
+            q++;
+        }
+        if (p < 0) {
+            p = p + v - 1;
+            v = v - s;
+            r--;
+        }
+    } while (r > 0);
+    m48d1db(a - q, b, e);
+    m48d1db(a + q, b, e);
+}
+
+struct E4900CE { unsigned short f0; unsigned short f2; char pad[4]; };
+struct S4900CE {
+    char pad300[0x300];
+    E4900CE arr[8];
+    unsigned short f340;
+    int f(unsigned short a);
+};
+int S4900CE::f(unsigned short a) {
+    if (f340 == 0) return 0;
+    for (unsigned short i = 0; i < f340; i++) {
+        if (a >= arr[i].f0) {
+            if (a <= arr[i].f0 + arr[i].f2) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
