@@ -8021,3 +8021,101 @@ void S48FFD5::f(unsigned short k) {
     }
     ((T48FFD5*)this)[b->f0] = a;
 }
+
+struct S47EA20 {
+    void f(unsigned char a, unsigned short b);
+};
+void S47EA20::f(unsigned char a, unsigned short b) {
+    unsigned char c;
+    unsigned char i;
+    for (i = 0; i < 4; i++) {
+        c = g4BBDC8_40C36C[a][i];
+        if (c != 0xff) {
+            if (c != 0x1a) {
+                if (((unsigned short*)((char*)this - 0x1f))[c] < 0xffff - b)
+                    ((unsigned short*)((char*)this - 0x1f))[c] += b;
+                else
+                    ((unsigned short*)((char*)this - 0x1f))[c] = 0xffff;
+            }
+        }
+    }
+}
+
+struct T42E048 {
+    char pad[0x14];
+    unsigned short f14;
+    char pad2[0x24];
+    int m403210();
+    int m40213a();
+};
+struct S42E048 {
+    T42E048* m401023(int);
+    unsigned short m402248();
+    void f(unsigned short a);
+};
+void S42E048::f(unsigned short a) {
+    T42E048* o = m401023(0);
+    unsigned short n = m402248();
+    unsigned short i;
+    for (i = 0; i <= n; i++, o++) {
+        if (!o->m403210()) continue;
+        if (o->m40213a()) continue;
+        if (o->f14 == a) o->f14 = 0xffff;
+    }
+}
+
+struct T458FEF {
+    int f0;
+    char pad4[4];
+    unsigned char f8;
+    int f9;
+    char* fd;
+    int m40196f();
+    int m402ce3();
+    void m40259f();
+};
+struct S458FEF {
+    char pad[0x327];
+    T458FEF o;
+    unsigned char m401b2c();
+    void m403076(T458FEF*, int, int);
+    int f(char* a, void* b);
+};
+int S458FEF::f(char* a, void* b) {
+    T458FEF* o = (T458FEF*)((char*)this + 0x327);
+    if (o->m40196f() && o->m402ce3()) return 0;
+    int n = ext499A80_438250(a) + 0x19;
+    o->fd = (char*)ext48BBCD_46D38C(n);
+    if (o->fd == 0) return 0;
+    o->f9 = n;
+    o->f0 = 0x14;
+    o->f8 = m401b2c();
+    ext499050(o->fd, b, 0x18);
+    ext499050(o->fd + 0x18, a, ext499A80_438250(a) + 1);
+    m403076(o, 0, 0);
+    o->m40259f();
+    return 1;
+}
+
+struct P48CDFD { int f0; int f4; };
+struct R48CDFD { int m48b7ea(void*, int); };
+struct S48CDFD {
+    int f0;
+    P48CDFD f4;
+    int fc;
+    int m48bf20(unsigned short, unsigned short, int);
+    int f(R48CDFD* s);
+};
+int S48CDFD::f(R48CDFD* s) {
+    P48CDFD p;
+    unsigned short b, a;
+    int t;
+    if (!s->m48b7ea(&b, 2) || !s->m48b7ea(&a, 2) || !s->m48b7ea(&p, 8)) return 0;
+    m48bf20(b, a, 0);
+    f4 = p;
+    t = a * b;
+    if (fc != 0) {
+        if (!s->m48b7ea((void*)fc, t)) return 0;
+    }
+    return 1;
+}
