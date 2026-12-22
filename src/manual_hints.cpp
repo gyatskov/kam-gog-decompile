@@ -8119,3 +8119,108 @@ int S48CDFD::f(R48CDFD* s) {
     }
     return 1;
 }
+
+struct U475C44 {
+    unsigned char m492e18();
+    int m492f2b();
+    unsigned char m492e75();
+};
+struct S475C44 {
+    char pad47[0x47];
+    unsigned short f47;
+    unsigned char f();
+};
+unsigned char S475C44::f() {
+    if (((U475C44*)((char*)this + 0x4d))->m492e18()) {
+        unsigned short i = 0;
+        do {
+            if (i == f47) {
+                int n = ((U475C44*)((char*)this + 0x4d))->m492f2b();
+                if (n == 0) return 0;
+                int o = n;
+                if (o == 0) return 0;
+                ext499c40((int)((char*)this + 0x65), (void*)o, 0x12c);
+                return 1;
+            }
+            i++;
+        } while (((U475C44*)((char*)this + 0x4d))->m492e75());
+    }
+    return 0;
+}
+
+struct R47AD04 { int m48b7ea(void*, int); };
+struct S47AD04 {
+    int f(R47AD04* s);
+};
+int S47AD04::f(R47AD04* s) {
+    return (s->m48b7ea(this, 1)
+        && s->m48b7ea((char*)this + 1, 0x27)
+        && s->m48b7ea((char*)this + 0x28, 1)
+        && s->m48b7ea((char*)this + 0x29, 4)
+        && s->m48b7ea((char*)this + 0x2d, 2)
+        && s->m48b7ea((char*)this + 0x2f, 2)
+        && s->m48b7ea((char*)this + 0x31, 2)) ? 1 : 0;
+}
+
+extern "C" void __stdcall ext48b64e(int);
+extern "C" void __stdcall ext48b648();
+extern "C" void __stdcall ext48b642(int);
+extern "C" void __stdcall ext48b56a(int);
+struct S4554C9 {
+    char pad0[4];
+    int f4;
+    int f8;
+    int fc;
+    char pad10[0x128 - 0x10];
+    int f128;
+    int f12c;
+    char pad130[0x134 - 0x130];
+    int f134;
+    int f138;
+    char pad13c[0x4d4 - 0x13c];
+    int f4d4;
+    void m403486();
+    void f();
+};
+void S4554C9::f() {
+    if (f8) ext48b64e(f8);
+    if (fc) ext48b64e(fc);
+    ext48b648();
+    if (f4) ext48b642(f4);
+    if (f134) ext48BBDF(f134);
+    if (f138) ext48BBDF(f138);
+    if (f128) ext48BBDF(f128);
+    if (f12c) ext48BBDF(f12c);
+    if (f4d4) ext48b56a(f4d4);
+    m403486();
+}
+
+extern "C" int __stdcall ext48b576(int, void*, int, int);
+struct S45190C {
+    char g0[0x34];
+    void* arr[12];
+    char g1[0x30];
+    unsigned short count;
+    int f(void* p, int a, int* out);
+};
+int S45190C::f(void* p, int a, int* out) {
+    int h[9] = {0};
+    int q;
+    int r;
+    int s;
+    void* d = p;
+    int e[8];
+    unsigned short f;
+    int g;
+    int y;
+    if (d == 0) return 0;
+    for (f = 0; f < 0xc; f++) {
+        if (arr[f] == 0) {
+            arr[f] = (void*)ext48b576(-1, d, 0x8001, a);
+            count++;
+            *out = f;
+            return (int)arr[f];
+        }
+    }
+    return 0;
+}
