@@ -6596,6 +6596,70 @@ int S44EF43::f(unsigned char x, unsigned char y, unsigned short sourceRow, unsig
     return local.found;
 }
 
+struct S44DA50 {
+    char pad[0x14];
+    int f14;
+    int f18;
+    char pad1c[0x20];
+    int arr[8][2];
+    char pad84[0x14];
+    int f90;
+    void m401221();
+    int m402dba(int);
+    void f();
+};
+struct L44DA50 {
+    unsigned short i;
+    unsigned short j;
+};
+struct P44DA50 { int m402dba(int); };
+void S44DA50::f() {
+    L44DA50 p;
+    ext48BBDF(f14);
+    ext48BBDF(f18);
+    for (p.i = 0; p.i < 8; p.i++)
+        for (p.j = 0; p.j < 2; p.j++)
+            if (arr[p.i][p.j] != 0) ext48BBDF(arr[p.i][p.j]);
+    P44DA50* a = (P44DA50*)f90;
+    P44DA50* q = a;
+    q ? q->m402dba(1) : 0;
+    m401221();
+}
+
+struct S44DB3E {
+    int f0;
+    char pad4[0x10];
+    int f14;
+    int f18;
+    char pad1c[0x20];
+    int arr[8][2];
+    char pad7c[0x14];
+    int f90;
+    unsigned char f94;
+    void f();
+};
+struct L44DB3E {
+    unsigned short i;
+    unsigned short j;
+};
+void S44DB3E::f() {
+    L44DB3E local;
+    *(int*)((char*)this) = 0;
+    *(int*)((char*)this + 0x18) = 0;
+    *(int*)((char*)this + 0x14) = 0;
+    *(int*)((char*)this + 0x90) = 0;
+    for (local.i = 0; local.i < 4; local.i++)
+        *(int*)((char*)this + local.i * 4 + 4) = 0;
+    for (local.i = 0; local.i < 8; local.i++)
+        *(int*)((char*)this + local.i * 4 + 0x1c) = 0;
+    for (local.i = 0; local.i < 5; local.i++)
+        *(int*)((char*)this + local.i * 4 + 0x7c) = 0;
+    for (local.i = 0; local.i < 8; local.i++)
+        for (local.j = 0; local.j < 2; local.j++)
+            arr[local.i][local.j] = 0;
+    f94 = 0;
+}
+
 struct S440E19 {
     char pad[0x381];
     void f();
@@ -6680,6 +6744,22 @@ void S45324F::f(unsigned int n) {
     } else {
         for (local.i = 0; local.i < count; local.i++) arr[local.i] = 0;
     }
+}
+
+struct Obj45336F {
+    char pad[0x10];
+    Obj45336F(int);
+};
+struct S45336F {
+    void** arr;
+    unsigned int count;
+    int f(unsigned int, int);
+};
+int S45336F::f(unsigned int index, int arg) {
+    if (index >= count) return 0;
+    if (arr[index] != 0) return 0;
+    arr[index] = new Obj45336F(arg);
+    return 1;
 }
 
 struct E4C13D0 { int f0; int f4; char pad18[0x18]; };
