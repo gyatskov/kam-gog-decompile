@@ -52,18 +52,18 @@ Build/match with: check.bat <src.cpp> <out.obj> <ann.json>  (uses vc6pp_env.bat)
 
 **Phase 3**: Readable C/C++ code, still byte-exact output
 
-Current Progress: **1667 / 2110 game functions** matched byte-exact (see build/match_report.json).
+Current Progress: **1671 / 2110 game functions** matched byte-exact (see build/match_report.json).
 
 Of the 4387 total identified functions:
-  - 1667 matched byte-exact
-  - 443 game functions still to match
+  - 1671 matched byte-exact
+  - 439 game functions still to match
   - 328 CRT (byte-identical to libcmt, library code)
   - 1742 jmp-thunks + 191 import-jumps + 16 tiny stubs (linker artifacts, not hand-matchable)
 
 "Game functions" = matched + remaining real code = 2110 (excludes thunks/import-jumps/stubs/CRT).
 Recompute the breakdown with: `py tools/_census_full.py`
 
-All 764 manual-hint functions currently match; the former constant-first register-allocation
+All 768 manual-hint functions currently match; the former constant-first register-allocation
 blockers (`S491C25`, `S49297B`, `S49455F`, `S49461C`, `S490798`) are matched via VC6 inline
 `__asm` in `src/manual_hints.cpp`, as are the naked-asm map-clear loops `S412E21`/`S41312F`
 (see VC6_QUIRKS.md §6).
