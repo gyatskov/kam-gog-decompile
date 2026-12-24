@@ -4076,7 +4076,7 @@ void S46C2CF::f() {
 }
 
 extern "C" int __cdecl fnAbs490614(int);
-struct Rect490614 { int f0; int f4; int f8; int fc; void m48bc50(); void m48bc6e(int, int, int, int); void m48bcce(int, int); unsigned short m402699(); unsigned short m401c4e(); int m402b99(); int m401f19(); };
+struct Rect490614 { int f0; int f4; int f8; int fc; void m48bc50(); void m48bc6e(int, int, int, int); void m48bcce(int, int); unsigned short m402699(); unsigned short m401c4e(); int m402b99(); int m401f19(); int m4020bd(); int m401bef(void*); };
 struct S490614 {
     char pad0[4];
     unsigned char f4;
@@ -9118,4 +9118,172 @@ void* S497B7B::f(void* p1) {
     }
     f12 = p->f4;
     return (char*)p + 8;
+}
+
+// ---- 0x4393D3 ----
+struct O4393D3 { unsigned short m4023f6(); unsigned short m401d89(); };
+extern "C" O4393D3* __cdecl fn4019dd_4393D3(int);
+struct S4393D3 {
+    Rect490614* m4906b1(Rect490614*);
+    int m401870();
+    int f(int, int);
+};
+int S4393D3::f(int a, int b) {
+    int p;
+    O4393D3* q;
+    Rect490614 r;
+    Rect490614 s;
+    r.m48bc50();
+    r = *m4906b1(&s);
+    r.f4 = r.m4020bd();
+    if (!r.m401bef(&a)) return 0;
+    p = r.f0 + m401870();
+    q = fn4019dd_4393D3(0x83);
+    r.m48bc6e(p - q->m401d89() / 2, r.m4020bd() - q->m4023f6() / 2, q->m401d89(), q->m4023f6());
+    if (!r.m401bef(&a)) return 0;
+    return 1;
+}
+
+// ---- 0x46D4E5 ----
+struct E46D4E5 {
+    int f0;
+    int f4;
+    char f8[0x2c];
+    unsigned char f34;
+    int f35;
+    int f39;
+    char pad3d[5];
+};
+extern "C" unsigned int g56527c_46D4E5;
+extern "C" unsigned char g565280_46D4E5;
+extern "C" unsigned char g565281_46D4E5;
+extern "C" E46D4E5 g5650f0_46D4E5[];
+extern "C" void* __cdecl f499c40_46D4E5(void*, const void*, unsigned int);
+extern "C" void __cdecl f48bbdf_46D4E5(void*);
+struct X46D4E5 {
+    int m4015d7();
+    int m403071();
+    int m49659c(int, void**);
+};
+struct S46D4E5 {
+    char pad441[0x441];
+    X46D4E5* f441;
+    char* m40297d(int);
+    void m401db6();
+    void m401a69();
+    void f();
+};
+void S46D4E5::f() {
+    unsigned short p;
+    void* a;
+    E46D4E5* b;
+    g56527c_46D4E5 = 0;
+    g565280_46D4E5 = 1;
+    g565281_46D4E5 = 0;
+    b = &g5650f0_46D4E5[0];
+    for (p = 0; p < 6; p++, b++) {
+        b->f0 = 0;
+        b->f4 = 0;
+        b->f34 = p;
+        b->f35 = -1;
+        f499c40_46D4E5((void*)((char*)b + 8), m40297d(0x59), 0x18);
+    }
+    if (f441->m4015d7()) {
+        b = &g5650f0_46D4E5[0];
+        b->f0 = 1;
+        b->f39 = 1;
+        b->f4 = 1;
+        b->f34 = 0;
+        b->f35 = f441->m403071();
+        if (f441->m49659c(f441->m403071(), &a)) {
+            f499c40_46D4E5((void*)((char*)b + 8), a, 0x18);
+            f48bbdf_46D4E5(a);
+        }
+        m401db6();
+    }
+    m401a69();
+}
+
+// ---- 0x475D51 ----
+extern "C" int __cdecl f4a6740_475D51(const char*, const char*);
+struct S475D51 {
+    char pad45[0x45];
+    unsigned short f45;
+    unsigned short f47;
+    unsigned short f49;
+    void f();
+};
+void S475D51::f() {
+    int a;
+    unsigned short p;
+    if (((U475C44*)((char*)this + 0x4d))->m492e18()) {
+        p = 0;
+        do {
+            a = ((U475C44*)((char*)this + 0x4d))->m492f2b();
+            if (a && f4a6740_475D51((char*)this + 0x65, (char*)a) == 0) {
+                f47 = p;
+                if (f47 < f45) f45 = f47;
+                else if (f47 > f45 + f49) f45 = f47 - 1;
+                return;
+            }
+            p++;
+        } while (((U475C44*)((char*)this + 0x4d))->m492e75());
+    }
+}
+
+// ---- 0x4746B6 ----
+struct T4746B6 {
+    char pad0[4];
+    unsigned short f4;
+    int f6;
+    void m48d2fa(Rect490614*, int);
+};
+struct V4746B6 {
+    virtual void a();
+    virtual void b();
+    virtual void c();
+    virtual void v();
+};
+struct Q4746B6 { V4746B6* m4929cc(); };
+struct O4746B6_A {
+    void m4932da(R49086A*, int, int, char*);
+    void m493313(R49086A*, int, int, char*, unsigned short, unsigned short, int);
+};
+struct O4746B6_B {
+    O4746B6_A* f0;
+    int f4;
+    char pad8[8];
+    unsigned short f10;
+    unsigned short f12;
+};
+struct X4746B6 { int m401ec9(int); };
+extern "C" X4746B6* g566274_4746B6;
+struct S4746B6 {
+    char pad20[0x20];
+    char* f20;
+    Rect490614* m4906b1(Rect490614*);
+    R49086A m49086a(T4746B6*);
+    O4746B6_B* m49080b();
+    Q4746B6* m402d2e(T4746B6*, Rect490614*);
+    void f(T4746B6*);
+};
+void S4746B6::f(T4746B6* p0) {
+    R49086A p;
+    Rect490614 q;
+    O4746B6_B* b;
+    unsigned short s, c;
+    Rect490614 t;
+    q.m48bc50();
+    q = *m4906b1(&t);
+    m402d2e(p0, &q)->m4929cc()->v();
+    p0->m48d2fa(&q, g566274_4746B6->m401ec9(0));
+    if (f20) {
+        p = m49086a(p0);
+        b = m49080b();
+        if (b == 0) return;
+        c = b->f10;
+        s = b->f12;
+        if (b->f4) b->f0->m4932da(&p, 2, 3, f20);
+        else b->f0->m493313(&p, 2, 3, f20, c, s, 0);
+    }
 }
