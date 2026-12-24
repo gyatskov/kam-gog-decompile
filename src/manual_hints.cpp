@@ -9629,3 +9629,143 @@ void S416BA2::f(unsigned char a, unsigned char b, unsigned char c) {
     g4d34d0_416BA2->m402149(&p);
     ext401e3d_416ba2(&p);
 }
+
+struct G405A85 {
+    unsigned char m403314();
+    int m401d48();
+};
+extern "C" G405A85 g562628_405a85;
+struct E405A85 {
+    unsigned char f0; unsigned char f1;
+    int f2; int f6; int fa; int fe;
+};
+struct S405A85 {
+    unsigned short f0;
+    E405A85 arr2[0x1f4];
+    unsigned short f232a;
+    E405A85 arr232c[0x64];
+    int f(unsigned char, unsigned char, int, int, int, int);
+};
+int S405A85::f(unsigned char a0, unsigned char a1, int a2, int a3, int a4, int a5) {
+    E405A85* p;
+    if (a0 >= g562628_405a85.m403314()) return 0;
+    if (g562628_405a85.m401d48()) {
+        if (f232a >= 0x64) return 0;
+        p = &arr232c[f232a];
+        f232a++;
+    } else {
+        if (f0 >= 0x1f4) return 0;
+        p = &arr2[f0];
+        f0++;
+    }
+    p->f0 = a0;
+    p->f1 = a1;
+    p->f2 = a2;
+    p->f6 = a3;
+    p->fa = a4;
+    p->fe = a5;
+    return 1;
+}
+
+extern "C" unsigned char g558137_418916[];
+extern "C" unsigned char g561705_418916[];
+struct S418916 {
+    char pad5[5];
+    unsigned char f5;
+    int m401ea6();
+    unsigned char m402734();
+    unsigned char m401dac();
+    int m401b54();
+    int f();
+};
+int S418916::f() {
+    if (!m401ea6()) return 0;
+    if (f5 != 0xff && *(int*)(g558137_418916 + f5 * 0x63) == 0) return 0;
+    switch (g561705_418916[m402734() * 0x180 + m401dac() * 6]) {
+        case 0:
+        case 2:
+        case 3:
+        case 8:
+            return 1;
+    }
+    if (m401b54()) return 0;
+    return 0;
+}
+
+struct P417E9A {
+    int m402450();
+    unsigned char m402734();
+    unsigned char m401dac();
+    void m40293c(unsigned char);
+};
+struct G417E9A_D0 { P417E9A* m402cb1(unsigned char, unsigned char); };
+extern "C" G417E9A_D0* g4d34d0_417e9a;
+struct G417E9A_C4 { unsigned short m401f55(int); };
+extern "C" G417E9A_C4* g4d34c4_417e9a;
+extern "C" unsigned char g561705_417e9a[];
+extern "C" unsigned char g4bbf5c_417e9a[];
+extern "C" unsigned char g4bbf68_417e9a[];
+extern "C" unsigned char g4bbf74_417e9a[];
+struct S417E9A {
+    int f(unsigned char, unsigned char);
+};
+int S417E9A::f(unsigned char x, unsigned char y) {
+    unsigned char p;
+    P417E9A* a;
+    a = g4d34d0_417e9a->m402cb1(x, y);
+    if (!a->m402450()) return 0;
+    switch (g561705_417e9a[a->m402734() * 0x180 + a->m401dac() * 6]) {
+        case 0:
+        case 3:
+            p = g4bbf5c_417e9a[g4d34c4_417e9a->m401f55(0xc)];
+            break;
+        case 2:
+            p = g4bbf68_417e9a[g4d34c4_417e9a->m401f55(0xb)];
+            break;
+        case 8:
+            p = g4bbf74_417e9a[g4d34c4_417e9a->m401f55(4)];
+            break;
+        default:
+            return 0;
+    }
+    a->m40293c(p);
+    return 1;
+}
+
+struct E458EFA {
+    char pad8[8];
+    unsigned char f8;
+    int f9;
+    int fd;
+    char pad11[0x27];
+    int m40196f();
+    int m402ce3();
+    void m40259f();
+};
+extern "C" int ext48bbcd_458efa(int);
+extern "C" int ext40145b_458efa(int);
+extern "C" unsigned char g5650f8_458efa[];
+extern "C" int (__cdecl* fn568ab0_458efa)(int, int, void*, int);
+struct S458EFA {
+    int f(int*);
+};
+int S458EFA::f(int* arg0) {
+    unsigned short p;
+    E458EFA* a;
+    unsigned short b = 0x18;
+    a = (E458EFA*)((char*)this + 0x247);
+    p = 0;
+    for (; p < 4; p++, a++) {
+        if (a->m40196f()) {
+            if (a->m402ce3()) {
+                *arg0 = ext48bbcd_458efa(a->f9 + 0xc8 - b);
+                if (*arg0 != 0) {
+                    fn568ab0_458efa(*arg0, ext40145b_458efa(0x132), g5650f8_458efa + a->f8 * 0x42, b + a->fd);
+                }
+                a->m40259f();
+                if (*arg0 != 0) return 1;
+            }
+        }
+    }
+    return 0;
+}
