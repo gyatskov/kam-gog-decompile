@@ -9925,3 +9925,110 @@ void S4223EE::f() {
     }
 }
 
+// ---- 0x41A099 ----
+extern "C" double g4b3040_41a099;
+extern "C" double g4b3030_41a099;
+extern "C" int g4e2610_41a099[];
+extern "C" double sqrt(double);
+struct S41A099 {
+    void f();
+};
+void S41A099::f() {
+    unsigned short i;
+    for (i = 0; i < 0x100; i++) {
+        g4e2610_41a099[i] = (int)(sqrt((double)(i + 1)) * g4b3040_41a099 / g4b3030_41a099);
+    }
+    for (i = 0; i < 0x100; i++) {
+        g4e2610_41a099[0x1ff - i] = g4e2610_41a099[i];
+    }
+}
+
+// ---- 0x4073B0 ----
+extern "C" unsigned char g4bbd60_4073b0[];
+struct S4073B0 {
+    void f();
+};
+void S4073B0::f() {
+    unsigned short q;
+    unsigned short p;
+    for (q = 0; q < 0x1d; q++) {
+        for (p = 0; p < 0x1c; p++) {
+            ((unsigned char*)this + q * 0x1c)[p] = 5;
+        }
+    }
+    for (q = 0; q < 8; q++) {
+        *((unsigned char*)this + g4bbd60_4073b0[q * 3] * 0x1c + g4bbd60_4073b0[q * 3 + 1]) = g4bbd60_4073b0[q * 3 + 2];
+    }
+}
+
+// ---- 0x4123C8 ----
+struct P4123C8 {
+    char pad1[1];
+    unsigned char f1;
+    unsigned char f2;
+};
+extern "C" int abs(int);
+struct S4123C8 {
+    char pad8[8];
+    unsigned int f8;
+    unsigned int fc;
+    P4123C8* m402cb1(unsigned char, unsigned char);
+    void f(unsigned char, unsigned char);
+};
+void S4123C8::f(unsigned char x, unsigned char y) {
+    P4123C8* p;
+    int q;
+    int r;
+    int s;
+    if (x == 0 || x >= f8 - 1 || y >= fc - 1 || y == 0) return;
+    p = m402cb1(x, y);
+    s = p->f2 - m402cb1(x - 1, y)->f2;
+    q = p->f2 - m402cb1(x, y + 1)->f2;
+    r = (s + q) / 2;
+    if (abs(r) > 20) r = abs(r) / r * 20;
+    p->f1 = (unsigned char)(r * 100 / 125 + 16);
+}
+
+// ---- 0x4164DB ----
+struct P4164DB {
+    void m40236a();
+    void m402284(int);
+    void m40115e(int);
+};
+struct G4164DB {
+    int m401ef1(int, int);
+    P4164DB* m402cb1(unsigned char, unsigned char);
+};
+extern "C" G4164DB* g4d34d0_4164db;
+struct E4164DB {
+    char pad[0x698];
+    int m402392(int, int);
+};
+extern "C" E4164DB g4d3d30_4164db[];
+struct S4164DB {
+    void f(unsigned char, unsigned char, unsigned char);
+};
+void S4164DB::f(unsigned char x, unsigned char y, unsigned char z) {
+    Rect490614 p;
+    P4164DB* q;
+    int r;
+    int s;
+    E4164DB* t;
+    p.m48bc50();
+    t = &g4d3d30_4164db[z];
+    p.m48bc6e(x - 5, y - 5, 10, 10);
+    for (s = p.f4; s < p.fc; s++) {
+        for (r = p.f0; r < p.f8; r++) {
+            if (g4d34d0_4164db->m401ef1(r, s)) {
+                q = g4d34d0_4164db->m402cb1(r, s);
+                if (t->m402392(r - p.f0, s - p.f4)) {
+                    q->m40236a();
+                    q->m402284(0);
+                    q->m40115e(0xff);
+                }
+            }
+        }
+    }
+    ext401e3d_416ba2(&p);
+}
+
