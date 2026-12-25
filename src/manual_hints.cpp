@@ -11130,3 +11130,167 @@ unsigned short S40BEFE::f(int a0) {
     return p;
 }
 
+// ---- 0x41CE9F ----
+struct P41CE9F {
+    unsigned char f0;
+    unsigned char f1;
+    char pad2[0x17];
+    unsigned char f19[0x3c - 0x19];
+    int m403143();
+};
+struct G41CE9F_D0 {
+    unsigned short m402248();
+    P41CE9F* m40337d(int);
+};
+extern "C" G41CE9F_D0* g4d34c8_41ce9f;
+struct S41CE9F {
+    int f(unsigned char a0, unsigned char a1, unsigned char a2);
+};
+int S41CE9F::f(unsigned char a0, unsigned char a1, unsigned char a2) {
+    unsigned short r;
+    unsigned short q;
+    P41CE9F* p;
+    r = g4d34c8_41ce9f->m402248();
+    p = g4d34c8_41ce9f->m40337d(0);
+    if (a1 < 0x10) return 0;
+    for (q = 0; q <= r; q++, p = (P41CE9F*)((char*)p + 0x3c)) {
+        if (!p->m403143()) continue;
+        if (p->f0 != 0x15) continue;
+        if (p->f1 != a0) continue;
+        p->f19[a1] += a2;
+        return 1;
+    }
+    return 0;
+}
+
+// ---- 0x4466D0 ----
+struct R4466D0 {
+    unsigned char m40340e();
+};
+struct G4466D0_E8 {
+    int m4026fd(unsigned char, unsigned char, int, int, int, int);
+};
+extern "C" G4466D0_E8* g4d34e8_4466d0;
+extern "C" unsigned char g4c03b0_4466d0[];
+struct S4466D0 {
+    char pad0[0x43];
+    unsigned char f43;
+    char pad44[0x29d - 0x44];
+    R4466D0* arr29d[1];
+    void f(unsigned char a0, unsigned char a1);
+};
+void S4466D0::f(unsigned char a0, unsigned char a1) {
+    unsigned char p;
+    unsigned char q;
+    unsigned char r;
+    switch (a0) {
+    case 10:
+        r = g4c03b0_4466d0[a1 * 8 + 7];
+        p = g4c03b0_4466d0[a1 * 8 + 6];
+        break;
+    case 11:
+        r = g4c03b0_4466d0[a1 * 8 + 0x37];
+        p = g4c03b0_4466d0[a1 * 8 + 0x36];
+        break;
+    case 12:
+        r = g4c03b0_4466d0[a1 * 8 + 0x67];
+        p = g4c03b0_4466d0[a1 * 8 + 0x66];
+        break;
+    case 13:
+        r = g4c03b0_4466d0[a1 * 8 + 0x97];
+        p = g4c03b0_4466d0[a1 * 8 + 0x96];
+        break;
+    default:
+        return;
+    }
+    if (arr29d[a1] == 0) return;
+    q = arr29d[a1]->m40340e();
+    g4d34e8_4466d0->m4026fd(f43, 0x1b, r, p, q, 0);
+}
+
+// ---- 0x4973BC ----
+extern "C" __declspec(dllimport) unsigned int __stdcall mciSendCommandA(unsigned int, unsigned int, unsigned int, unsigned int);
+struct Open4973BC {
+    unsigned int dwCallback;
+    unsigned int wDeviceID;
+    void* lpstrDeviceType;
+    char* lpstrElementName;
+    void* lpstrAlias;
+};
+struct Play4973BC {
+    unsigned int dwCallback;
+    unsigned int dwFrom;
+    unsigned int dwTo;
+};
+extern "C" char g4cd334_4973bc[];
+struct S4973BC {
+    unsigned int f0;
+    char* f4;
+    void* f8;
+    unsigned int f0c;
+    int m497870();
+    int m497499();
+    int f();
+};
+int S4973BC::f() {
+    Open4973BC p;
+    Play4973BC q;
+    int r;
+    if (!m497870()) return 0;
+    if (f4 == 0) return 0;
+    m497499();
+    p.dwCallback = f0;
+    p.lpstrDeviceType = (void*)0x20b;
+    p.lpstrElementName = f4;
+    p.lpstrAlias = g4cd334_4973bc;
+    r = mciSendCommandA(0, 0x803, 0x3200, (unsigned int)&p);
+    if (r != 0) {
+        f0c = 0xfff;
+        return 0;
+    }
+    f0c = p.wDeviceID;
+    q.dwCallback = (unsigned short)f0;
+    if (mciSendCommandA(f0c, 0x806, 1, (unsigned int)&q) != 0) {
+        mciSendCommandA(f0c, 0x804, 0, 0);
+        f0c = 0xfff;
+        return 0;
+    }
+    return 1;
+}
+
+// ---- 0x468BF0 ----
+struct P468BF0_441 { int m4015d7(); int m403071(); };
+struct Q468BF0_46a { void m490798(int); };
+struct S468BF0 {
+    char pad0[0x441];
+    P468BF0_441* f441;
+    char pad445[0x25];
+    Q468BF0_46a* f46a;
+    void f();
+};
+extern "C" char g565129_468bf0[];
+extern "C" char g5650f0_468bf0[];
+extern "C" char g565125_468bf0[];
+void S468BF0::f() {
+    int p;
+    unsigned short q;
+    unsigned short r;
+    p = 0;
+    r = 0;
+    f46a->m490798(0);
+    if (!f441->m4015d7()) return;
+    for (q = 0; q < 6; q++) {
+        if (*(int*)(g565129_468bf0 + q * 0x42) != 0) {
+            if (*(int*)(g5650f0_468bf0 + q * 0x42) != 0) {
+                r++;
+                if (*(int*)(g5650f0_468bf0 + q * 0x42 + 4) != 0) {
+                    if (*(int*)(g565125_468bf0 + q * 0x42) == f441->m403071()) {
+                        p = 1;
+                    }
+                }
+            }
+        }
+    }
+    f46a->m490798(r > 1 && p != 0);
+}
+
