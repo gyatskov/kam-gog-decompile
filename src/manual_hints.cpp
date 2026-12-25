@@ -10937,3 +10937,196 @@ void S4206C6::f(unsigned char a0, unsigned char a1, unsigned short a2, unsigned 
     }
 }
 
+// ---- 0x47C224 ----
+struct P47C224 { unsigned char f0; unsigned char m402b7b(); };
+struct G47C224_CC { P47C224* m401023(unsigned short); };
+extern "C" G47C224_CC* g4d34cc_47c224;
+extern "C" unsigned char g5661e0_47c224;
+struct T47C224 {
+    char pad0[7];
+    unsigned short f7;
+    char pad9[2];
+    unsigned short fb;
+    int m401843(unsigned char);
+    unsigned char m401028();
+    unsigned char m401b1d();
+    int m4030c1();
+};
+struct S47C224 {
+    static int f(T47C224* a0);
+};
+int S47C224::f(T47C224* a0) {
+    unsigned char p;
+    if (a0->m401843(g5661e0_47c224)) return 0;
+    if (a0->m401028() == g5661e0_47c224) return 0;
+    p = a0->m401b1d();
+    if (p < 0x98) return 0;
+    if (p >= 0x9c) return 0;
+    if (a0->f7 != 0xffff && g4d34cc_47c224->m401023(a0->f7)->f0 == 9 &&
+        g4d34cc_47c224->m401023(a0->f7)->m402b7b() == 8)
+        return 0;
+    return a0->m4030c1();
+}
+
+// ---- 0x416779 ----
+struct Rect490614_41779 {
+    int f0;
+    int f4;
+    int f8;
+    int fc;
+    void m48bc50();
+    void m48bc6e(int, int, int, int);
+};
+struct P416779 {
+    char pad0[2];
+    unsigned char f2;
+};
+struct G416779_D0 { P416779* m402cb1(unsigned char, unsigned char); };
+extern "C" G416779_D0* g4d34d0_416779;
+struct E416779 {
+    char pad[0x698];
+    int m40282e(int, int);
+};
+extern "C" E416779 g4d3d30_416779[];
+struct S416779 {
+    unsigned char f(unsigned char a0, unsigned char a1, unsigned char a2);
+};
+unsigned char S416779::f(unsigned char a0, unsigned char a1, unsigned char a2) {
+    Rect490614_41779 p;
+    int q;
+    int r;
+    int s;
+    int t;
+    E416779* u;
+    p.m48bc50();
+    u = &g4d3d30_416779[a2];
+    p.m48bc6e(a0 - 5, a1 - 5, 10, 10);
+    q = 0;
+    s = 0;
+    for (t = p.f4; t < p.fc; t++) {
+        for (r = p.f0; r < p.f8; r++) {
+            if (u->m40282e(r - p.f0, t - p.f4)) {
+                q += g4d34d0_416779->m402cb1(r, t)->f2;
+                s++;
+            }
+        }
+    }
+    if (s == 0) return 0;
+    return q / s;
+}
+
+// ---- 0x4818EC ----
+struct R4818EC {
+    char pad0[0x10];
+    unsigned char f10;
+    unsigned char f11;
+};
+struct G4818EC_562628 {
+    R4818EC* m4024e1(unsigned char);
+    int m402630(unsigned char, unsigned char);
+};
+extern "C" G4818EC_562628 g562628_4818ec;
+struct H4818EC {
+    unsigned char f0;
+    unsigned char f1;
+    void m4025f4(H4818EC*);
+    void m403080(unsigned char, unsigned char);
+    int m401424(unsigned char);
+    void m401681(unsigned char);
+};
+extern "C" H4818EC* g4d34e4_4818ec;
+struct T4818EC {
+    unsigned char f0;
+    unsigned char f1;
+    char pad2[0xa];
+    void m4025f4(H4818EC*);
+    void m403080(unsigned char, unsigned char);
+    int m401424(unsigned char);
+    void m401681(unsigned char);
+    unsigned int m402130(unsigned char, unsigned char);
+};
+struct Q4818EC {
+    int f0;
+    char pad4[0xc];
+    unsigned char f10;
+    unsigned char f11;
+    char pad12[0x3fe - 0x12];
+};
+struct G4818EC_D0 { unsigned short m401983(unsigned char); };
+extern "C" G4818EC_D0* g4d34b4_4818ec;
+struct G4818EC_BC { unsigned short m4029e1(unsigned char); };
+extern "C" G4818EC_BC* g4d34bc_4818ec;
+struct S4818EC {
+    unsigned char f0;
+    unsigned char f();
+};
+unsigned char S4818EC::f() {
+    unsigned char u;
+    T4818EC r;
+    unsigned short s;
+    Q4818EC* t;
+    unsigned int q;
+    unsigned int p;
+    r.m4025f4(g4d34e4_4818ec);
+    q = 0xffffffff;
+    u = 0xff;
+    r.m403080(((G4818EC_562628*)&g562628_4818ec)->m4024e1(f0)->f10,
+               ((G4818EC_562628*)&g562628_4818ec)->m4024e1(f0)->f11);
+    t = (Q4818EC*)((G4818EC_562628*)&g562628_4818ec)->m4024e1(0);
+    for (s = 0; s < 6; s++, t = (Q4818EC*)((char*)t + 0x3fe)) {
+        if (t->f0 != 0) {
+            if ((unsigned char)s != f0) {
+                if (!((G4818EC_562628*)&g562628_4818ec)->m402630(f0, s)) {
+                    if (((G4818EC_D0*)g4d34b4_4818ec)->m401983(s) > 0 ||
+                        ((G4818EC_BC*)g4d34bc_4818ec)->m4029e1(s) > 0) {
+                        p = r.m402130(t->f10, t->f11);
+                        if (p < q) {
+                            q = p;
+                            u = s;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return u;
+}
+
+// ---- 0x40BEFE ----
+struct P40BEFE;
+struct G40BEFE_CC { P40BEFE* m401023(unsigned short); };
+extern "C" G40BEFE_CC* g4d34cc_40befe;
+struct P40BEFE {
+    char pad0[0x14];
+    unsigned short f14;
+    char pad16[0xe];
+    unsigned short f24;
+    int m40139d();
+};
+struct S40BEFE {
+    char pad0[8];
+    unsigned short f8;
+    char padA[0x19];
+    unsigned short f23;
+    char pad25[1];
+    unsigned short f(int a0);
+};
+unsigned short S40BEFE::f(int a0) {
+    unsigned short p;
+    P40BEFE* q;
+    p = f23;
+    if (p == 0xffff) return 0xffff;
+    q = g4d34cc_40befe->m401023(p);
+    while (1) {
+        if (q->f14 == f8) {
+            if (a0 != 0) {
+                if (q->m40139d()) break;
+            } else break;
+        }
+        p = q->f24;
+        if (p == 0xffff) return 0xffff;
+        q = g4d34cc_40befe->m401023(p);
+    }
+    return p;
+}
+
