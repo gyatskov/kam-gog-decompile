@@ -11294,3 +11294,248 @@ void S468BF0::f() {
     f46a->m490798(r > 1 && p != 0);
 }
 
+// ---- 0x4515C5 ----
+extern "C" void* ext48bbcd_4515c5(int);
+extern "C" void fn401c5d();
+extern "C" void fn4034b3();
+struct S4515C5 {
+    char pad0[0x20];
+    unsigned short f20;
+    unsigned short f22;
+    int* f24;
+    unsigned short* f28;
+    int* f2c;
+    void m401258();
+    void m40349f(int, int, void*, void*);
+    void f(unsigned short a0, unsigned short a1);
+};
+void S4515C5::f(unsigned short a0, unsigned short a1) {
+    unsigned short p;
+    m401258();
+    f20 = a0;
+    f22 = a1;
+    m40349f(f20, 0x1a, (void*)fn401c5d, (void*)fn4034b3);
+    f24 = (int*)ext48bbcd_4515c5(f22 * 4);
+    for (p = 0; p < f22; p++) f24[p] = 0;
+    f28 = (unsigned short*)ext48bbcd_4515c5(f22 * 2);
+    for (p = 0; p < f22; p++) f28[p] = 0xffff;
+    f2c = (int*)ext48bbcd_4515c5(f22 * 4);
+    for (p = 0; p < f22; p++) f2c[p] = 0;
+}
+
+// ---- 0x41971D ----
+struct Rect41971D {
+    int f0;
+    int f4;
+    int f8;
+    int fc;
+    void m48bc50();
+    void m48bc6e(int, int, int, int);
+};
+struct P41971D {
+    void m402612();
+    void m40312a(int);
+    void m402e2d();
+};
+struct G41971D_D0 {
+    P41971D* m402cb1(unsigned char, unsigned char, unsigned char, int);
+    P41971D* m402cb1(unsigned char, unsigned char, unsigned char);
+};
+extern "C" G41971D_D0* g4d34d0_41971d;
+struct E41971D {
+    char pad0[0x590];
+    signed char f590;
+    signed char f591;
+    char pad592[0x698 - 0x592];
+    int m40282e(int, int);
+};
+extern "C" E41971D g4d3d30_41971d[];
+struct G41971D_562628 {
+    unsigned char m401b2c();
+};
+extern "C" G41971D_562628 g562628_41971d;
+struct S41971D {
+    int f(unsigned char a0, unsigned char a1, unsigned char a2, unsigned char a3, int a4);
+};
+int S41971D::f(unsigned char a0, unsigned char a1, unsigned char a2, unsigned char a3, int a4) {
+    Rect41971D p;
+    E41971D* q;
+    P41971D* r;
+    int s;
+    int t;
+    p.m48bc50();
+    q = &g4d3d30_41971d[a2];
+    p.m48bc6e(a0 - 5 - q->f590, a1 - 5 - q->f591, 10, 10);
+    for (t = p.f4; t < p.fc; t++) {
+        for (s = p.f0; s < p.f8; s++) {
+            if (q->m40282e(s - p.f0, t - p.f4)) {
+                if (a4 != 0) {
+                    r = g4d34d0_41971d->m402cb1((unsigned char)s, (unsigned char)t, a3, 2);
+                    r->m402612();
+                    if (a3 == g562628_41971d.m401b2c()) r->m40312a(0xff);
+                } else {
+                    g4d34d0_41971d->m402cb1((unsigned char)s, (unsigned char)t, a3)->m402e2d();
+                }
+            }
+        }
+    }
+    return 1;
+}
+
+// ---- 0x40EDC0 ----
+struct P40EDC0 {
+    int m401ea6();
+};
+struct G40EDC0_D0 {
+    P40EDC0* m402cb1(unsigned char, unsigned char);
+};
+extern "C" G40EDC0_D0* g4d34d0_40edc0;
+struct S40EDC0 {
+    char pad0[0x590];
+    signed char f590;
+    signed char f591;
+    int m40282e(unsigned short, unsigned short);
+    int f(unsigned char* a0, unsigned char* a1, unsigned short a2);
+};
+int S40EDC0::f(unsigned char* a0, unsigned char* a1, unsigned short a2) {
+    P40EDC0* p;
+    unsigned short q;
+    unsigned short r;
+    unsigned char s;
+    unsigned char t;
+    unsigned short u;
+    r = 0;
+    for (u = 0; u < 10; u++) {
+        for (q = 0; q < 10; q++) {
+            if (m40282e(q, u)) {
+                if (r == a2) {
+                    s = *a0 + q - 5 - f590;
+                    t = *a1 + u - 5 - f591;
+                    p = g4d34d0_40edc0->m402cb1(s, t);
+                    if (!p->m401ea6()) return 0;
+                    *a0 = s;
+                    *a1 = t;
+                    return 1;
+                }
+                r++;
+            }
+        }
+    }
+    return 0;
+}
+
+// ---- 0x492614 ----
+extern "C" void h492e18_492614();
+extern "C" void h492f2b0_492614();
+extern "C" void h492e75_492614();
+extern "C" void h492e38_492614();
+extern "C" void h492f2b1_492614();
+extern "C" void h492eac_492614();
+struct S492614 {
+    void f(int a0);
+};
+__declspec(naked) void S492614::f(int a0) {
+    __asm {
+        push ebp
+        mov ebp, esp
+        sub esp, 0xc
+        mov dword ptr [ebp-8], ecx
+        mov eax, dword ptr [ebp-8]
+        cmp dword ptr [eax+0x28], 0
+        je Lafterv_492614
+        mov ecx, dword ptr [ebp+8]
+        push ecx
+        mov edx, dword ptr [ebp-8]
+        mov eax, dword ptr [edx]
+        mov ecx, dword ptr [ebp-8]
+        call dword ptr [eax+0xc]
+        mov ecx, dword ptr [ebp-8]
+        mov dword ptr [ecx+0x28], 0
+    Lafterv_492614:
+        mov ecx, dword ptr [ebp-8]
+        add ecx, 0x18
+        call h492e18_492614
+        and eax, 0xff
+        test eax, eax
+        je Lafter1_492614
+    Lloop1_492614:
+        mov ecx, dword ptr [ebp-8]
+        add ecx, 0x18
+        call h492f2b0_492614
+        mov dword ptr [ebp-4], eax
+        mov edx, 0x20
+        mov eax, dword ptr [ebp-4]
+        xor ecx, ecx
+        mov cx, word ptr [eax+0x15]
+        and ecx, edx
+        test ecx, ecx
+        je Lnext1_492614
+        mov edx, dword ptr [ebp+8]
+        push edx
+        mov eax, dword ptr [ebp-4]
+        mov edx, dword ptr [eax]
+        mov ecx, dword ptr [ebp-4]
+        call dword ptr [edx+4]
+        mov eax, 0x80
+        mov ecx, dword ptr [ebp-4]
+        xor edx, edx
+        mov dx, word ptr [ecx+0x15]
+        and edx, eax
+        test edx, edx
+        je Lelse1_492614
+        mov eax, 0x80
+        not eax
+        mov ecx, dword ptr [ebp-4]
+        xor edx, edx
+        mov dx, word ptr [ecx+0x15]
+        and edx, eax
+        mov eax, dword ptr [ebp-4]
+        mov word ptr [eax+0x15], dx
+        jmp Lnext1_492614
+    Lelse1_492614:
+        mov ecx, 0x20
+        not ecx
+        mov edx, dword ptr [ebp-4]
+        xor eax, eax
+        mov ax, word ptr [edx+0x15]
+        and eax, ecx
+        mov ecx, dword ptr [ebp-4]
+        mov word ptr [ecx+0x15], ax
+    Lnext1_492614:
+        mov ecx, dword ptr [ebp-8]
+        add ecx, 0x18
+        call h492e75_492614
+        and eax, 0xff
+        test eax, eax
+        jne Lloop1_492614
+    Lafter1_492614:
+        mov ecx, dword ptr [ebp-8]
+        add ecx, 0xc
+        call h492e38_492614
+        and eax, 0xff
+        test eax, eax
+        je Lend_492614
+    Lloop2_492614:
+        mov edx, dword ptr [ebp+8]
+        push edx
+        mov ecx, dword ptr [ebp-8]
+        add ecx, 0xc
+        call h492f2b1_492614
+        mov dword ptr [ebp-0xc], eax
+        mov eax, dword ptr [ebp-0xc]
+        mov edx, dword ptr [eax]
+        mov ecx, dword ptr [ebp-0xc]
+        call dword ptr [edx+4]
+        mov ecx, dword ptr [ebp-8]
+        add ecx, 0xc
+        call h492eac_492614
+        and eax, 0xff
+        test eax, eax
+        jne Lloop2_492614
+    Lend_492614:
+        mov esp, ebp
+        pop ebp
+        ret 4
+    }
+}
+
