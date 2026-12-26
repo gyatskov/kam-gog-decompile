@@ -11539,3 +11539,351 @@ __declspec(naked) void S492614::f(int a0) {
     }
 }
 
+
+struct S4779E5 {
+    int m4019ab(int);
+    int m4021d0(unsigned short);
+    int m4927aa(unsigned short, unsigned short, int);
+    char pad[0x4f];
+    unsigned short f4f;
+    int f(unsigned short a0, unsigned short a1, int a2);
+};
+
+extern "C" unsigned char g4b7058_4779e5[];
+extern "C" int ext401f3c_4779e5(unsigned char, int);
+
+int S4779E5::f(unsigned short a0, unsigned short a1, int a2)
+{
+    switch (a1) {
+    case 9:
+        if (a0 >= 0xc350 && a0 < 0xc380) {
+            m4019ab(ext401f3c_4779e5(g4b7058_4779e5[a0], a2));
+        } else {
+            switch (a0) {
+            case 0xc3b5:
+            case 0xc3b7:
+            case 0xc3b8:
+            case 0xc3b9:
+            case 0xc3ba:
+            case 0xc3bb:
+            case 0xc3bc:
+            case 0xc3bd:
+                m4021d0(a0);
+                break;
+            case 0xc3b4:
+            case 0xc3b6:
+                a0 = f4f;
+            default:
+                return m4927aa(a0, a1, a2);
+            }
+        }
+        break;
+    default:
+        return m4927aa(a0, a1, a2);
+    }
+    return 1;
+}
+
+#pragma pack(1)
+struct V4884FB {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34(int, int);
+};
+
+struct S4884FB {
+    void m402c43(int);
+    void m402009(int);
+    char pad[0x3f0];
+    int f3f0;
+    int f3f4;
+    char pad2[0xbd0 - 0x3f8];
+    int fbd0;
+    int f(int a0, int a1);
+};
+#pragma pack()
+
+extern "C" V4884FB* g5662bc_4884fb;
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned int);
+
+int S4884FB::f(int a0, int a1)
+{
+    int p;
+    int q;
+    p = 7;
+    m402c43(0);
+    if (f3f0 == 4) {
+        p = 2;
+    } else {
+        fbd0 = 8;
+    }
+    m402009(0);
+    q = 0xea60;
+    g5662bc_4884fb->v34(a0, a1);
+    while (p == 7 && q > 0) {
+        Sleep(200);
+        q -= 200;
+        m402c43(0);
+        switch (fbd0) {
+        case 0:
+            p = 0;
+            break;
+        case 1:
+            p = f3f4;
+            break;
+        case 2:
+            p = 2;
+            break;
+        }
+        m402009(0);
+    }
+    m402c43(0);
+    fbd0 = 7;
+    m402009(0);
+    return p;
+}
+
+#pragma pack(1)
+struct P4658E6 {
+    void m4913c4();
+    void m491361();
+    void m491320();
+};
+
+struct Q4658E6 {
+    Q4658E6* m402c70(int, int, int, int);
+    void m48c021();
+};
+
+struct G4658E6_566288 {
+    P4658E6* m401ad2(int);
+};
+
+struct S4658E6 {
+    char pad[0x373];
+    int f373;
+    char pad2[0x37c - 0x377];
+    unsigned int f37c;
+    char pad3[0x384 - 0x380];
+    int f384;
+    char pad4[0x3b8 - 0x388];
+    Q4658E6* f3b8;
+    char pad5[0x4fa - 0x3bc];
+    int f4fa;
+    int f4fe;
+    void m48f872(int);
+    void f(int a0);
+};
+#pragma pack()
+
+extern "C" G4658E6_566288* g566288_4658e6;
+
+void S4658E6::f(int a0)
+{
+    g566288_4658e6->m401ad2(a0)->m4913c4();
+    if (f384 != 0) {
+        switch (f373) {
+        case 13:
+        case 14:
+            break;
+        case 9:
+        case 10:
+            f3b8->m402c70(6, a0, 0, 0)->m48c021();
+            break;
+        case 11:
+            if (f37c >= 0x64) {
+                f3b8->m402c70(0x13, a0, 0, 0)->m48c021();
+            } else {
+                f3b8->m402c70(0xb, a0, 0, 0)->m48c021();
+                f3b8->m402c70(0xe, a0, f4fa, f4fe)->m48c021();
+            }
+            break;
+        default:
+            f3b8->m402c70(1, a0, 0, 0)->m48c021();
+            break;
+        }
+        f384 = 0;
+    }
+    m48f872(a0);
+    g566288_4658e6->m401ad2(a0)->m491361();
+    g566288_4658e6->m401ad2(a0)->m491320();
+}
+
+// ---- 0x4943F8 ----
+extern "C" void h4906b1_4943f8();
+extern "C" void h499385_4943f8();
+extern "C" void h48c0ff_4943f8();
+extern "C" void h48c845_4943f8();
+struct S4943F8 {
+    void f(int a0);
+};
+__declspec(naked) void S4943F8::f(int a0) {
+    __asm {
+        push ebp
+        mov ebp, esp
+        sub esp, 0x38
+        mov dword ptr [ebp-0x34], ecx
+        lea eax, [ebp-0x10]
+        push eax
+        mov ecx, dword ptr [ebp-0x34]
+        call h4906b1_4943f8
+        mov ecx, dword ptr [ebp-0x34]
+        xor edx, edx
+        mov dl, byte ptr [ecx+0x28]
+        and edx, 0x80
+        test edx, edx
+        jne L494451_4943f8
+        mov eax, dword ptr [ebp-0x34]
+        mov cl, byte ptr [eax+4]
+        mov byte ptr [ebp-0x11], cl
+        mov edx, dword ptr [ebp-0x18]
+        mov dword ptr [ebp-0x38], edx
+        mov eax, dword ptr [ebp-0x34]
+        mov ecx, dword ptr [eax+0x1c]
+        mov dword ptr [ebp-0x38], ecx
+        mov dl, byte ptr [ebp-0x11]
+        push edx
+        mov eax, dword ptr [ebp-0x34]
+        add eax, 5
+        push eax
+        mov ecx, dword ptr [ebp+8]
+        push ecx
+        mov edx, dword ptr [ebp-0x38]
+        mov eax, dword ptr [edx]
+        mov ecx, dword ptr [ebp-0x38]
+        call dword ptr [eax+8]
+    L494451_4943f8:
+        mov ecx, 4
+        mov edx, dword ptr [ebp-0x34]
+        xor eax, eax
+        mov ax, word ptr [edx+0x15]
+        and eax, ecx
+        test eax, eax
+        jne L494559_4943f8
+        mov ecx, dword ptr [ebp-0x34]
+        cmp dword ptr [ecx+0x20], 0
+        je L494559_4943f8
+        mov edx, dword ptr [ebp-0x34]
+        xor eax, eax
+        mov al, byte ptr [edx+0x28]
+        and eax, 0x1f
+        cmp eax, 1
+        jne L4944d9_4943f8
+        mov ecx, dword ptr [ebp-4]
+        sub ecx, dword ptr [ebp-0xc]
+        push ecx
+        call h499385_4943f8
+        add esp, 4
+        shr eax, 1
+        add eax, dword ptr [ebp-0xc]
+        mov dword ptr [ebp-0x1c], eax
+        mov edx, dword ptr [ebp-8]
+        sub edx, dword ptr [ebp-0x10]
+        push edx
+        call h499385_4943f8
+        add esp, 4
+        shr eax, 1
+        mov ecx, dword ptr [ebp-0x10]
+        add ecx, eax
+        mov dword ptr [ebp-0x20], ecx
+        mov edx, dword ptr [ebp-0x34]
+        mov eax, dword ptr [edx+0x24]
+        push eax
+        mov ecx, dword ptr [ebp-0x1c]
+        push ecx
+        mov edx, dword ptr [ebp-0x20]
+        push edx
+        mov eax, dword ptr [ebp+8]
+        push eax
+        mov ecx, dword ptr [ebp-0x34]
+        mov ecx, dword ptr [ecx+0x20]
+        call h48c0ff_4943f8
+        jmp L494559_4943f8
+    L4944d9_4943f8:
+        mov edx, dword ptr [ebp-0x34]
+        xor eax, eax
+        mov al, byte ptr [edx+0x28]
+        and eax, 0x1f
+        cmp eax, 2
+        jne L494535_4943f8
+        mov ecx, dword ptr [ebp-8]
+        sub ecx, dword ptr [ebp-0x10]
+        push ecx
+        call h499385_4943f8
+        add esp, 4
+        mov dword ptr [ebp-0x24], eax
+        mov edx, dword ptr [ebp-0xc]
+        mov dword ptr [ebp-0x28], edx
+        mov eax, dword ptr [ebp-0x10]
+        mov dword ptr [ebp-0x2c], eax
+        mov ecx, dword ptr [ebp-4]
+        sub ecx, dword ptr [ebp-0xc]
+        push ecx
+        call h499385_4943f8
+        add esp, 4
+        push eax
+        mov dx, word ptr [ebp-0x24]
+        push edx
+        mov eax, dword ptr [ebp-0x28]
+        push eax
+        mov ecx, dword ptr [ebp-0x2c]
+        push ecx
+        mov edx, dword ptr [ebp+8]
+        push edx
+        mov eax, dword ptr [ebp-0x34]
+        mov ecx, dword ptr [eax+0x20]
+        call h48c845_4943f8
+        jmp L494559_4943f8
+    L494535_4943f8:
+        mov ecx, dword ptr [ebp-0xc]
+        mov dword ptr [ebp-0x30], ecx
+        mov edx, dword ptr [ebp-0x34]
+        mov eax, dword ptr [edx+0x24]
+        push eax
+        mov ecx, dword ptr [ebp-0x30]
+        push ecx
+        mov edx, dword ptr [ebp-0x10]
+        push edx
+        mov eax, dword ptr [ebp+8]
+        push eax
+        mov ecx, dword ptr [ebp-0x34]
+        mov ecx, dword ptr [ecx+0x20]
+        call h48c0ff_4943f8
+    L494559_4943f8:
+        mov esp, ebp
+        pop ebp
+        ret 4
+    }
+}
