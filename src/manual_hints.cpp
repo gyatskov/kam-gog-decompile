@@ -11887,3 +11887,220 @@ __declspec(naked) void S4943F8::f(int a0) {
         ret 4
     }
 }
+
+// ---- 0x4237A4 ----
+struct P4237A4 {
+    unsigned char m4022cf();
+    unsigned char m402446();
+    void m40124e();
+    char pad[0xa];
+    unsigned short arr[0x50];
+};
+
+struct G4237A4_4D34B4 {
+    P4237A4* m401816(unsigned short);
+    void m40141f(unsigned short*);
+};
+
+struct G4237A4_562628 {
+    void m4015e1(unsigned short);
+};
+
+struct S4237A4 {
+    unsigned char f0;
+    unsigned char f1;
+    int m402dab(unsigned short);
+    void m40124e();
+    int f(unsigned short a0);
+};
+
+extern "C" G4237A4_4D34B4* g4d34b4_4237a4;
+static G4237A4_562628 g562628_4237a4;
+
+int S4237A4::f(unsigned short a0)
+{
+    P4237A4* r;
+    int q;
+    unsigned short p;
+    r = g4d34b4_4237a4->m401816(a0);
+    if (f1 != r->m4022cf()) return 0;
+    if (f0 != r->m402446()) return 0;
+    q = 1;
+    for (p = 0; p < 0x50; p++) {
+        if (r->arr[p] == 0xffff) break;
+        if (!m402dab(r->arr[p])) q = 0;
+    }
+    if (q != 0) {
+        g562628_4237a4.m4015e1(a0);
+        g4d34b4_4237a4->m40141f(&a0);
+    } else {
+        r->m40124e();
+    }
+    m40124e();
+    return 1;
+}
+
+// ---- 0x493B37 ----
+struct P493B37 {
+    unsigned short f0;
+};
+
+struct S493B37 {
+    unsigned short f0;
+    char pad2[2];
+    unsigned short f4;
+    char pad6[2];
+    P493B37* table[256];
+    unsigned short f(unsigned short a0, char* a1);
+};
+
+unsigned short S493B37::f(unsigned short a0, char* a1)
+{
+    unsigned short p;
+    char* q;
+    unsigned short r;
+    r = 0;
+    p = 0;
+    q = a1;
+    while (*q != 0) {
+        switch (*q) {
+        case ' ':
+            p += f0;
+            break;
+        case '|':
+            r++;
+            return r;
+        case '~':
+            break;
+        default:
+            if (table[(unsigned char)*q] != 0) {
+                unsigned short s;
+                s = table[(unsigned char)*q]->f0;
+                p += s;
+            }
+            p += f4;
+            break;
+        }
+        if (p > a0) return r;
+        q++;
+        r++;
+    }
+    return 0xffff;
+}
+
+// ---- 0x42E520 ----
+struct P42E520 {
+    unsigned char f0;
+    char pad1[0x23];
+    unsigned short f24;
+    char pad2[0x2f - 0x26];
+    unsigned short f2f;
+    int m403210();
+    unsigned char m4021da();
+    unsigned char m402b7b();
+    void m4024f5();
+};
+
+struct G42E520_4D34B8 {
+    void m402e87(unsigned short*);
+};
+
+struct S42E520 {
+    unsigned short m402248();
+    P42E520* m401023(int);
+    void f(unsigned short a0);
+};
+
+extern "C" G42E520_4D34B8* g4d34b8_42e520;
+
+void S42E520::f(unsigned short a0)
+{
+    P42E520* r;
+    unsigned short q;
+    unsigned short p;
+    r = m401023(0);
+    q = m402248();
+    for (p = 0; p <= q; p++, r = (P42E520*)((char*)r + 0x3a)) {
+        if (!r->m403210()) continue;
+        if (r->f0 != 9) continue;
+        if (r->m4021da() != 5) continue;
+        if (r->f2f != a0) continue;
+        r->f2f = 0xffff;
+        if (r->m402b7b() == 1) {
+            if (r->f24 != 0xffff) {
+                g4d34b8_42e520->m402e87(&r->f24);
+            }
+        }
+        r->m4024f5();
+    }
+}
+
+// ---- 0x467939 ----
+#pragma pack(1)
+struct A467939 {
+    char pad[4];
+    unsigned short f4;
+    int f6;
+};
+
+struct B467939 {
+    int f0;
+    int f4;
+    unsigned short m402699();
+    unsigned short m401c4e();
+};
+
+struct L467939 {
+    unsigned short f0;
+    unsigned short f2;
+    unsigned short f4;
+    int f6;
+};
+
+struct Q467939 {
+    Q467939* m402c70(int, L467939*, int, int);
+    void m48c021();
+};
+
+struct S467939 {
+    char pad[0x373];
+    int f373;
+    char pad2[0x37c - 0x377];
+    unsigned int f37c;
+    char pad3[0x3b8 - 0x380];
+    Q467939* f3b8;
+    char pad4[0x4fa - 0x3bc];
+    int f4fa;
+    int f4fe;
+    void f(A467939* a0, B467939* a1);
+};
+#pragma pack()
+
+void S467939::f(A467939* a0, B467939* a1)
+{
+    L467939 p;
+    p.f0 = a1->m402699();
+    p.f2 = a1->m401c4e();
+    p.f4 = a0->f4;
+    p.f6 = a0->f6 + a1->f0 + a1->f4 * a0->f4;
+    switch (f373) {
+    case 13:
+    case 14:
+        break;
+    case 9:
+    case 10:
+        f3b8->m402c70(6, &p, -a1->f0, -a1->f4)->m48c021();
+        break;
+    case 11:
+        if (f37c >= 0x64) {
+            f3b8->m402c70(0x13, &p, -a1->f0, -a1->f4)->m48c021();
+        } else {
+            f3b8->m402c70(0xb, &p, -a1->f0, -a1->f4)->m48c021();
+            f3b8->m402c70(0xe, &p, f4fa - a1->f0, f4fe - a1->f4)->m48c021();
+        }
+        break;
+    default:
+        f3b8->m402c70(1, &p, -a1->f0, -a1->f4)->m48c021();
+        break;
+    }
+}
