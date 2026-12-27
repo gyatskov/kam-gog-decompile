@@ -13398,3 +13398,184 @@ void S4816EA::f(unsigned short a0)
         }
     }
 }
+
+// ---- 0x40B179 ----
+struct P40B179 { char pad666[0x666]; unsigned char f666[4]; };
+struct S40B179 {
+    char pad0[0xe];
+    unsigned char f0e[4];
+    char pad12[3];
+    unsigned char f15[2];
+    P40B179* m402c1b();
+    int m402658();
+    int m401d2f();
+    int m401497();
+    void f(unsigned char a0);
+};
+extern "C" unsigned char g4bbea8_40b179[2];
+void S40B179::f(unsigned char a0)
+{
+    P40B179* p;
+    unsigned short q;
+    p = m402c1b();
+    if (m402658() == 0) {
+        for (q = 0; q < 2; q++) {
+            if (a0 == g4bbea8_40b179[q]) {
+                f15[q]--;
+                break;
+            }
+        }
+    } else {
+        if (m401d2f() == 0) {
+            if (m401497() == 0) {
+                for (q = 0; q < 4; q++) {
+                    if (p->f666[q] == a0) {
+                        if (f0e[q] > 0) {
+                            f0e[q]--;
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ---- 0x40AF17 ----
+struct R40AF17 { void m4013bb(); };
+struct P40AF17 { char pad666[0x666]; unsigned char f666[4]; };
+struct S40AF17 {
+    char pad0[0xa];
+    unsigned char fa[4];
+    char pad_e[5];
+    unsigned char f13[2];
+    P40AF17* m402c1b();
+    int m402658();
+    int m401d2f();
+    int m401497();
+    R40AF17* m402c34(unsigned char a0);
+    void m402928(unsigned char a0);
+    int f(unsigned char a0);
+};
+extern "C" unsigned char g4bbea8_40af17[2];
+int S40AF17::f(unsigned char a0)
+{
+    P40AF17* p;
+    unsigned short q;
+    p = m402c1b();
+    if (m402658() == 0) {
+        for (q = 0; q < 2; q++) {
+            if (a0 == g4bbea8_40af17[q]) {
+                f13[q]++;
+                return 1;
+            }
+        }
+    } else {
+        if (m401d2f() != 0) {
+            m402c34(a0)->m4013bb();
+            return 1;
+        }
+        if (m401497() != 0) {
+            m402928(a0);
+            return 1;
+        }
+        for (q = 0; q < 4; q++) {
+            if (p->f666[q] == a0) {
+                fa[q]++;
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+// ---- 0x42E2C5 ----
+struct P42E2C5 {
+    unsigned char f0;
+    char pad1[0x21];
+    unsigned short f22;
+    char pad24[0x16];
+    int m403210();
+    unsigned char m402b7b();
+    unsigned char m4021da();
+    int m4018b6();
+    void m4024f5();
+    int m402590();
+};
+struct S42E2C5 {
+    P42E2C5* m401023(int a0);
+    unsigned short m402248();
+    void f(unsigned short a0);
+};
+void S42E2C5::f(unsigned short a0)
+{
+    unsigned short p;
+    unsigned short q;
+    P42E2C5* r;
+    r = m401023(0);
+    q = m402248();
+    for (p = 0; p <= q; p++, r = (P42E2C5*)((char*)r + 0x3a)) {
+        if (!r->m403210()) continue;
+        if (r->m402b7b() != 3) continue;
+        if (r->f22 == a0) {
+            switch (r->m4021da()) {
+            case 1:
+            case 2:
+                if (!r->m4018b6()) r->m4024f5();
+                break;
+            default:
+                if (r->f0 == 0 && r->m402590()) continue;
+                r->m4024f5();
+                break;
+            }
+        }
+    }
+}
+
+// ---- 0x42E3B2 ----
+struct P42E3B2 {
+    char pad1[1];
+    unsigned char f1;
+    void m401ffa(unsigned char* a0, unsigned char* a1);
+};
+struct E42E3B2 {
+    char pad3[3];
+    unsigned char f3;
+    char pad4[0x1e];
+    unsigned char f22;
+    unsigned char f23;
+    char pad24[0x16];
+    int m403210();
+    unsigned char m4021da();
+    unsigned char m402b7b();
+    int m4018b6();
+    void m4024f5();
+};
+struct G42E3B2 { P42E3B2* m40337d(unsigned short a0); };
+struct S42E3B2 {
+    E42E3B2* m401023(int a0);
+    unsigned short m402248();
+    void f(unsigned short a0);
+};
+extern "C" G42E3B2* g4d34c8_42e3b2;
+void S42E3B2::f(unsigned short a0)
+{
+    P42E3B2* p;
+    unsigned char q;
+    unsigned char r;
+    unsigned short s;
+    unsigned short t;
+    E42E3B2* u;
+    p = g4d34c8_42e3b2->m40337d(a0);
+    p->m401ffa(&q, &r);
+    u = m401023(0);
+    t = m402248();
+    for (s = 0; s <= t; s++, u = (E42E3B2*)((char*)u + 0x3a)) {
+        if (!u->m403210()) continue;
+        if (u->f3 != p->f1) continue;
+        if (u->m4021da() != 1) continue;
+        if (u->m402b7b() != 1) continue;
+        if (u->f22 != q || u->f23 != r) continue;
+        if (!u->m4018b6()) u->m4024f5();
+    }
+}
