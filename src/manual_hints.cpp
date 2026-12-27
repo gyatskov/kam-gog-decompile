@@ -13056,3 +13056,186 @@ int S496D67::f(void** a0, int* a1)
     *a1 = p;
     return 1;
 }
+
+// ---- 0x492D26 ----
+struct P492D26 {
+    P492D26* f0;
+    P492D26* f4;
+    int f8;
+    int f0c;
+};
+
+struct S492D26 {
+    P492D26* f0;
+    P492D26* f4;
+    unsigned char f(int a0, int a1);
+};
+
+extern "C" void ext48bbdf_492d26(void*);
+
+unsigned char S492D26::f(int a0, int a1)
+{
+    P492D26* p;
+    p = f0;
+    while (p != 0) {
+        if (p->f0c == a1) {
+            if (p->f8 == a0) {
+                if (p->f4 != 0) {
+                    p->f4->f0 = p->f0;
+                }
+                if (p->f0 != 0) {
+                    p->f0->f4 = p->f4;
+                }
+                if (p == this->f0) {
+                    if (p->f0 != 0) {
+                        this->f0 = p->f0;
+                    } else {
+                        this->f0 = 0;
+                    }
+                }
+                if (p == this->f4) {
+                    if (p->f0 != 0) {
+                        this->f4 = p->f0;
+                    } else if (p->f4 != 0) {
+                        this->f4 = p->f4;
+                    } else {
+                        this->f4 = 0;
+                    }
+                }
+                ext48bbdf_492d26(p);
+                return 1;
+            }
+        }
+        p = p->f0;
+    }
+    return 0;
+}
+
+// ---- 0x412B5A ----
+struct S412B5A {
+    char pad8[8];
+    unsigned int f8;
+    unsigned int fc;
+    int f(int* a0);
+};
+
+int S412B5A::f(int* a0)
+{
+    if (a0[0] < 0) {
+        a0[0] = 0;
+    } else if (a0[0] >= f8 - 1) {
+        return 0;
+    }
+    if (a0[1] < 0) {
+        a0[1] = 0;
+    } else if (a0[1] >= fc - 1) {
+        return 0;
+    }
+    if (a0[2] >= f8 - 1) {
+        a0[2] = f8 - 1;
+    } else if (a0[2] <= 0) {
+        return 0;
+    }
+    if (a0[3] >= fc - 1) {
+        a0[3] = fc - 1;
+    } else if (a0[3] <= 0) {
+        return 0;
+    }
+    return 1;
+}
+
+// ---- 0x48C845 ----
+struct B48C845 {
+    char pad4[4];
+    unsigned short f4;
+    unsigned char* f6;
+};
+
+struct S48C845 {
+    unsigned short f0;
+    unsigned short f2;
+    char pad4[8];
+    unsigned char* f0c;
+    void f(B48C845* a0, int a1, int a2, unsigned short a3, unsigned short a4);
+};
+
+void S48C845::f(B48C845* a0, int a1, int a2, unsigned short a3, unsigned short a4)
+{
+    unsigned char p;
+    unsigned char* q;
+    unsigned int r;
+    unsigned int s;
+    int t;
+    unsigned short u;
+    unsigned short v;
+    int w;
+    unsigned short x;
+    unsigned char* y;
+    t = f0 * 1000 / a3;
+    w = f2 * 1000 / a4;
+    r = 0;
+    s = r;
+    x = a0->f4 - a3;
+    y = f0c;
+    q = a0->f6 + a1 + a2 * a0->f4;
+    for (v = 0; v < a4; v++, q += x) {
+        for (u = 0; u < a3; u++, q++) {
+            p = y[r / 1000];
+            if (p != 0) {
+                *q = p;
+            }
+            r += t;
+        }
+        r = 0;
+        s += w;
+        y = (s / 1000) * f0 + f0c;
+    }
+}
+
+// ---- 0x474EA4 ----
+struct P474EA4 {
+    char pad2[2];
+    unsigned short f2;
+    unsigned short f4;
+    unsigned char* f6;
+};
+
+struct B474EA4 {
+    char pad4[4];
+    unsigned short f4;
+    unsigned char* f6;
+};
+
+struct S474EA4 {
+    char pad2a[0x2a];
+    P474EA4* f2a;
+    unsigned char f(B474EA4* a0, int a1, int a2, unsigned int a3);
+};
+
+unsigned char S474EA4::f(B474EA4* a0, int a1, int a2, unsigned int a3)
+{
+    unsigned char* p;
+    unsigned char* q;
+    unsigned int r;
+    unsigned short s;
+    unsigned int t;
+    unsigned char* u;
+    unsigned short v;
+    unsigned char* w;
+    if (a3 == 0xffffffff) return 0;
+    if (f2a != 0 && f2a->f6 != 0) {
+        t = a3 * 0xe;
+        if (t > f2a->f2 - 0xe) return 0;
+        r = t * f2a->f4;
+        q = f2a->f6 + r;
+        p = a0->f6 + a1 + a2 * a0->f4;
+        for (s = 0; s < 0xe; s++, q += f2a->f4, p += a0->f4) {
+            w = q;
+            u = p;
+            for (v = 0; v < 0x1c; v++, w++, u++) {
+                *u = *w;
+            }
+        }
+    }
+    return 1;
+}
