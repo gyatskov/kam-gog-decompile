@@ -12646,3 +12646,199 @@ void S42CE21::f(unsigned short a0, unsigned short a1)
         r->f7 = 0xffff;
     }
 }
+
+// ---- 0x410982 ----
+struct E410982 {
+    unsigned char f0;
+    unsigned char f1;
+    char pad2[0x27];
+    unsigned char f29;
+    char pad2a;
+    unsigned char f2b;
+    char pad2c[0x10];
+    int m403143();
+    int m402658();
+    unsigned short m40323d(int);
+};
+
+struct S410982 {
+    E410982* m40337d(unsigned short);
+    unsigned short m402248();
+    void f(unsigned char a0, unsigned char a1);
+};
+
+void S410982::f(unsigned char a0, unsigned char a1)
+{
+    E410982* p;
+    unsigned short q;
+    unsigned short r;
+    p = m40337d(0);
+    r = m402248();
+    for (q = 0; q <= r; q++, p++) {
+        if (!p->m403143()) continue;
+        if (p->f1 != a0) continue;
+        if (p->f0 != 0xd) continue;
+        if (!p->m402658()) continue;
+        if (p->m40323d(7) == 0) continue;
+        if (p->f29 != 0) continue;
+        p->f2b = a1;
+        break;
+    }
+}
+
+// ---- 0x49351F ----
+struct T49351F {
+    unsigned short f0;
+    void m48c021(int, int, int);
+};
+
+struct S49351F {
+    unsigned short f0;
+    char pad2[2];
+    int f4;
+    T49351F* table[256];
+    unsigned short m493ac3();
+    int f(int a0, int a1, int* a2, int* a3, char* a4);
+};
+
+int S49351F::f(int a0, int a1, int* a2, int* a3, char* a4)
+{
+    int p;
+    int q;
+    int r;
+    char s;
+    T49351F* t;
+    unsigned short u;
+    p = 0;
+    q = *a2;
+    r = *a3;
+    while (*a4) {
+        s = *a4;
+        switch (s) {
+        case ' ':
+            q += f0;
+            break;
+        case '|':
+            q = a1;
+            r += m493ac3();
+            break;
+        case '<':
+            break;
+        default:
+            t = table[(unsigned char)s];
+            if (t != 0) {
+                t->m48c021(a0, q, r);
+                u = t->f0;
+                q += u;
+            }
+            q += f4;
+            break;
+        }
+        if (s == '<') break;
+        a4++;
+        p++;
+    }
+    *a2 = q;
+    *a3 = r;
+    return p;
+}
+
+// ---- 0x40C8F1 ----
+struct P40C8F1 {
+    int m403440(unsigned short, unsigned short);
+};
+
+struct R40C8F1 {
+    int m401ea6();
+};
+
+struct G40C8F1_D0 {
+    int m401ef1(unsigned char*, unsigned char*);
+    R40C8F1* m402cb1(unsigned char, unsigned char);
+};
+
+struct S40C8F1 {
+    char pad[2];
+    unsigned char f2;
+    unsigned char f3;
+    P40C8F1* m402c1b();
+    unsigned short f(unsigned char* a0, unsigned short a1);
+};
+
+extern "C" G40C8F1_D0* g4d34d0_40c8f1;
+
+unsigned short S40C8F1::f(unsigned char* a0, unsigned short a1)
+{
+    unsigned short p;
+    Rect490614 q;
+    R40C8F1* r;
+    unsigned short s;
+    unsigned short t;
+    unsigned char* u;
+    unsigned char* v;
+    P40C8F1* w;
+    q.m48bc50();
+    w = m402c1b();
+    p = 0;
+    q.m48bc6e(f2, f3, 0xa, 0xa);
+    q.m48bcce(-5, -5);
+    for (s = 0; s < 0xa; s++) {
+        for (t = 0; t < 0xa; t++) {
+            if (w->m403440(t, s)) {
+                u = (unsigned char*)(q.f0 + t);
+                v = (unsigned char*)(q.f4 + s);
+                if (g4d34d0_40c8f1->m401ef1(u, v)) {
+                    r = g4d34d0_40c8f1->m402cb1((unsigned char)u, (unsigned char)v);
+                    if (r->m401ea6()) {
+                        a0[p * 2] = (unsigned char)u;
+                        a0[p * 2 + 1] = (unsigned char)v;
+                        p++;
+                        if (p >= a1) return p;
+                    }
+                }
+            }
+        }
+    }
+    return p;
+}
+
+// ---- 0x41F828 ----
+struct P41F828 {
+    unsigned short arr0[0x1d];
+    char pad3a[0x3a];
+    unsigned short f74;
+    unsigned short f76;
+    unsigned short arr78[0x29];
+    unsigned short fca;
+    unsigned char arrcc[0x1d];
+    unsigned char arre9[0x29];
+    unsigned char arr112[0x1d];
+};
+
+struct S41F828 {
+    unsigned char f0;
+    P41F828* f1;
+    void f();
+};
+
+void S41F828::f()
+{
+    unsigned short p;
+    unsigned short q;
+    if (f1 != 0) {
+        for (q = 0; q < f0; q++) {
+            f1[q].f74 = 0;
+            f1[q].fca = 0;
+            f1[q].f76 = 0;
+            for (p = 0; p < 0x1d; p++) {
+                f1[q].arr0[p] = 0;
+                f1[q].arrcc[p] = 0;
+                f1[q].arr112[p] = 0;
+            }
+            for (p = 0; p < 0x29; p++) {
+                f1[q].arr78[p] = 0;
+                f1[q].arre9[p] = 0;
+            }
+        }
+    }
+}
